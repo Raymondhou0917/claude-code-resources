@@ -168,6 +168,49 @@ if install_official_codex; then exit 9; fi
 """)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
 
+    GH_FIXTURE = r"""
+CPU_ARCH=arm64
+verified_download() {
+  case "$1" in *macOS_arm64.zip) ;; *) echo "wrong-url $1"; return 1 ;; esac
+  local pkg="$WORK_DIR/fixture/gh_${GH_VERSION}_macOS_arm64"
+  mkdir -p "$pkg/bin"
+  printf '#!/bin/bash\necho gh-test\n' > "$pkg/bin/gh"
+  chmod +x "$pkg/bin/gh"
+  (cd "$WORK_DIR/fixture" && /usr/bin/ditto -c -k --keepParent "gh_${GH_VERSION}_macOS_arm64" "$3")
+}
+sudo() { echo unexpected-sudo; return 99; }
+"""
+
+    def test_gh_zip_signed_installs_without_sudo(self):
+        result = self.run_helper(self.GH_FIXTURE + r"""
+gh_signature_ok() { echo "sig-check $1"; [[ -x "$1" ]]; }
+install_official_gh
+cli_works gh
+[[ -L "$HOME/.local/bin/gh" ]]
+[[ -x "$HOME/.local/share/raymond-installer/gh-$GH_VERSION-$CPU_ARCH/bin/gh" ]]
+""")
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        self.assertNotIn('unexpected-sudo',result.stdout)
+        self.assertNotIn('wrong-url',result.stdout)
+        self.assertIn('sig-check',result.stdout)
+
+    def test_gh_unsigned_binary_not_installed(self):
+        result = self.run_helper(self.GH_FIXTURE + r"""
+if install_official_gh; then exit 9; fi
+[[ ! -e "$HOME/.local/bin/gh" ]]
+""")
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        self.assertIn('簽章驗證失敗',result.stdout)
+
+    def test_gh_does_not_overwrite_existing_link(self):
+        result = self.run_helper(self.GH_FIXTURE + r"""
+gh_signature_ok() { [[ -x "$1" ]]; }
+mkdir -p "$HOME/.local/bin"; ln -s /nonexistent "$HOME/.local/bin/gh"
+if install_official_gh; then exit 9; fi
+[[ "$(readlink "$HOME/.local/bin/gh")" == /nonexistent ]]
+""")
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+
     def test_chatgpt_13_rejected_before_download(self):
         result = self.run_helper(r"""
 OS_MAJOR=13; CPU_ARCH=x86_64
