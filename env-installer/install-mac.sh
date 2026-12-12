@@ -143,8 +143,14 @@ ZSHENV
   fi
 }
 
-GH_URL="https://github.com/cli/cli/releases/download/v2.102.0/gh_2.102.0_macOS_universal.pkg"
-GH_SHA="1787e65f36626245a6b3cee353a458f6ea4372008548ceb8fb5d5dfb55b006d0"
+# 官方 .pkg 外殼沒有 Installer 簽章（pkgutil 一律回 no signature），
+# 改用同版本 zip：裡面的 bin/gh 有 GitHub 的 Developer ID 簽章。
+GH_VERSION="2.102.0"
+GH_TEAM_ID="VEKTX9H2N7"
+GH_ARM_URL="https://github.com/cli/cli/releases/download/v2.102.0/gh_2.102.0_macOS_arm64.zip"
+GH_ARM_SHA="da922c20d1792e5b2cbf375593d7a658acf034c12c84e007e71c76ef959c337e"
+GH_INTEL_URL="https://github.com/cli/cli/releases/download/v2.102.0/gh_2.102.0_macOS_amd64.zip"
+GH_INTEL_SHA="b245f24eb2bf5f75b426b4c26da3651a107f8d5b6f4fddfbfccc5679041378b3"
 CODEX_VERSION="0.159.3"
 CODEX_ARM_URL="https://github.com/openai/codex/releases/download/rust-v0.159.3/codex-package-aarch64-apple-darwin.tar.gz"
 CODEX_ARM_SHA="fad57a5681cabcef21d322af5aec938975cfb711b5f25d4ce4907e6561616d07"
@@ -188,11 +194,33 @@ app_works() {
   /usr/bin/codesign --verify --deep --strict "$app" >/dev/null 2>&1 || return 1
 }
 
+# 確認是 GitHub（Team ID VEKTX9H2N7）簽的 Developer ID 執行檔。
+gh_signature_ok() {
+  /usr/bin/codesign --verify --strict \
+    -R="anchor apple generic and certificate leaf[subject.OU] = \"$GH_TEAM_ID\"" "$1" >/dev/null 2>&1
+}
+
 install_official_gh() {
-  verified_download "$GH_URL" "$GH_SHA" "$WORK_DIR/gh.pkg" || return 1
-  /usr/sbin/pkgutil --check-signature "$WORK_DIR/gh.pkg" || return 1
-  sudo /usr/sbin/installer -pkg "$WORK_DIR/gh.pkg" -target / || return 1
-  export PATH="/usr/local/bin:$PATH"
+  local url sha arch_name src dest
+  if [[ "$CPU_ARCH" == arm64 ]]; then url="$GH_ARM_URL"; sha="$GH_ARM_SHA"; arch_name=arm64
+  else url="$GH_INTEL_URL"; sha="$GH_INTEL_SHA"; arch_name=amd64; fi
+  verified_download "$url" "$sha" "$WORK_DIR/gh.zip" || return 1
+  mkdir -p "$WORK_DIR/gh" || return 1
+  /usr/bin/ditto -x -k "$WORK_DIR/gh.zip" "$WORK_DIR/gh" || return 1
+  src="$WORK_DIR/gh/gh_${GH_VERSION}_macOS_${arch_name}"
+  gh_signature_ok "$src/bin/gh" || { warn "GitHub CLI 簽章驗證失敗，本次不安裝。"; return 1; }
+  "$src/bin/gh" --version >/dev/null 2>&1 || return 1
+  dest="$HOME/.local/share/raymond-installer/gh-$GH_VERSION-$CPU_ARCH"
+  mkdir -p "$HOME/.local/share/raymond-installer" "$HOME/.local/bin" || return 1
+  # 不覆蓋其他安裝器或使用者的既有檔案。
+  if [[ -e "$HOME/.local/bin/gh" || -L "$HOME/.local/bin/gh" ]]; then
+    warn "既有 GitHub CLI 無法執行，請先處理原安裝；本次不覆蓋。"; return 1
+  fi
+  if [[ ! -e "$dest" ]]; then mv "$src" "$dest" || return 1; fi
+  gh_signature_ok "$dest/bin/gh" || return 1
+  "$dest/bin/gh" --version >/dev/null 2>&1 || return 1
+  ln -s "$dest/bin/gh" "$HOME/.local/bin/gh" || return 1
+  ensure_local_bin
   hash -r
 }
 
