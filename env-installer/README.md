@@ -1,11 +1,11 @@
 # ⚡ AI 基礎環境安裝包（開源版）：一鍵把電腦備好「AI 辦公室」
 
-> **文件 ver. 3.3** ｜ **腳本 v1.2.1** ｜ **Last edited: 2026-11-02**
+> **文件 ver. 3.3** ｜ **腳本 v1.2.1** ｜ **Last edited: 2026-12-13**
 > ⭐ 初學者友善｜10～15 分鐘｜零程式基礎適用
 > 這是專為想開始使用 AI Agent（如 Claude Code、Codex）的新手設計的**開源自動安裝工具**。
 > **這不是程式碼，不用你寫任何指令！** 在 Mac 上下載解壓縮後「點兩下打開」，就能一口氣幫電腦裝好 AI 所需的基本文具與軟體。本課學員把它當**步驟 0**，跑完再進 Pro-Kit 01。
 
-> **安裝包 v1.2.1**：修正用第三方解壓縮工具解開後顯示「已損毀」的問題。Intel 與 M 系列共用同一個 ZIP，操作流程不變。已完成 Developer ID 簽名、Apple 公證與解壓後 Gatekeeper 驗證；實機相容性驗證範圍見 [驗證紀錄](./VERIFICATION.md)。
+> **Intel 和 M 系列用同一包** 。如果你的電腦出現過「GitHub CLI 沒裝成功」和 `no signature`，請取用含這項修正的安裝包。新版會自己選對檔案、檢查簽章，再把缺的工具補上。已經能用的會留著，重跑不會把所有工具升級。詳見[驗證紀錄](./VERIFICATION.md)。
 
 > **這裡就是開源正本**（`env-installer/`）。課程 Pro-Kit 00（`content/pro-kit/00-env-setup.md`）直接連到這裡下載，不另存副本。
 
@@ -113,7 +113,7 @@ ChatGPT 桌面版依官方需求限 macOS 14 以上；不相容或未裝成功�
 <summary>給技術協作者的維護說明（學員可略過）</summary>
 
 - **開源 SSOT**：[`claude-code-resources/env-installer/`](https://github.com/Raymondhou0917/claude-code-resources/tree/master/env-installer)。課程 repo 不另存副本，Pro-Kit 00 直接連到這裡。
-- `install-mac.sh` 是安裝邏輯與終端機文案的腳本正本；`.app` 打包、簽名與公證的工具鏈在 ShiFu 內部（打包時以本檔覆蓋其 `install-mac.sh` 並改 App 名稱後重建）。
+- `install-mac.sh` 是安裝邏輯與終端機文案的腳本正本；`.app` 沿用原有雙架構啟動器。封裝時同步腳本，使用 Developer ID 簽署、公證、裝訂票證，再從交付的 ZIP 解壓驗證。
 - 定位是**開源版**（不綁課程內容、不連課程 repo）：只在**開場品牌**與**完成畫面 CTA** 導流到課程；`AD_URL` 一處改全部。
 - 簽名＋公證過的 ZIP 直接發佈在本資料夾（`env-installer/`），下載連結固定指向 master 上的同名檔，改版時覆蓋 ZIP 即可，不用改課程連結。
 

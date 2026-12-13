@@ -1,5 +1,12 @@
 # 安裝包驗證紀錄
 
+## 2026-12-13 候選安裝包，尚未發布
+
+1. 原有 Bundle ID 與雙架構 launcher 不變，原簽署者為 ShiFu 的開發者，候選版改由 LifeNomad LLC 簽署。macOS 可能重新要求確認開啟或授權。未更動發布版號，以 ZIP 雜湊辨識這次候選檔。
+2. 測試通過 16 項。隔離 HOME 用官方實際下載物跑備援安裝函式，arm64 與 Rosetta x86_64 都取得已核對 SHA-256、GitHub 簽章的 gh 2.102.0 及完整 Codex CLI 0.177.4。臨時目錄會觸發 Codex 輔助程式路徑警告，另用隔離的使用者快取目錄確認兩版啟動正常。未改日常工具、未登入測試帳號。
+3. Apple 公證 Accepted，已 staple。用 ditto、unzip 及帶隔離屬性的副本檢查，三者的 codesign、stapler validate、Gatekeeper 均通過，解壓腳本與正本一致。未在實體 Intel、macOS 13 或全新帳號完成互動安裝。
+4. 公證提交 ID `a7d8ef75-5b1e-4cb5-8937-abb99a7f3dd5`。ZIP SHA-256 `7ab380407dc8a88d96ef8615dc6d658df3ae12cef11ba9c816cfca8f65d980ca`。腳本 SHA-256 `75e7d8ef5cf2b5df43c867e111d7b0dea4c3ff93768bc1c88b77e5d0c8cb3aaa`。
+
 ## 1.2.1（2026-11-02）
 
 只改版號與 ZIP 封裝方式，安裝邏輯與 1.2.0 相同；launcher 沿用 1.2.0 已驗證的 universal binary。

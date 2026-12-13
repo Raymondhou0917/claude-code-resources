@@ -151,11 +151,11 @@ GH_ARM_URL="https://github.com/cli/cli/releases/download/v2.102.0/gh_2.102.0_mac
 GH_ARM_SHA="da922c20d1792e5b2cbf375593d7a658acf034c12c84e007e71c76ef959c337e"
 GH_INTEL_URL="https://github.com/cli/cli/releases/download/v2.102.0/gh_2.102.0_macOS_amd64.zip"
 GH_INTEL_SHA="b245f24eb2bf5f75b426b4c26da3651a107f8d5b6f4fddfbfccc5679041378b3"
-CODEX_VERSION="0.159.3"
-CODEX_ARM_URL="https://github.com/openai/codex/releases/download/rust-v0.159.3/codex-package-aarch64-apple-darwin.tar.gz"
-CODEX_ARM_SHA="fad57a5681cabcef21d322af5aec938975cfb711b5f25d4ce4907e6561616d07"
-CODEX_INTEL_URL="https://github.com/openai/codex/releases/download/rust-v0.159.3/codex-package-x86_64-apple-darwin.tar.gz"
-CODEX_INTEL_SHA="fe3096a62b5d8395dd25abf9fe79334cf13c1520b825d236cd2b41eb75a63201"
+CODEX_VERSION="0.177.4"
+CODEX_ARM_URL="https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-apple-darwin.tar.gz"
+CODEX_ARM_SHA="3bde8796924a26ba7a424aca76c739634bad495517d605b712dbf0a1c565c32c"
+CODEX_INTEL_URL="https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-apple-darwin.tar.gz"
+CODEX_INTEL_SHA="2e2ab7331ff23b58c2cb3a16d9e8b63ffdafe67f206b81b8f82702b06551f18b"
 CLAUDE_APP_URL="https://downloads.claude.ai/releases/darwin/universal/2.16120.0/Claude-801c07c2fc988dc8ae50cfadd67d4908a4f5cf37.zip"
 CLAUDE_APP_SHA="57c22554696274c78cc2e7c04720d575b36f27a4a2fb4625615c4ae4c8edd880"
 CHATGPT_ARM_URL="https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.928.31416.zip"
@@ -584,7 +584,8 @@ if [[ "$SEL_CODEX" -eq 1 ]]; then
   step "Codex CLI"
   if cli_works codex; then
     ST_CODEX="ok"
-    ok "早就裝好了：$(codex --version 2>/dev/null || echo 'Codex CLI')（這站直接通過 ✨）"
+    ok "已有 $(codex --version 2>/dev/null || echo 'Codex CLI')，保留原安裝。"
+    sub "要更新時，請 AI 先確認這份 Codex 由哪個工具安裝，再用同一個工具更新。"
   else
     say "來裝 Codex CLI（用 ChatGPT 帳號跑的 AI Agent）…"
     wait_hint "大概 1～2 分鐘。"
@@ -593,6 +594,7 @@ if [[ "$SEL_CODEX" -eq 1 ]]; then
     hash -r 2>/dev/null || true
     if cli_works codex; then
       ST_CODEX="ok"
+      sub "已驗證 $(codex --version) （$(command -v codex)）"
       ok "Codex CLI 就位，第一次在終端機打 codex 時會請你登入 ChatGPT 帳號"
     else
       ST_CODEX="fail"
