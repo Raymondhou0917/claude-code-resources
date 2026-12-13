@@ -23,7 +23,7 @@
 set -euo pipefail
 
 # 版本號：打包成 .app 時會讀這行塞進 Info.plist
-VERSION="1.2.1"
+VERSION="1.2.2"
 
 AD_URL="https://shifu.tw/course/trial/ai-agent-bootcamp"
 
@@ -143,13 +143,19 @@ ZSHENV
   fi
 }
 
-GH_URL="https://github.com/cli/cli/releases/download/v2.102.0/gh_2.102.0_macOS_universal.pkg"
-GH_SHA="1787e65f36626245a6b3cee353a458f6ea4372008548ceb8fb5d5dfb55b006d0"
-CODEX_VERSION="0.159.3"
-CODEX_ARM_URL="https://github.com/openai/codex/releases/download/rust-v0.159.3/codex-package-aarch64-apple-darwin.tar.gz"
-CODEX_ARM_SHA="fad57a5681cabcef21d322af5aec938975cfb711b5f25d4ce4907e6561616d07"
-CODEX_INTEL_URL="https://github.com/openai/codex/releases/download/rust-v0.159.3/codex-package-x86_64-apple-darwin.tar.gz"
-CODEX_INTEL_SHA="fe3096a62b5d8395dd25abf9fe79334cf13c1520b825d236cd2b41eb75a63201"
+# 官方 .pkg 外殼沒有 Installer 簽章（pkgutil 一律回 no signature），
+# 改用同版本 zip：裡面的 bin/gh 有 GitHub 的 Developer ID 簽章。
+GH_VERSION="2.102.0"
+GH_TEAM_ID="VEKTX9H2N7"
+GH_ARM_URL="https://github.com/cli/cli/releases/download/v2.102.0/gh_2.102.0_macOS_arm64.zip"
+GH_ARM_SHA="da922c20d1792e5b2cbf375593d7a658acf034c12c84e007e71c76ef959c337e"
+GH_INTEL_URL="https://github.com/cli/cli/releases/download/v2.102.0/gh_2.102.0_macOS_amd64.zip"
+GH_INTEL_SHA="b245f24eb2bf5f75b426b4c26da3651a107f8d5b6f4fddfbfccc5679041378b3"
+CODEX_VERSION="0.177.4"
+CODEX_ARM_URL="https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-apple-darwin.tar.gz"
+CODEX_ARM_SHA="3bde8796924a26ba7a424aca76c739634bad495517d605b712dbf0a1c565c32c"
+CODEX_INTEL_URL="https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-apple-darwin.tar.gz"
+CODEX_INTEL_SHA="2e2ab7331ff23b58c2cb3a16d9e8b63ffdafe67f206b81b8f82702b06551f18b"
 CLAUDE_APP_URL="https://downloads.claude.ai/releases/darwin/universal/2.16120.0/Claude-801c07c2fc988dc8ae50cfadd67d4908a4f5cf37.zip"
 CLAUDE_APP_SHA="57c22554696274c78cc2e7c04720d575b36f27a4a2fb4625615c4ae4c8edd880"
 CHATGPT_ARM_URL="https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.928.31416.zip"
@@ -188,11 +194,33 @@ app_works() {
   /usr/bin/codesign --verify --deep --strict "$app" >/dev/null 2>&1 || return 1
 }
 
+# 確認是 GitHub（Team ID VEKTX9H2N7）簽的 Developer ID 執行檔。
+gh_signature_ok() {
+  /usr/bin/codesign --verify --strict \
+    -R="anchor apple generic and certificate leaf[subject.OU] = \"$GH_TEAM_ID\"" "$1" >/dev/null 2>&1
+}
+
 install_official_gh() {
-  verified_download "$GH_URL" "$GH_SHA" "$WORK_DIR/gh.pkg" || return 1
-  /usr/sbin/pkgutil --check-signature "$WORK_DIR/gh.pkg" || return 1
-  sudo /usr/sbin/installer -pkg "$WORK_DIR/gh.pkg" -target / || return 1
-  export PATH="/usr/local/bin:$PATH"
+  local url sha arch_name src dest
+  if [[ "$CPU_ARCH" == arm64 ]]; then url="$GH_ARM_URL"; sha="$GH_ARM_SHA"; arch_name=arm64
+  else url="$GH_INTEL_URL"; sha="$GH_INTEL_SHA"; arch_name=amd64; fi
+  verified_download "$url" "$sha" "$WORK_DIR/gh.zip" || return 1
+  mkdir -p "$WORK_DIR/gh" || return 1
+  /usr/bin/ditto -x -k "$WORK_DIR/gh.zip" "$WORK_DIR/gh" || return 1
+  src="$WORK_DIR/gh/gh_${GH_VERSION}_macOS_${arch_name}"
+  gh_signature_ok "$src/bin/gh" || { warn "GitHub CLI 簽章驗證失敗，本次不安裝。"; return 1; }
+  "$src/bin/gh" --version >/dev/null 2>&1 || return 1
+  dest="$HOME/.local/share/raymond-installer/gh-$GH_VERSION-$CPU_ARCH"
+  mkdir -p "$HOME/.local/share/raymond-installer" "$HOME/.local/bin" || return 1
+  # 不覆蓋其他安裝器或使用者的既有檔案。
+  if [[ -e "$HOME/.local/bin/gh" || -L "$HOME/.local/bin/gh" ]]; then
+    warn "既有 GitHub CLI 無法執行，請先處理原安裝；本次不覆蓋。"; return 1
+  fi
+  if [[ ! -e "$dest" ]]; then mv "$src" "$dest" || return 1; fi
+  gh_signature_ok "$dest/bin/gh" || return 1
+  "$dest/bin/gh" --version >/dev/null 2>&1 || return 1
+  ln -s "$dest/bin/gh" "$HOME/.local/bin/gh" || return 1
+  ensure_local_bin
   hash -r
 }
 
@@ -556,7 +584,8 @@ if [[ "$SEL_CODEX" -eq 1 ]]; then
   step "Codex CLI"
   if cli_works codex; then
     ST_CODEX="ok"
-    ok "早就裝好了：$(codex --version 2>/dev/null || echo 'Codex CLI')（這站直接通過 ✨）"
+    ok "已有 $(codex --version 2>/dev/null || echo 'Codex CLI')，保留原安裝。"
+    sub "要更新時，請 AI 先確認這份 Codex 由哪個工具安裝，再用同一個工具更新。"
   else
     say "來裝 Codex CLI（用 ChatGPT 帳號跑的 AI Agent）…"
     wait_hint "大概 1～2 分鐘。"
@@ -565,6 +594,7 @@ if [[ "$SEL_CODEX" -eq 1 ]]; then
     hash -r 2>/dev/null || true
     if cli_works codex; then
       ST_CODEX="ok"
+      sub "已驗證 $(codex --version) （$(command -v codex)）"
       ok "Codex CLI 就位，第一次在終端機打 codex 時會請你登入 ChatGPT 帳號"
     else
       ST_CODEX="fail"
