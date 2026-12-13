@@ -14,6 +14,10 @@
 
 ---
 
+## [v1.3.3] — 2026-12-14
+
+[Mac 安裝包 1.2.2](./env-installer/README.md) 修正 Intel、macOS 13–14 以及 Homebrew 未能完成安裝時，GitHub CLI 卡在簽章檢查的問題。備援 Codex CLI 更新為 0.177.4。已經能開講義的同學不用重裝。詳見[安裝包更新紀錄](./env-installer/CHANGELOG.md)。
+
 ## [v1.3.2] — 2026-09-15
 
 ### 🛠 Starter Kit #06 單一模型週額度（Fable 等）用官方管道做回來

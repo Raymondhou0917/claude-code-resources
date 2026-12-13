@@ -5,7 +5,7 @@
 
 🌐 **網站**：[cc.lifehacker.tw](https://cc.lifehacker.tw)  
 📬 **教學文 & 電子報**：[raymondhouch.com](https://raymondhouch.com/)  
-📦 **最新 Release**：[v1.3 — Mac 一鍵 AI 環境安裝包](https://github.com/Raymondhou0917/claude-code-resources/releases/tag/v1.3)
+📦 **最新 Release**：[v1.3.3 — Mac 安裝包 1.2.2](https://github.com/Raymondhou0917/claude-code-resources/releases/tag/v1.3.3)
 
 ---
 
@@ -37,7 +37,7 @@ Mac 一鍵把 git／Homebrew／GitHub 裝好；開場用 checkbox 勾選要裝�
 - 圖解教學（含 16 張截圖）：[cc.lifehacker.tw/#lesson-2](https://cc.lifehacker.tw/#lesson-2)
 - 使用說明：[`env-installer/README.md`](env-installer/README.md)
 - 腳本：[`install-mac.sh`](env-installer/install-mac.sh)
-- 下載簽名＋公證版 App：[Release v1.3 的 ZIP](https://github.com/Raymondhou0917/claude-code-resources/releases/download/v1.3/raymond-ai-env-installer-mac.zip)
+- 下載簽名＋公證版 App：[安裝包 1.2.2 的 ZIP](https://github.com/Raymondhou0917/claude-code-resources/releases/download/v1.3.3/raymond-ai-env-installer-mac.zip)
 
 ### 🛠 Starter Kit（開源設定包）
 
@@ -71,7 +71,7 @@ AI 執行時會自動：詢問你的個人化偏好 → 偵測既有配置並確
 → [cc.lifehacker.tw](https://cc.lifehacker.tw)
 
 **方法 2：先裝環境（Mac）**  
-→ 下載 [環境安裝包 ZIP](https://github.com/Raymondhou0917/claude-code-resources/releases/download/v1.3/raymond-ai-env-installer-mac.zip)，或看圖解 [cc.lifehacker.tw/#lesson-2](https://cc.lifehacker.tw/#lesson-2)
+→ 下載 [環境安裝包 ZIP](https://github.com/Raymondhou0917/claude-code-resources/releases/download/v1.3.3/raymond-ai-env-installer-mac.zip)，或看圖解 [cc.lifehacker.tw/#lesson-2](https://cc.lifehacker.tw/#lesson-2)
 
 **方法 3：複製 Starter Kit 的 raw 連結，貼給 Claude Code 或 Codex**  
 → 點進任一設定包，複製 raw URL，貼到對話框
@@ -94,9 +94,9 @@ AI 執行時會自動：詢問你的個人化偏好 → 偵測既有配置並確
 
 | 版本 | 重點 |
 |:--|:--|
+| [v1.3.3](https://github.com/Raymondhou0917/claude-code-resources/releases/tag/v1.3.3) | Mac 安裝包 1.2.2，修復 GitHub CLI 安裝中斷 |
 | [v1.3](https://github.com/Raymondhou0917/claude-code-resources/releases/tag/v1.3) | Mac 一鍵 AI 環境安裝包（簽名公證 ZIP + 圖解） |
 | [v1.2](https://github.com/Raymondhou0917/claude-code-resources/releases/tag/v1.2) | Starter Kit #06 狀態列大升級（Fable 5 額度等） |
-| [v1.1](https://github.com/Raymondhou0917/claude-code-resources/releases/tag/v1.1) | Claude Code × Codex 雙棲、Windows 支援 |
 
 ## 作者
 
