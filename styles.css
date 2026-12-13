@@ -1,7 +1,7 @@
 /* ===== block 1 ===== */
 /* Glow Sans TC Wide: site-wide glyph subset; regenerate with scripts/subset-fonts.py. */
-@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-Bold.woff2?v=7') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-ExtraBold.woff2?v=7') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-Bold.woff2?v=8') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-ExtraBold.woff2?v=8') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
 
 /* ========== Reset & Base ========== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1613,7 +1613,7 @@ a.path-item .path-num {
 }
 .res-bookmark-body { padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
 .res-bookmark-title { font-size: 1rem; font-weight: 700; color: var(--dark); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.8em; }
-.res-bookmark-desc { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.res-bookmark-desc { font-size: max(14px, 0.8rem); color: var(--text-secondary); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .res-bookmark-url { margin-top: 0.35rem; }
 .res-bookmark-url .yt-icon { width: 26px; height: 26px; display: block; }
 @media (max-width: 600px) {
