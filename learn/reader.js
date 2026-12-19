@@ -5,6 +5,35 @@
   const pane = dialog.querySelector('#reader-scroll');
   const label = dialog.querySelector('#reader-label');
   const close = dialog.querySelector('#reader-close');
+  const share = dialog.querySelector('#reader-share');
+  const manual = dialog.querySelector('#reader-manual');
+  const field = manual.querySelector('input');
+  let shareTimer;
+  function shareArticle(url) {
+    clearTimeout(shareTimer);
+    manual.hidden = true;
+    field.value = url || '';
+    share.hidden = !url;
+    share.textContent = '複製文章連結';
+  }
+  share.addEventListener('click', async () => {
+    const url = field.value;
+    const signal = request.signal;
+    if (!url || signal.aborted) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (signal.aborted) return;
+      manual.hidden = true;
+      share.textContent = '連結已複製';
+      clearTimeout(shareTimer);
+      shareTimer = setTimeout(() => { share.textContent = '複製文章連結'; }, 2000);
+    } catch {
+      if (signal.aborted) return;
+      manual.hidden = false;
+      field.focus();
+      field.select();
+    }
+  });
   const legacy = { '#lesson-1': '/learn/ai-agent-basics/', '#lesson-2': '/learn/mac-setup/' };
   let origin, savedY, request;
 
@@ -21,7 +50,8 @@
     a.rel = 'noopener';
     return a;
   }
-  function reset(title, source) {
+  function reset(title, source, articleUrl) {
+    shareArticle(articleUrl);
     request?.abort();
     request = new AbortController();
     if (!dialog.open) {
@@ -54,6 +84,7 @@
   });
   dialog.addEventListener('close', () => {
     request?.abort();
+    shareArticle();
     pane.replaceChildren();
     document.documentElement.classList.remove('reading-guide');
     if (legacy[location.hash]) history.replaceState(history.state, '', location.pathname + location.search + '#path');
@@ -97,7 +128,7 @@
 
   async function guideView(url, a, auto) {
     const guide = guides[url.pathname];
-    const signal = reset('免費教學　／　'+guide.short,a);
+    const signal = reset(guide.short, a, location.origin + url.pathname + url.hash);
     const media = movie(guide,auto);
     const body = node('div','正在讀取教學…','reader-lesson practice');
     pane.append(media,body);
@@ -122,7 +153,12 @@
       const section = url.hash && article.querySelector('[id="'+CSS.escape(url.hash.slice(1))+'"]');
       if (section) pane.scrollTop = section.getBoundingClientRect().top - pane.getBoundingClientRect().top - 12;
     } catch {
-      if (!signal.aborted) body.replaceChildren(link(url.href,'未能載入，開啟完整文章 ↗'));
+      if (!signal.aborted) {
+        const fallback = node('a','開啟獨立文章 →');
+        fallback.href = url.href;
+        fallback.dataset.fullPage = 'true';
+        body.replaceChildren(node('p','暫時無法顯示文章。'), fallback);
+      }
     }
   }
   const partners = {
@@ -131,7 +167,7 @@
     'zeabur-migration-guide':'ND_nstAJeT4'
   };
   function postView(a, slug) {
-    reset('雷蒙三十　／　文章速覽',a);
+    reset('雷蒙三十　／　文章速覽', a, a.href);
     const el = node('article','','reader-post');
     const image = a.querySelector('img');
     if (image) el.append(image.cloneNode());
@@ -161,7 +197,7 @@
       return;
     }
     const a = e.target.closest('a[href]');
-    if (!a || a.hasAttribute('download')) return;
+    if (!a || a.hasAttribute('download') || a.dataset.fullPage) return;
     const url = new URL(a.href);
     if (url.origin === location.origin && guides[url.pathname]) {
       e.preventDefault();
@@ -170,8 +206,8 @@
       if (url.origin === location.origin && url.pathname === '/') {
         e.preventDefault();
         dialog.addEventListener('close',()=>{if (url.hash) {
-          location.hash=url.hash;
-          document.getElementById(url.hash.slice(1))?.scrollIntoView();
+          if (url.hash !== location.hash) location.hash = url.hash;
+          else document.getElementById(url.hash.slice(1))?.scrollIntoView({block:'start'});
         }},{once:true});
         dismiss();
       }

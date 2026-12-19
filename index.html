@@ -36,7 +36,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219-6">
+  <link rel="stylesheet" href="styles.css?v=20261220-1">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B37GWLVFYZ"></script>
   <script>
@@ -135,7 +135,7 @@
   
   <link rel="stylesheet" href="/learn/learn.css">
   <link rel="stylesheet" href="/learn/practice.css">
-  <link rel="stylesheet" href="/learn/reader.css">
+  <link rel="stylesheet" href="/learn/reader.css?v=20261220-1">
   <noscript><style>.vs .vs-watch { display: none; } #countdownBar { position: static; transform: none; width: fit-content; margin: 1.5rem auto; }</style></noscript>
 </head>
 
@@ -302,7 +302,40 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         </button>
       </div>
 
+      <div class="res-panel" data-panel="path">
+        <h3 class="resource-heading">新手三步</h3>
+        <ol class="start-line" aria-label="新手三步">
+          <li>
+            <h3>認識 AI Agent</h3>
+            <p>同一張報價單，聊天機器人和 AI 助理能各自幫什麼忙？</p>
+            <a href="/learn/ai-agent-basics/" data-track-cta="study-basics">AI Agent 入門圖解 →</a>
+          </li>
+          <li>
+            <h3>裝好工具</h3>
+            <p>用手邊的電腦，選 Claude Code 或 Codex 開始。</p>
+            <a href="/learn/mac-setup/" data-track-cta="study-mac">Mac 安裝圖解 →</a>
+            <a href="/learn/mac-setup/#windows" data-track-cta="study-windows">Windows 設定 →</a>
+          </li>
+          <li>
+            <h3>核對第一張報價單</h3>
+            <p>看 AI 算出的金額，找出寄給客戶前要確認的地方。</p>
+            <a href="/learn/first-task/" data-track-cta="study-first-task">試算 AI 報價單 →</a>
+          </li>
+        </ol>
+        <details class="resource-more">
+          <summary>更多練習與實戰影片</summary>
+          <div class="extra-practice">
+            <a href="/learn/project-handoff/">換一個 AI 接手工作 →</a>
+            <a href="/learn/multi-agent/">什麼時候需要多個 AI？ →</a>
+            <a href="https://www.youtube.com/watch?v=80kCvbsuniw" data-track-cta="study-claude-video">▶ Claude Code 實戰</a>
+            <a href="https://www.youtube.com/watch?v=d7qmp6gjpiU" data-track-cta="study-codex-video">▶ Codex 桌面版示範</a>
+            <a href="#starter-kit" data-track-cta="study-starter-kit">Starter Kit 設定包 →</a>
+          </div>
+        </details>
+      </div>
+
       <div class="res-panel active" data-panel="raymond-ai">
+        <h3 class="resource-heading">雷小蒙說 AI</h3>
         <div class="video-picks">
           <a class="video-pick" href="https://www.youtube.com/watch?v=JxIEUImTANY" data-track-cta="video-JxIEUImTANY" target="_blank" rel="noopener">
             <div class="video-image"><img src="https://i.ytimg.com/vi/JxIEUImTANY/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy"><span>▶　06:52</span></div>
@@ -381,37 +414,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         </details>
       </div>
 
-      <div class="res-panel" data-panel="path">
-        <ol class="start-line" aria-label="新手三步">
-          <li>
-            <h3>認識 AI Agent</h3>
-            <p>同一張報價單，聊天機器人和 AI 助理能各自幫什麼忙？</p>
-            <a href="/learn/ai-agent-basics/" data-track-cta="study-basics">看圖解 →</a>
-          </li>
-          <li>
-            <h3>裝好工具</h3>
-            <p>用手邊的電腦，選 Claude Code 或 Codex 開始。</p>
-            <a href="/learn/mac-setup/" data-track-cta="study-mac">Mac 安裝 →</a>
-            <a href="/learn/mac-setup/#windows" data-track-cta="study-windows">Windows →</a>
-          </li>
-          <li>
-            <h3>核對第一張報價單</h3>
-            <p>看 AI 算出的金額，找出寄給客戶前要確認的地方。</p>
-            <a href="/learn/first-task/" data-track-cta="study-first-task">試做一題 →</a>
-          </li>
-        </ol>
-        <details class="resource-more">
-          <summary>做完了，想再練習？</summary>
-          <div class="extra-practice">
-            <a href="/learn/project-handoff/">換一個 AI 接手工作 →</a>
-            <a href="/learn/multi-agent/">什麼時候需要多個 AI？ →</a>
-            <a href="#starter-kit" data-track-cta="study-starter-kit">Starter Kit 設定包 →</a>
-          </div>
-        </details>
-      </div>
-
       <!-- 安裝設定 -->
       <div class="res-panel" data-panel="setup">
+        <h3 class="resource-heading">安裝設定</h3>
         <!-- 影片教學 -->
         <div class="res-bookmarks">
           <a href="https://www.youtube.com/watch?v=GRhg_ZZswmQ" class="res-bookmark" target="_blank">
@@ -631,6 +636,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
       <!-- 案例應用 -->
       <div class="res-panel" data-panel="cases">
+        <h3 class="resource-heading">案例應用</h3>
         <div class="res-bookmarks">
           <a href="https://www.youtube.com/watch?v=KuPtiexri3Q" class="res-bookmark" target="_blank" rel="noopener">
             <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/KuPtiexri3Q/maxresdefault.jpg" alt="把 AI 訓練成專家顧問，還是幫你工作的助手員工？ft.瓦基" loading="lazy">
@@ -729,6 +735,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
       <!-- 技術文件 -->
       <div class="res-panel" data-panel="docs">
+        <h3 class="resource-heading">技術文件</h3>
         <div class="res-grid">
           <a href="https://code.claude.com/docs/en/overview" class="res-card" target="_blank">
             <div class="res-card-body">
@@ -833,6 +840,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
       <!-- 雷蒙教學文 -->
       <div class="res-panel" data-panel="blog">
+        <h3 class="resource-heading">雷蒙教學文</h3>
         <div class="res-grid">
           <a href="https://raymondhouch.com/lifehacker/digital-workflow/zeabur-migration-guide/"
             class="res-card" target="_blank" rel="noopener" data-track-cta="blog-zeabur-migration">
@@ -2532,6 +2540,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
     });
     window.addEventListener('hashchange', followResourceLink);
     selectResource(resourceRoutes[location.hash] || 'raymond-ai');
+    document.getElementById('resources').classList.add('tabs-ready');
     if (location.hash.startsWith('#tab-') || location.hash === '#starter-kit') followResourceLink();
 
     // Starter Kit accordion
@@ -2917,8 +2926,12 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <dialog id="quick-reader" aria-labelledby="reader-label">
   <div class="reader-bar">
     <strong id="reader-label">免費導讀</strong>
-    <button type="button" id="reader-close" autofocus>關閉　×</button>
+    <button type="button" id="reader-share" hidden aria-live="polite">複製文章連結</button>
+    <button type="button" id="reader-close" autofocus aria-label="關閉閱讀視窗">關閉　×</button>
   </div>
+  <label id="reader-manual" hidden>請手動複製文章連結
+    <input type="url" readonly aria-label="文章連結">
+  </label>
   <div id="reader-scroll" tabindex="0"></div>
 </dialog>
 <template id="reader-offer"><aside class="course-options" aria-label="付費課程">
@@ -3052,7 +3065,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
   }
 }</script>
 <script src="/learn/practice.js" defer></script>
-<script src="/learn/reader.js?v=20261219-5" defer></script>
+<script src="/learn/reader.js?v=20261220-1" defer></script>
 </body>
 
 </html>

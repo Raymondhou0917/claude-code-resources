@@ -1,7 +1,7 @@
 /* ===== block 1 ===== */
 /* Glow Sans TC Wide: site-wide glyph subset; regenerate with scripts/subset-fonts.py. */
-@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-Bold.woff2?v=14') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-ExtraBold.woff2?v=14') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-Bold.woff2?v=15') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-ExtraBold.woff2?v=15') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
 
 /* ========== Reset & Base ========== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1509,8 +1509,15 @@ a.path-item .path-num {
   .res-tab-icon svg { width: 20px; height: 20px; }
 }
 
-.res-panel { display: none; }
-.res-panel.active { display: block; }
+/* All resource links stay readable until the tab controls are ready. */
+#resources:not(.tabs-ready) .res-tabs,
+#resources.tabs-ready .resource-heading,
+#resources.tabs-ready .res-panel:not(.active) { display: none; }
+#resources .resource-heading { text-align: center; margin: 28px auto 16px; font-size: 21px; }
+#resources:not(.tabs-ready) .sk-body { max-height: none; }
+#resources:not(.tabs-ready) .sk-chevron,
+#resources:not(.tabs-ready) .sk-btn--primary { display: none; }
+#resources:not(.tabs-ready) .sk-head { pointer-events: none; }
 
 /* Notion-style bookmark cards */
 /* 精選新影片：Codex 桌面版（小張、置中、文字獨立於影片下方） */
