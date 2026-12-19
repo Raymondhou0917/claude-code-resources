@@ -212,7 +212,7 @@ h3 { font-size: 1.15rem; font-weight: 700; }
   align-items: center;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .navbar-links {
     display: flex;
     position: absolute;
@@ -235,7 +235,7 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 
 .navbar-cta { display: none; }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .navbar-cta { display: block; }
 }
 
@@ -282,7 +282,7 @@ h3 { font-size: 1.15rem; font-weight: 700; }
   color: var(--text);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .nav-mobile-toggle { display: none; }
 }
 
@@ -3632,6 +3632,7 @@ div.course-lesson,
 .vs-return { min-height: 44px; font-size: 16px; }
 .vs-watch span { color: #ae4320; }
 .vs iframe { width: 100%; aspect-ratio: 16/9; border: 0; }
+.vs-pair thead img { width: 36px; height: 36px; }
 .vs-pair { background: white; margin: 16px 0 10px; }
 .vs-bot-body h3 { text-align: center; }
 .vs-table td { overflow-wrap: anywhere; }
@@ -4008,4 +4009,9 @@ div.course-lesson,
   .vs-table thead span { font-size: 15px; }
 
   .vs-more > summary { font-size: 14px; }
+}
+
+@media (max-width: 375px) {
+  .guide-header .guide-nav { padding-inline: 12px; gap: 6px; }
+  .guide-header .guide-nav .guide-brand { gap: 5px; }
 }

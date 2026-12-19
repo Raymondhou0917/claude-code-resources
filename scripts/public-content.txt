@@ -30,6 +30,8 @@ images/icons/antigravity-color.svg
 images/icons/brand-touch.png
 images/icons/claude-color.svg
 images/icons/claude.svg
+images/icons/grok-bot.png
+images/icons/meta-muse.png
 images/icons/codex-color.svg
 images/icons/openai.svg
 images/og-image.jpg
