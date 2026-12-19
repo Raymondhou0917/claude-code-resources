@@ -136,7 +136,14 @@
   <link rel="stylesheet" href="/learn/learn.css">
   <link rel="stylesheet" href="/learn/practice.css">
   <link rel="stylesheet" href="/learn/reader.css?v=20261220-1">
-  <noscript><style>.vs .vs-watch { display: none; } #countdownBar { position: static; transform: none; width: fit-content; margin: 1.5rem auto; }</style></noscript>
+  <noscript>
+    <style>
+      .vs .vs-watch, .nav-mobile-toggle, #newsletter form { display: none; }
+      #navbar { position: absolute; }
+      #countdownBar { position: static; transform: none; width: fit-content; margin: 1.5rem auto; }
+      .reveal { opacity: 1; transform: none; }
+    </style>
+  </noscript>
 </head>
 
 <body>
@@ -1072,6 +1079,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       <!-- 雷蒙週報訂閱 -->
       <div class="showcase-subscribe" id="newsletter">
         <div><h3>訂閱雷蒙週報</h3><p>每週一封信，分享 AI 工作實例。</p></div>
+        <noscript><p>請開啟 JavaScript 後再訂閱週報。</p></noscript>
         <form class="showcase-subscribe-form" onsubmit="kitSubscribe(event, this)">
           <input type="email" name="email_address" aria-label="電子信箱" autocomplete="email" placeholder="輸入你的 Email" required>
           <button type="submit">免費訂閱</button>

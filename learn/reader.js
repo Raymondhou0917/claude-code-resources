@@ -20,6 +20,8 @@
     const url = field.value;
     const signal = request.signal;
     if (!url || signal.aborted) return;
+    clearTimeout(shareTimer);
+    share.textContent = '複製文章連結';
     try {
       await navigator.clipboard.writeText(url);
       if (signal.aborted) return;
