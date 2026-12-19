@@ -20,17 +20,34 @@ for name, coverage in json.loads((ROOT / 'fonts/coverage.json').read_text()).ite
         raise SystemExit(f'{name}: missing glyphs {"".join(sorted(missing))}; run scripts/subset-fonts.py')
 OUT.mkdir(exist_ok=True)
 FILES = ['index.html', 'styles.css', 'robots.txt', 'sitemap.xml', '404.html', '_headers', 'site.webmanifest']
-DIRS = ['assets/ramka', 'images', 'fonts', 'starter-kit', 'env-installer', 'learn']
-ALLOWED = {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif", ".woff2", ".md", ".sh", ".zip"}
-for name in FILES:
-    shutil.copy2(ROOT / name, OUT / name)
+# New lessons and downloadable files require explicit public review.
+# Do not recursively publish course folders or incidental files.
+PUBLIC_CONTENT = (ROOT / 'scripts/public-content.txt').read_text().splitlines()
+for path in FILES + PUBLIC_CONTENT:
+    src = ROOT / path
+    if (not src.is_file() or src.resolve() != src or
+            (path not in FILES and not path.startswith(('learn/', 'starter-kit/', 'env-installer/', 'images/'))) or
+            '..' in src.parts):
+        raise SystemExit(f'Invalid public resource: {path}')
+    if src.suffix in {'.md', '.html', '.sh', '.js'}:
+        text = src.read_text()
+        if re.search(r'僅供付費學員|僅限購買本課程|禁止公開轉載|lifehacker-tw/(?:ai-agent-bootcamp|claude-code-mini-course)(?:/|$)', text):
+            raise SystemExit(f'Check permission before publishing {path}')
+    target = OUT / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, target)
+DIRS = ['assets/ramka', 'fonts']
+ALLOWED = {
+    "assets/ramka": {".js", ".css"},
+    "fonts": {".woff2"},
+}
 for folder in DIRS:
     for src in (ROOT / folder).rglob("*"):
         if not src.is_file() or src.is_symlink() or any(x.startswith(".") for x in src.relative_to(ROOT).parts):
             continue
         if any(part in {"tests", "_originals-backup"} for part in src.parts):
             continue
-        if src.suffix.lower() not in ALLOWED and src != ROOT / 'fonts/OFL.txt' and not (src.parent == ROOT / 'assets/ramka' and (src.name.endswith('.LEGAL.txt') or src.name == 'THIRD-PARTY-LICENSES.txt')):
+        if src.suffix.lower() not in ALLOWED[folder] and src != ROOT / 'fonts/OFL.txt' and not (src.parent == ROOT / 'assets/ramka' and (src.name.endswith('.LEGAL.txt') or src.name == 'THIRD-PARTY-LICENSES.txt')):
             continue
         target = OUT / src.relative_to(ROOT)
         target.parent.mkdir(parents=True, exist_ok=True)
