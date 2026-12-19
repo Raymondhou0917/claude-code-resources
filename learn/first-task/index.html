@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-TW" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code、Codex 做完了，怎麼驗收？｜雷蒙的 AI 自學站</title>
+  <meta name="description" content="用一張故意算錯的報價單，練習在 Claude Code 或 Codex 寫出驗收條件、核對算式，並保留一份能回頭比對的原檔。">
+  <meta name="author" content="雷蒙三十 Raymond">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cc.lifehacker.tw/learn/first-task/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Code、Codex 做完了，怎麼驗收？">
+  <meta property="og:description" content="用一張故意算錯的報價單，練習在 Claude Code 或 Codex 寫出驗收條件、核對算式，並保留一份能回頭比對的原檔。">
+  <meta property="og:url" content="https://cc.lifehacker.tw/learn/first-task/">
+  <meta property="og:site_name" content="雷蒙的 AI 自學站">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://cc.lifehacker.tw/images/og-image.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Code、Codex 做完了，怎麼驗收？">
+  <meta name="twitter:description" content="用一張故意算錯的報價單，練習在 Claude Code 或 Codex 寫出驗收條件、核對算式，並保留一份能回頭比對的原檔。">
+  <meta name="twitter:image" content="https://cc.lifehacker.tw/images/og-image.jpg?v=2">
+  <link rel="icon" type="image/svg+xml" href="/images/icons/claude-color.svg">
+  <link rel="apple-touch-icon" href="/images/icons/brand-touch.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#F4EBE1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/learn/learn.css">
+  <link rel="stylesheet" href="/learn/practice.css">
+  <script src="/learn/practice.js" defer></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://lifehacker.tw/#organization",
+      "name": "雷蒙三十",
+      "alternateName": [
+        "Lifehacker",
+        "雷蒙三十 Lifehacker"
+      ],
+      "url": "https://lifehacker.tw/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://image.lifehacker.tw/lifehacker-pic/logo-raymond-30.png"
+      },
+      "founder": {
+        "@id": "https://raymondhouch.com/#person"
+      },
+      "sameAs": [
+        "https://www.youtube.com/c/yuiraymond",
+        "https://www.facebook.com/raymondhou0917/",
+        "https://www.instagram.com/yuiraymond/",
+        "https://www.threads.net/@raymond0917",
+        "https://x.com/Raymond_Hou_"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://raymondhouch.com/#person",
+      "name": "侯智薰",
+      "alternateName": [
+        "雷蒙",
+        "Raymond Hou"
+      ],
+      "url": "https://raymondhouch.com/",
+      "jobTitle": "創辦人／數位工作顧問",
+      "worksFor": {
+        "@id": "https://lifehacker.tw/#organization"
+      },
+      "sameAs": [
+        "https://raymondhouch.com/",
+        "https://wiki.lifehacker.tw/",
+        "https://www.youtube.com/c/yuiraymond",
+        "https://www.facebook.com/raymondhou0917/",
+        "https://www.instagram.com/yuiraymond/",
+        "https://www.threads.net/@raymond0917",
+        "https://x.com/Raymond_Hou_"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cc.lifehacker.tw/#website",
+      "url": "https://cc.lifehacker.tw/",
+      "name": "雷蒙的 AI 自學站",
+      "inLanguage": "zh-Hant-TW",
+      "publisher": {
+        "@id": "https://lifehacker.tw/#organization"
+      },
+      "description": "非工程師的 AI Agent 學習資源，提供 Claude Code、Codex 免費教學、新手三步與設定包。",
+      "alternateName": [
+        "Claude Code 中文教學",
+        "Codex 中文教學"
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://cc.lifehacker.tw/learn/first-task/#article",
+      "url": "https://cc.lifehacker.tw/learn/first-task/",
+      "headline": "Claude Code、Codex 做完了，怎麼驗收？",
+      "description": "用一張故意算錯的報價單，練習在 Claude Code 或 Codex 寫出驗收條件、核對算式，並保留一份能回頭比對的原檔。",
+      "inLanguage": "zh-Hant-TW",
+      "author": {
+        "@id": "https://raymondhouch.com/#person"
+      },
+      "publisher": {
+        "@id": "https://lifehacker.tw/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://cc.lifehacker.tw/#website"
+      },
+      "isAccessibleForFree": true,
+      "image": "https://cc.lifehacker.tw/images/og-image.jpg?v=2"
+    }
+  ]
+}</script>
+  <link rel="stylesheet" href="/learn/reader.css">
+</head>
+<body class="guide-page practice">
+<a class="guide-skip" href="#lesson">跳到教學</a>
+<header class="guide-header"><nav class="guide-nav"><a class="guide-brand" href="/"><img src="/images/icons/claude-color.svg" alt="">雷蒙的 AI 自學站</a><a href="/#path">新手三步 ↗</a></nav></header>
+<main class="guide-shell"><div class="guide-layout">
+<article class="guide-article" id="lesson"><div class="kicker">報價單實作　01 / 03　·　免費教學</div>
+<h1>Claude Code、Codex 做完了，怎麼驗收？</h1><div class="guide-content">
+
+<p class="intro">你請 AI 整理報價，它交回一張排得很漂亮的單子。寄給客人之前，先遮住合計，自己算一次。這個數字就是你驗收 AI 的第一個依據。</p>
+<section class="sheet"><header><span>小島印刷社　Q-031</span><span>試著選一個答案</span></header>
+ <h2>這張單可以寄出了嗎？</h2><div class="line"><span>活動桌牌</span><strong>350 元 × 3 組</strong></div><div class="line"><span>同一地址運費</span><strong>80 元</strong></div><div class="line"><span>報價單合計</span><strong>1,030 元</strong></div>
+ <div class="answers"><button type="button" aria-pressed="false" data-feedback="再乘一次看看。光是桌牌就要 1,050 元，還沒加運費。">可以寄</button><button type="button" aria-pressed="false" data-feedback="桌牌小計和報價差 20 元。別忘了，寄件還要收一次運費。">少算 20 元</button><button type="button" aria-pressed="false" data-feedback="抓到了！1,050 元加 80 元是 1,130 元，原報價少了 100 元。">少算 100 元</button></div><div class="feedback" role="status"></div>
+ <details><summary>看完整解法</summary><p>350 × 3 ＋ 80 ＝ 1,130。再用 1,130 減掉原報價 1,030，差額是 100 元。這張練習單沒有折扣或其他費用。</p></details></section>
+<h2>先把答案留在自己手上</h2>
+<p>在電腦上建一個空資料夾「報價練習」，下載下方的 <code>quote.md</code> 放進去。這是一份純文字檔，用一般文字編輯器就能打開。先讀一次，保留下載原檔當備份。</p>
+<p><a class="download" href="quote.md" download>下載練習報價單 ↓</a></p>
+<p>在 Claude Code 或 Codex 打開這個資料夾。第一次用的話，從<a href="/learn/mac-setup/">安裝導讀</a>開始。這次不用上傳客戶的真實資料，也不用給 AI 信箱權限。</p>
+<div class="film"><button type="button" aria-label="播放影片，從 02:14 開始" data-video="JxIEUImTANY" data-start="134"><img src="https://i.ytimg.com/vi/JxIEUImTANY/mqdefault.jpg" width="320" height="180" alt=""></button>
+ <div><div class="label">雷小蒙說 AI　02:14 起</div>
+ <a href="https://www.youtube.com/watch?v=JxIEUImTANY&amp;t=134s" target="_blank" rel="noopener">AI 做的東西，你敢直接交出去嗎？</a><p>先聽雷小蒙怎麼訂過關條件，再試試下方的指令。</p></div></div>
+<h2>請 AI 留下你能核對的算式</h2>
+<p>如果你只問「是不是少算了 100 元」，就很難分辨它有沒有重算。給它原始資料和交件格式，把你的答案留到最後再對。</p>
+<div class="prompt"><div class="exercise-head">貼到練習資料夾的對話<button type="button" class="copy">複製指令</button></div><pre><code>讀取 quote.md，按單價、數量與配送條件重新計算。
+請列出原報價、商品小計、運費、完整算式和差額，說明多收或少收。
+只新增 check.md，不改原檔，不寄信。若結果檔已存在，先停下來。</code></pre></div>
+<h2>打開檔案，逐項對答案</h2>
+<ol><li><strong>看原檔。</strong>打開 <code>quote.md</code>，原報價應該仍是 1,030 元。若已被改掉，先用備份比對，換個空資料夾重做。</li>
+<li><strong>看新檔。</strong>打開 <code>check.md</code>，應該能看到 350 × 3 ＋ 80 ＝ 1,130，還要寫清楚「少收 100 元」。只有對話裡出現答案，仍缺交件檔。</li>
+<li><strong>換一個條件。</strong>另建一份副本，把數量改成 4 組，其他欄位不動。請 AI 讀副本，結果另存 <code>check-4.md</code>。這次應為 1,480 元，跟原報價差 450 元。</li></ol>
+<p>如果第二次還是 1,130 元，先請它指出讀到的檔名和數量。這比把同一句指令再貼一次，更容易找到哪裡出了問題。</p>
+</div>
+<aside class="course-options" aria-label="付費課程">
+  <strong>想把練習用在自己的工作？</strong>
+  <div><a data-track-cta="reader-mini" href="https://lifehacker.tw/courses/24hr-claude-code-tutorial?affcode=cc-resources&amp;utm_source=cc-resources&amp;utm_medium=website&amp;utm_campaign=mini-course-preorder&amp;utm_content=guide" target="_blank" rel="noopener"><b>自學迷你課 ↗</b><span>看完整教學與進階設定包</span></a>
+  <a data-track-cta="reader-bootcamp" href="https://ai.lifehacker.tw/course/?utm_source=cc-resources&amp;utm_medium=website&amp;utm_campaign=ai-agent-bootcamp&amp;utm_content=guide" target="_blank" rel="noopener"><b>超級 AI 個體陪跑課 ↗</b><span>看課綱、陪跑方式與報名資訊</span></a></div>
+</aside>
+        <nav class="guide-next"><p>接著練習</p><a href="/learn/project-handoff/">換個對話，讓下一個 AI 也能重算 →</a></nav>
+<footer class="guide-footer">雷蒙三十　·　練習資料皆為虛構。使用 AI 工具時，費用依你的方案而定。</footer></article>
+<nav class="guide-toc" aria-label="報價單實作系列"><b>報價單實作</b><a href="/learn/first-task/" aria-current="page"><span>01</span>驗收成果</a><a href="/learn/project-handoff/"><span>02</span>交接任務</a><a href="/learn/multi-agent/"><span>03</span>分工判斷</a></nav></div></main></body></html>

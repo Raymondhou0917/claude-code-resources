@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-TW" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一個 AI 就夠了嗎？什麼時候該用多個 Agent？｜雷蒙的 AI 自學站</title>
+  <meta name="description" content="用一張寄往兩個地址的報價單，練習判斷哪些任務適合一個 AI 做到底，哪些值得多找一個 Agent 獨立複核。">
+  <meta name="author" content="雷蒙三十 Raymond">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cc.lifehacker.tw/learn/multi-agent/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="一個 AI 就夠了嗎？什麼時候該用多個 Agent？">
+  <meta property="og:description" content="用一張寄往兩個地址的報價單，練習判斷哪些任務適合一個 AI 做到底，哪些值得多找一個 Agent 獨立複核。">
+  <meta property="og:url" content="https://cc.lifehacker.tw/learn/multi-agent/">
+  <meta property="og:site_name" content="雷蒙的 AI 自學站">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://cc.lifehacker.tw/images/og-image.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="一個 AI 就夠了嗎？什麼時候該用多個 Agent？">
+  <meta name="twitter:description" content="用一張寄往兩個地址的報價單，練習判斷哪些任務適合一個 AI 做到底，哪些值得多找一個 Agent 獨立複核。">
+  <meta name="twitter:image" content="https://cc.lifehacker.tw/images/og-image.jpg?v=2">
+  <link rel="icon" type="image/svg+xml" href="/images/icons/claude-color.svg">
+  <link rel="apple-touch-icon" href="/images/icons/brand-touch.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#F4EBE1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/learn/learn.css">
+  <link rel="stylesheet" href="/learn/practice.css">
+  <script src="/learn/practice.js" defer></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://lifehacker.tw/#organization",
+      "name": "雷蒙三十",
+      "alternateName": [
+        "Lifehacker",
+        "雷蒙三十 Lifehacker"
+      ],
+      "url": "https://lifehacker.tw/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://image.lifehacker.tw/lifehacker-pic/logo-raymond-30.png"
+      },
+      "founder": {
+        "@id": "https://raymondhouch.com/#person"
+      },
+      "sameAs": [
+        "https://www.youtube.com/c/yuiraymond",
+        "https://www.facebook.com/raymondhou0917/",
+        "https://www.instagram.com/yuiraymond/",
+        "https://www.threads.net/@raymond0917",
+        "https://x.com/Raymond_Hou_"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://raymondhouch.com/#person",
+      "name": "侯智薰",
+      "alternateName": [
+        "雷蒙",
+        "Raymond Hou"
+      ],
+      "url": "https://raymondhouch.com/",
+      "jobTitle": "創辦人／數位工作顧問",
+      "worksFor": {
+        "@id": "https://lifehacker.tw/#organization"
+      },
+      "sameAs": [
+        "https://raymondhouch.com/",
+        "https://wiki.lifehacker.tw/",
+        "https://www.youtube.com/c/yuiraymond",
+        "https://www.facebook.com/raymondhou0917/",
+        "https://www.instagram.com/yuiraymond/",
+        "https://www.threads.net/@raymond0917",
+        "https://x.com/Raymond_Hou_"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cc.lifehacker.tw/#website",
+      "url": "https://cc.lifehacker.tw/",
+      "name": "雷蒙的 AI 自學站",
+      "inLanguage": "zh-Hant-TW",
+      "publisher": {
+        "@id": "https://lifehacker.tw/#organization"
+      },
+      "description": "非工程師的 AI Agent 學習資源，提供 Claude Code、Codex 免費教學、新手三步與設定包。",
+      "alternateName": [
+        "Claude Code 中文教學",
+        "Codex 中文教學"
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://cc.lifehacker.tw/learn/multi-agent/#article",
+      "url": "https://cc.lifehacker.tw/learn/multi-agent/",
+      "headline": "一個 AI 就夠了嗎？什麼時候該用多個 Agent？",
+      "description": "用一張寄往兩個地址的報價單，練習判斷哪些任務適合一個 AI 做到底，哪些值得多找一個 Agent 獨立複核。",
+      "inLanguage": "zh-Hant-TW",
+      "author": {
+        "@id": "https://raymondhouch.com/#person"
+      },
+      "publisher": {
+        "@id": "https://lifehacker.tw/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://cc.lifehacker.tw/#website"
+      },
+      "isAccessibleForFree": true,
+      "image": "https://cc.lifehacker.tw/images/og-image.jpg?v=2"
+    }
+  ]
+}</script>
+  <link rel="stylesheet" href="/learn/reader.css">
+</head>
+<body class="guide-page practice">
+<a class="guide-skip" href="#lesson">跳到教學</a>
+<header class="guide-header"><nav class="guide-nav"><a class="guide-brand" href="/"><img src="/images/icons/claude-color.svg" alt="">雷蒙的 AI 自學站</a><a href="/#path">新手三步 ↗</a></nav></header>
+<main class="guide-shell"><div class="guide-layout">
+<article class="guide-article" id="lesson"><div class="kicker">報價單實作　03 / 03　·　免費教學</div>
+<h1>一個 AI 就夠了嗎？什麼時候該用多個 Agent？</h1><div class="guide-content">
+
+<p class="intro">同一份報價，兩個 AI 都算出 1,130 元，還是可能一起錯。假如第二個 AI 只拿到第一份草稿，它根本不知道客人要寄兩個地方。</p>
+<section class="sheet"><header><span>小島印刷社　追加單 Q-032</span><span>試著選一個答案</span></header>
+ <h2>要抓出漏收的運費，第二個 AI 先看哪份？</h2><div class="line"><span>訂購需求</span><strong>台北 2 組，台中 1 組</strong></div><div class="line"><span>草稿</span><strong>桌牌 1,050 元 ＋ 運費 80 元</strong></div>
+ <div class="answers"><button type="button" aria-pressed="false" data-feedback="算式加得沒錯，草稿卻沒寫有兩個地址。還缺原始需求。">只看報價草稿</button><button type="button" aria-pressed="false" data-feedback="對。讓它先列地址和費用，再拿兩份結果比對。">獨立讀客人的需求</button></div><div class="feedback" role="status"></div>
+ <details><summary>看完整解法</summary><p>每個地址收一次 80 元。350 × 3 ＋ 80 × 2 ＝ 1,210 元。草稿少收了第二個地址的 80 元。</p></details></section>
+<h2>先分辨工作能不能拆開</h2>
+<p>Agent 就是能讀資料、使用工具、完成任務的 AI。寫報價、改版面、匯出成品，後一步都要等前一步完成，交給同一個 AI 做通常更省事。</p>
+<p>如果你想找出漏項，第二個 AI 才有一個明確的工作。你可以開兩個新對話來練習，不需要安裝團隊工具。兩個對話仍可能犯同一種錯，所以要保留自己能核對的算式。</p>
+<div class="film"><button type="button" aria-label="播放影片，從 07:04 開始" data-video="MzqJ2tm_25c" data-start="424"><img src="https://i.ytimg.com/vi/MzqJ2tm_25c/mqdefault.jpg" width="320" height="180" alt=""></button>
+ <div><div class="label">雷小蒙說 AI　07:04 起</div>
+ <a href="https://www.youtube.com/watch?v=MzqJ2tm_25c&amp;t=424s" target="_blank" rel="noopener">為什麼一般人不需要 AI Agent Team？｜一整隊 AI 竟輸給一個 AI，多 Agent 的 4 個隱形代價</a><p>從 07:04 看適合分工的情況。07:52 接著談誰能改檔案。</p></div></div>
+<h2>用兩個對話做一次獨立複核</h2>
+<p>下載兩個檔案。把訂購需求放進資料夾 A，再複製一份到資料夾 B。只有 A 放入報價草稿。B 先看不到草稿，才有機會發現草稿漏掉的條件。</p>
+<p><a class="download" href="order.md" download>下載訂購需求 ↓</a> <a class="download" href="draft.md" download>下載報價草稿 ↓</a></p>
+<div class="prompt"><div class="exercise-head">對話 A，開啟資料夾 A<button type="button" class="copy">複製指令</button></div><pre><code>讀 order.md 和 draft.md，逐項核對原始需求和草稿。
+列出地址、組數、商品小計和每筆運費，另存 review.md。
+原檔不要改，不要寄出。</code></pre></div>
+<div class="prompt"><div class="exercise-head">對話 B，開啟資料夾 B<button type="button" class="copy">複製指令</button></div><pre><code>只讀 order.md。請按地址列出數量和費用，算出應收總額。
+每一筆金額都要說明依據，直接回在對話中，不寫入任何檔案。</code></pre></div>
+<h2>兩份結果不同，該信誰？</h2>
+<p>先對地址，再對金額。台北是 350 × 2 ＋ 80 ＝ 780 元，台中是 350 ＋ 80 ＝ 430 元，合計 1,210 元。若有人算出 1,130 元，回頭看他列了幾筆運費。若算到 1,290 元，可能把每一組都算了一次運費。</p>
+<p>只讓 A 根據你確認過的結果另存修正版。最後自己打開檔案，確認兩個地址、三組桌牌、兩筆運費都在。這樣兩個對話就不會同時改到同一份文件。</p>
+<h2>下次還要開第二個對話嗎？</h2>
+<p>記下這次多花了幾分鐘、B 抓到哪些 A 沒發現的錯。若一張單自己兩眼就能核完，下次一個 AI 加自己複查就夠了。若有十張各自獨立的需求單，可以按單號分工，每份成果只交給一個人改。</p>
+</div>
+<aside class="course-options" aria-label="付費課程">
+  <strong>想把練習用在自己的工作？</strong>
+  <div><a data-track-cta="reader-mini" href="https://lifehacker.tw/courses/24hr-claude-code-tutorial?affcode=cc-resources&amp;utm_source=cc-resources&amp;utm_medium=website&amp;utm_campaign=mini-course-preorder&amp;utm_content=guide" target="_blank" rel="noopener"><b>自學迷你課 ↗</b><span>看完整教學與進階設定包</span></a>
+  <a data-track-cta="reader-bootcamp" href="https://ai.lifehacker.tw/course/?utm_source=cc-resources&amp;utm_medium=website&amp;utm_campaign=ai-agent-bootcamp&amp;utm_content=guide" target="_blank" rel="noopener"><b>超級 AI 個體陪跑課 ↗</b><span>看課綱、陪跑方式與報名資訊</span></a></div>
+</aside>
+        <nav class="guide-next"><p>接著練習</p><a href="/#path">回到新手三步 →</a></nav>
+<footer class="guide-footer">雷蒙三十　·　練習資料皆為虛構。使用 AI 工具時，費用依你的方案而定。</footer></article>
+<nav class="guide-toc" aria-label="報價單實作系列"><b>報價單實作</b><a href="/learn/first-task/"><span>01</span>驗收成果</a><a href="/learn/project-handoff/"><span>02</span>交接任務</a><a href="/learn/multi-agent/" aria-current="page"><span>03</span>分工判斷</a></nav></div></main></body></html>

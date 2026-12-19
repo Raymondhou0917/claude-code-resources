@@ -15,11 +15,9 @@
 
 AI Agent 自學入口（[cc.lifehacker.tw](https://cc.lifehacker.tw)），包含：
 
-- **四步自學路徑** — 認識 AI Agent → 安裝工具 → 第一個任務 → Starter Kit，每一步附教材與完成目標
-- **獨立免費導讀** — [AI Agent 入門](https://cc.lifehacker.tw/learn/ai-agent-basics/)與 [Mac 安裝圖解](https://cc.lifehacker.tw/learn/mac-setup/)，無 JavaScript 也能閱讀；舊 `#lesson-1`、`#lesson-2` 連結自動轉到新頁
-
-- **精選免費資源** — 安裝教學、應用案例、技術文件，依場景分類
-- **免費導讀** —〈AI Agent 是什麼？〉、〈Mac 一鍵環境安裝包〉圖解（[直接開安裝包教學](https://cc.lifehacker.tw/#lesson-2)）
+- **精選免費資源** — 預設顯示「雷小蒙說 AI」影片。「新手三步」分頁（`#path`）從認識 AI Agent、安裝工具到核對報價單。延伸練習與 Starter Kit 另列。
+- **浮窗導讀** — 五篇免費教學也可直接開啟獨立網址。舊 `#lesson-1`、`#lesson-2` 連結可開啟入門及安裝導讀。
+- **訂閱與選課** — `#newsletter` 沿用 Kit 表單，`#waitlist` 提供迷你課及陪跑課的報名入口。
 - **Starter Kit 設定包** — 6 份可直接丟給 AI 執行的設定文件
 - **迷你課程導覽** — 由淺入深的系列教學，每篇獨立閱讀
 - **應用案例展示** — 非工程師用 Claude Code 實際打造的工具

@@ -5,12 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Claude Code、Codex 自學指南｜安裝教學與設定包</title>
-  <meta name="description" content="非工程師的 AI Agent 學習資源：從認識 AI Agent、安裝 Claude Code 或 Codex，到完成第一個任務與使用 Starter Kit 設定包。免費繁體中文導讀、影片與四步學習路徑，由雷蒙三十整理。">
+  <meta name="description" content="給非工程師的 AI Agent 免費教學。看雷小蒙說 AI 影片，跟著新手三步認識 AI Agent、安裝工具、練習核對報價單，也能訂閱雷蒙週報或比較迷你課與陪跑大課。">
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cc.lifehacker.tw/">
   <meta property="og:title" content="Claude Code、Codex 自學指南｜安裝教學與設定包">
-  <meta property="og:description" content="給非工程師的四步自學路徑：認識 AI Agent、安裝工具、完成第一個任務，再用設定包建立自己的工作方式。免費繁體中文導讀與影片，由雷蒙三十整理。">
+  <meta property="og:description" content="給非工程師的 AI Agent 免費教學。看雷小蒙說 AI 影片，跟著新手三步認識 AI Agent、安裝工具、練習核對報價單，也能訂閱雷蒙週報或比較迷你課與陪跑大課。">
   <meta property="og:image" content="https://cc.lifehacker.tw/images/og-image.jpg?v=2">
   <meta property="og:image:width" content="1890">
   <meta property="og:image:height" content="1060">
@@ -19,7 +19,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Claude Code、Codex 自學指南｜安裝教學與設定包">
-  <meta name="twitter:description" content="給非工程師的四步自學路徑：認識 AI Agent、安裝工具、完成第一個任務，再用設定包建立自己的工作方式。免費繁體中文導讀與影片，由雷蒙三十整理。">
+  <meta name="twitter:description" content="給非工程師的 AI Agent 免費教學。看雷小蒙說 AI 影片，跟著新手三步認識 AI Agent、安裝工具、練習核對報價單，也能訂閱雷蒙週報或比較迷你課與陪跑大課。">
   <meta name="twitter:image" content="https://cc.lifehacker.tw/images/og-image.jpg?v=2">
   <meta name="twitter:site" content="@Raymond_Hou_">
   <!-- SEO -->
@@ -36,7 +36,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261219-5">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B37GWLVFYZ"></script>
   <script>
@@ -123,7 +123,7 @@
             "publisher": {
                 "@id": "https://lifehacker.tw/#organization"
             },
-            "description": "非工程師的 AI Agent 學習資源，提供 Claude Code、Codex 免費教學、四步學習路徑與設定包。",
+            "description": "非工程師的 AI Agent 學習資源，提供 Claude Code、Codex 免費教學、新手三步與設定包。",
             "alternateName": [
                 "Claude Code 中文教學",
                 "Codex 中文教學"
@@ -133,6 +133,10 @@
 }
     </script>
   
+  <link rel="stylesheet" href="/learn/learn.css">
+  <link rel="stylesheet" href="/learn/practice.css">
+  <link rel="stylesheet" href="/learn/reader.css">
+  <noscript><style>.vs .vs-watch { display: none; } #countdownBar { position: static; transform: none; width: fit-content; margin: 1.5rem auto; }</style></noscript>
 </head>
 
 <body>
@@ -146,14 +150,14 @@
     <ul class="navbar-links">
       <li><a href="#why">為什麼要學？</a></li>
       <li><a href="#resources">免費學習資源</a></li>
-      <li><a href="#path">學習路徑</a></li>
+      <li><a href="#waitlist">課程比較</a></li>
       <li><a href="#student-showcase">學員作品</a></li>
       <li><a href="#showcase">應用案例</a></li>
       <li><a href="#faq">常見問答</a></li>
     </ul>
 
     <div class="navbar-cta">
-      <a href="#path" data-track-cta="navbar"><span>開始學習</span></a>
+      <a href="#newsletter" data-track-cta="navbar"><span>訂閱週報</span></a>
     </div>
 
     <button class="nav-mobile-toggle" onclick="document.getElementById('mobileMenu').classList.add('open')"
@@ -179,12 +183,12 @@
     </button>
     <a href="#why" onclick="document.getElementById('mobileMenu').classList.remove('open')">為什麼要學？</a>
     <a href="#resources" onclick="document.getElementById('mobileMenu').classList.remove('open')">免費學習資源</a>
-    <a href="#path" onclick="document.getElementById('mobileMenu').classList.remove('open')">學習路徑</a>
+    <a href="#waitlist" onclick="document.getElementById('mobileMenu').classList.remove('open')">課程比較</a>
     <a href="#student-showcase" onclick="document.getElementById('mobileMenu').classList.remove('open')">學員作品</a>
     <a href="#showcase" onclick="document.getElementById('mobileMenu').classList.remove('open')">應用案例</a>
     <a href="#faq" onclick="document.getElementById('mobileMenu').classList.remove('open')">常見問答</a>
-    <a href="#path" data-track-cta="mobile-menu" onclick="document.getElementById('mobileMenu').classList.remove('open')"
-      style="margin-top:12px; padding:12px 32px; background:var(--orange); border-radius:8px; color:#fff;">開始學習</a>
+    <a href="#newsletter" data-track-cta="mobile-menu" onclick="document.getElementById('mobileMenu').classList.remove('open')"
+      style="margin-top:12px; padding:12px 32px; background:var(--orange); border-radius:8px; color:#fff;">訂閱週報</a>
   </div>
 
   <!-- ===== Hero ===== -->
@@ -194,14 +198,14 @@
             <h1><span class="hero-h1-line">用 <span class="h1-logo h1-logo--claude"><img src="images/icons/claude.svg" alt="Claude"></span>Claude Code <br class="hero-h1-mobile-br"><span class="h1-logo h1-logo--codex"><img src="images/icons/codex-color.svg" alt="Codex"></span>Codex</span><br><span class="hero-h1-line"><span class="h1-logo h1-logo--antigravity"><img src="images/icons/antigravity-color.svg" alt="Antigravity"></span>Antigravity</span><br><span class="highlight"><span class="prompt-caret">&gt;</span> 打造你的 AI 個人助理<span
                   class="t-cursor"></span></span></h1>
 
-            <p class="hero-sub">給非工程師的 AI Agent 學習資源<br>從免費教學、安裝到第一個任務，跟著四步開始</p>
+            <p class="hero-sub">第一次用 AI Agent？<br>先看雷小蒙怎麼用 AI 處理日常工作。</p>
 
             <div class="hero-actions">
-              <a href="#path" class="hero-btn-primary" data-track-cta="hero-primary">開始自學 →</a>
-              <a href="#resources" class="hero-btn-secondary" data-track-cta="hero-secondary">探索資源</a>
+              <a href="#resources" class="hero-btn-primary" data-track-cta="hero-primary">▶ 看免費影片</a>
+              <a href="#waitlist" class="hero-btn-secondary" data-track-cta="hero-secondary">比較兩堂課</a>
             </div>
 
-            <div class="hero-dual">同一套教材，<strong>Claude Code</strong>、<strong>Codex</strong>、<strong>Antigravity</strong> 都能用</div>
+            <div class="hero-dual">同一套教材，三種工具都能用。<a class="vs-desc-link" href="#compare" data-track-cta="hero-compare">怎麼選？</a></div>
           </div>
 
           <div class="hero-showcase" style="position:relative;">
@@ -236,507 +240,6 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
   -->
-  <!-- ===== Free Self-study Path ===== -->
-  <section class="self-study" id="path" aria-labelledby="self-study-title">
-    <div class="container">
-      <div class="self-study-heading">
-        <div>
-          <h2 id="self-study-title">AI Agent 自學路徑：從零開始的四步</h2>
-          <p class="section-desc">先選一個工具、做完一個小任務。依自己的進度往下走，不必一次學完。</p>
-        </div>
-      </div>
-      <ol class="study-steps">
-        <li class="study-step">
-          <span class="study-number" aria-hidden="true">01</span>
-          <div class="study-copy">
-            <h3>認識 AI Agent</h3>
-            <p>先看懂聊天型 AI 與 Agent 的差別，再決定想讓它接手哪件事。</p>
-            <p class="study-outcome"><strong><svg class="study-outcome-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>完成目標</strong> <span class="study-outcome-text">寫下一件你想交給 AI 的工作。</span></p>
-          </div>
-          <div class="study-links"><a href="/learn/ai-agent-basics/" data-track-cta="study-basics"><svg class="study-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>閱讀免費導讀</span></a><a href="#compare"><svg class="study-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg><span>Claude Code、Codex 怎麼選？</span></a></div>
-        </li>
-        <li class="study-step">
-          <span class="study-number" aria-hidden="true">02</span>
-          <div class="study-copy">
-            <h3>安裝你的第一個工具</h3>
-            <p>Mac 可跟著圖解安裝環境與所選工具；Windows 先看對應操作說明。</p>
-            <p class="study-outcome"><strong><svg class="study-outcome-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>完成目標</strong> <span class="study-outcome-text">開啟 Claude Code 或 Codex，完成登入。</span></p>
-          </div>
-          <div class="study-links"><a href="/learn/mac-setup/" data-track-cta="study-install"><svg class="study-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Mac 安裝圖解</span></a><a href="/learn/mac-setup/#windows"><svg class="study-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><span>Windows 操作說明</span></a></div>
-        </li>
-        <li class="study-step">
-          <span class="study-number" aria-hidden="true">03</span>
-          <div class="study-copy">
-            <h3>完成第一個小任務</h3>
-            <p>跟著實戰影片挑一個案例，例如整理早報、製作配圖或報價單，再檢查成果。</p>
-            <p class="study-outcome"><strong><svg class="study-outcome-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>完成目標</strong> <span class="study-outcome-text">做出一份你看得懂、能驗收的成品。</span></p>
-          </div>
-          <div class="study-links"><a href="https://www.youtube.com/watch?v=80kCvbsuniw" target="_blank" rel="noopener" data-track-cta="study-first-task"><svg class="study-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span>Claude Code 實戰影片</span></a><a href="https://www.youtube.com/watch?v=d7qmp6gjpiU" target="_blank" rel="noopener" data-track-cta="study-codex-task"><svg class="study-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span>Codex 桌面版示範</span></a></div>
-        </li>
-        <li class="study-step">
-          <span class="study-number" aria-hidden="true">04</span>
-          <div class="study-copy">
-            <h3>用設定包建立工作習慣</h3>
-            <p>從安全設定開始，再依需要選用終端機、編輯器或 MCP 設定包。</p>
-            <p class="study-outcome"><strong><svg class="study-outcome-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>完成目標</strong> <span class="study-outcome-text">選一份設定包，請 AI 設定並說明驗證結果。</span></p>
-          </div>
-          <div class="study-links"><a href="#starter-kit" data-track-cta="study-starter-kit"><svg class="study-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg><span>查看免費 Starter Kit</span></a><a href="#student-showcase"><svg class="study-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>看看學員做了什麼</span></a></div>
-        </li>
-      </ol>
-      <p class="study-note">以上導讀、影片與 Starter Kit 可免費閱讀；Claude Code、Codex 的訂閱或 API 費用依官方方案另計。</p>
-    </div>
-  </section>
-
-  <!-- ===== Why Learn ===== -->
-  <section class="why" id="why" style="position:relative;">
-    <div class="container">
-      <h2 id="topic-1">為什麼要學 Claude Code / Codex？</h2>
-      <p class="section-desc">AI 已經不只是聊天工具。Claude Code、OpenAI Codex 這類 AI Agent 讓你直接在電腦上指揮它做事——讀檔案、改程式、跑自動化，像請了一個坐在旁邊的助手。</p>
-      <div class="why-grid" style="position:relative;">
-        <div class="why-item reveal">
-          <div class="why-icon">
-            <svg viewBox="0 0 20 20">
-              <path
-                d="M11.983 1.907a.75.75 0 00-1.292-.657l-8.5 9.5A.75.75 0 002.75 12h6.572l-1.305 6.093a.75.75 0 001.292.657l8.5-9.5A.75.75 0 0017.25 8h-6.572l1.305-6.093z" />
-            </svg>
-          </div>
-          <h3>從「問答」到「做事」</h3>
-          <p>一般 AI 給你答案要你自己做，Claude Code、Codex 直接幫你執行。建網頁、整理資料、產報表，講一句話就完成。</p>
-        </div>
-        <div class="why-item reveal">
-          <div class="why-icon">
-            <svg viewBox="0 0 20 20">
-              <path
-                d="M4.25 2A2.25 2.25 0 002 4.25v2.5A2.25 2.25 0 004.25 9h2.5A2.25 2.25 0 009 6.75v-2.5A2.25 2.25 0 006.75 2h-2.5zm0 9A2.25 2.25 0 002 13.25v2.5A2.25 2.25 0 004.25 18h2.5A2.25 2.25 0 009 15.75v-2.5A2.25 2.25 0 006.75 11h-2.5zm9-9A2.25 2.25 0 0011 4.25v2.5A2.25 2.25 0 0013.25 9h2.5A2.25 2.25 0 0018 6.75v-2.5A2.25 2.25 0 0015.75 2h-2.5zm0 9A2.25 2.25 0 0011 13.25v2.5A2.25 2.25 0 0013.25 18h2.5A2.25 2.25 0 0018 15.75v-2.5A2.25 2.25 0 0015.75 11h-2.5z" />
-            </svg>
-          </div>
-          <h3>非工程師也能用</h3>
-          <p>你不需要懂程式，只要會描述問題。Claude Code、Codex 處理技術細節，你專注在「想要什麼結果」就好。</p>
-        </div>
-        <div class="why-item reveal">
-          <div class="why-icon">
-            <svg viewBox="0 0 20 20">
-              <path fill-rule="evenodd"
-                d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H4.565a.75.75 0 00-.75.75v3.669a.75.75 0 001.5 0v-2.083l.36.359a7 7 0 0011.712-3.138.75.75 0 00-1.075-.212zm-10.624-2.85a5.5 5.5 0 019.201-2.465l.312.31h-2.433a.75.75 0 000 1.5h3.667a.75.75 0 00.75-.75V3.5a.75.75 0 00-1.5 0v2.083l-.36-.358A7 7 0 002.613 8.362a.75.75 0 001.075.212z"
-                clip-rule="evenodd" />
-            </svg>
-          </div>
-          <h3>打造你的 AI Agent</h3>
-          <p>設定一次，重複使用。用 Skills 和自動化架構，讓 AI 成為你的個人助理，處理日記、筆記、工作流程。</p>
-        </div>
-        <div class="why-item reveal">
-          <div class="why-icon">
-            <svg viewBox="0 0 20 20">
-              <path fill-rule="evenodd"
-                d="M12.577 4.878a.75.75 0 01.919-.53l4.78 1.281a.75.75 0 01.531.919l-1.281 4.78a.75.75 0 01-1.449-.387l.81-3.022a19.407 19.407 0 00-5.594 5.203.75.75 0 01-1.139.093L7 10.06l-4.72 4.72a.75.75 0 01-1.06-1.06l5.25-5.25a.75.75 0 011.06 0l3.074 3.073a20.923 20.923 0 015.545-4.931l-3.042.815a.75.75 0 01-.53-.919z"
-                clip-rule="evenodd" />
-            </svg>
-          </div>
-          <h3>最強的 AI Coding 工具</h3>
-          <p>在所有 AI 程式助手中，Claude Code、Codex 的程式碼品質、上下文理解、多檔案處理能力目前領先。</p>
-        </div>
-        <div class="why-item reveal">
-          <div class="why-icon">
-            <svg viewBox="0 0 20 20">
-              <path fill-rule="evenodd"
-                d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z"
-                clip-rule="evenodd" />
-            </svg>
-          </div>
-          <h3>安全且可控</h3>
-          <p>每個操作都需要你確認才執行，不會自己亂改東西。你是指揮官，AI 是執行者。</p>
-        </div>
-        <div class="why-item reveal">
-          <div class="why-icon">
-            <svg viewBox="0 0 20 20">
-              <path
-                d="M10 1a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 1zM5.05 3.05a.75.75 0 011.06 0l1.062 1.06A.75.75 0 116.11 5.173L5.05 4.11a.75.75 0 010-1.06zm9.9 0a.75.75 0 010 1.06l-1.06 1.062a.75.75 0 01-1.062-1.061l1.061-1.06a.75.75 0 011.06 0zM10 7a3 3 0 100 6 3 3 0 000-6zm-6.25 3a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5H3a.75.75 0 01.75.75zm14.5 0a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5H17a.75.75 0 01.75.75zm-12.088 3.828a.75.75 0 010 1.061L5.05 15.95a.75.75 0 01-1.06-1.06l1.06-1.062a.75.75 0 011.062 0zm8.676 0a.75.75 0 011.061 0l1.06 1.062a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.062zM10 16a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 16z" />
-            </svg>
-          </div>
-          <h3>職場新必備技能</h3>
-          <p>AI Agent 是 2026 年最重要的工作能力之一。現在學會，在別人還在觀望時就已經領先。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Claude Code vs Codex 比較 ===== -->
-  <section class="vs" id="compare">
-    <div class="container--wide">
-      <div class="vs-header">
-        <h2 id="topic-2"><span class="vs-cc">Claude Code</span> <span class="vs-slash">/</span> <span class="vs-cx">Codex</span> 怎麼選？</h2>
-        <p class="section-desc">給 AI Agent 入門學員的快速比較，推薦觀看我<a href="#resources" class="vs-desc-link">最新發布的影片</a></p>
-      </div>
-
-      <div class="vs-table">
-        <!-- header -->
-        <div class="vs-cell vs-cell--corner"></div>
-        <div class="vs-cell vs-col-cc vs-head">
-          <span class="vs-logo vs-logo--claude"><img src="images/icons/claude.svg" alt="Claude Code"></span>
-          <span class="vs-brand">Claude Code</span>
-        </div>
-        <div class="vs-cell vs-col-cx vs-head">
-          <span class="vs-logo vs-logo--codex"><img src="images/icons/codex-color.svg" alt="Codex"></span>
-          <span class="vs-brand">Codex</span>
-        </div>
-
-        <!-- 模型 -->
-        <div class="vs-cell vs-cell--label"><span class="vs-check"><svg viewBox="0 0 20 20"><path d="M16.7 4.15a.75.75 0 01.14 1.05l-8 10.5a.75.75 0 01-1.13.08l-4.5-4.5a.75.75 0 011.06-1.06l3.9 3.9 7.48-9.82a.75.75 0 011.05-.15z"/></svg></span>模型（上下文窗口）</div>
-        <div class="vs-cell vs-col-cc">Fable 5, Opus 4.8, Sonnet 5（1M）</div>
-        <div class="vs-cell vs-col-cx">5.6 Sol, Terra, Luna（353k）</div>
-
-        <!-- 易用度 -->
-        <div class="vs-cell vs-cell--label"><span class="vs-check"><svg viewBox="0 0 20 20"><path d="M16.7 4.15a.75.75 0 01.14 1.05l-8 10.5a.75.75 0 01-1.13.08l-4.5-4.5a.75.75 0 011.06-1.06l3.9 3.9 7.48-9.82a.75.75 0 011.05-.15z"/></svg></span>易用度</div>
-        <div class="vs-cell vs-col-cc">桌面版目前僅英文介面</div>
-        <div class="vs-cell vs-col-cx">可調整不同語系，包括中文</div>
-
-        <!-- 特色功能 -->
-        <div class="vs-cell vs-cell--label"><span class="vs-check"><svg viewBox="0 0 20 20"><path d="M16.7 4.15a.75.75 0 01.14 1.05l-8 10.5a.75.75 0 01-1.13.08l-4.5-4.5a.75.75 0 011.06-1.06l3.9 3.9 7.48-9.82a.75.75 0 011.05-.15z"/></svg></span>特色功能</div>
-        <div class="vs-cell vs-col-cc">Artifacts（可視化成果）</div>
-        <div class="vs-cell vs-col-cx">生圖、手機遠端、電腦控制</div>
-
-        <!-- 價格 -->
-        <div class="vs-cell vs-cell--label"><span class="vs-check"><svg viewBox="0 0 20 20"><path d="M16.7 4.15a.75.75 0 01.14 1.05l-8 10.5a.75.75 0 01-1.13.08l-4.5-4.5a.75.75 0 011.06-1.06l3.9 3.9 7.48-9.82a.75.75 0 011.05-.15z"/></svg></span>價格<span class="vs-tip" tabindex="0" role="note" aria-label="價格比較說明"><svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10A8 8 0 112 10a8 8 0 0116 0zM9 6a1 1 0 112 0 1 1 0 01-2 0zm.25 2.75a.75.75 0 011.5 0V14a.75.75 0 01-1.5 0V8.75z" clip-rule="evenodd"/></svg><span class="vs-tip-bubble">兩者皆以同樣 20 USD／月 的方案比較額度高低。</span></span></div>
-        <div class="vs-cell vs-col-cc">額度較小</div>
-        <div class="vs-cell vs-col-cx">額度大方</div>
-
-        <!-- 桌面版差異 1：多視窗 -->
-        <div class="vs-cell vs-cell--label"><span class="vs-check"><svg viewBox="0 0 20 20"><path d="M16.7 4.15a.75.75 0 01.14 1.05l-8 10.5a.75.75 0 01-1.13.08l-4.5-4.5a.75.75 0 011.06-1.06l3.9 3.9 7.48-9.82a.75.75 0 011.05-.15z"/></svg></span>桌面版視窗</div>
-        <div class="vs-cell vs-col-cc">可垂直分割畫面，同時開多工</div>
-        <div class="vs-cell vs-col-cx">單一主視窗為主</div>
-      </div>
-
-      <details class="vs-qa">
-        <summary class="vs-qa-q">
-          <span class="vs-qa-text">ChatGPT vs Codex：檔案能力差在哪？</span>
-          <span class="vs-qa-chevron"><svg viewBox="0 0 20 20"><path d="M5.5 7.5l4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </summary>
-        <div class="vs-qa-a">
-          <div class="fc-grid">
-        <!-- ChatGPT -->
-        <div class="fc-card fc-card--gpt">
-          <div class="fc-card-head">
-            <span class="fc-logo"><img src="images/icons/openai.svg" alt="ChatGPT"></span>
-            <span class="fc-brand">ChatGPT</span>
-          </div>
-          <div class="fc-sub">要讓它看到本地文件：</div>
-          <ul class="fc-list">
-            <li><span class="fc-ck"><svg viewBox="0 0 20 20"><path d="M16.7 4.15a.75.75 0 01.14 1.05l-8 10.5a.75.75 0 01-1.13.08l-4.5-4.5a.75.75 0 011.06-1.06l3.9 3.9 7.48-9.82a.75.75 0 011.05-.15z"/></svg></span><span><strong>人工</strong>複製貼上內容</span></li>
-            <li><span class="fc-ck"><svg viewBox="0 0 20 20"><path d="M16.7 4.15a.75.75 0 01.14 1.05l-8 10.5a.75.75 0 01-1.13.08l-4.5-4.5a.75.75 0 011.06-1.06l3.9 3.9 7.48-9.82a.75.75 0 011.05-.15z"/></svg></span><span>用它可以讀的<strong>格式上傳</strong></span></li>
-          </ul>
-          <div class="fc-chips">
-            <span class="fc-chip">複製貼上</span>
-            <span class="fc-chip">上傳格式</span>
-          </div>
-          <div class="fc-note">
-            <svg viewBox="0 0 20 20"><path d="M10 10a4 4 0 100-8 4 4 0 000 8zm0 2c-3.3 0-6 1.8-6 4v1h12v-1c0-2.2-2.7-4-6-4z"/></svg>
-            <span>需要你一步步餵資料給它</span>
-          </div>
-        </div>
-
-        <!-- Codex -->
-        <div class="fc-card fc-card--cx">
-          <div class="fc-card-head">
-            <span class="fc-logo"><img src="images/icons/codex-color.svg" alt="Codex"></span>
-            <span class="fc-brand">Codex</span>
-          </div>
-          <ul class="fc-list">
-            <li><span class="fc-ck"><svg viewBox="0 0 20 20"><path d="M16.7 4.15a.75.75 0 01.14 1.05l-8 10.5a.75.75 0 01-1.13.08l-4.5-4.5a.75.75 0 011.06-1.06l3.9 3.9 7.48-9.82a.75.75 0 011.05-.15z"/></svg></span><span>從<strong>專案資料夾</strong>出發</span></li>
-            <li><span class="fc-ck"><svg viewBox="0 0 20 20"><path d="M16.7 4.15a.75.75 0 01.14 1.05l-8 10.5a.75.75 0 01-1.13.08l-4.5-4.5a.75.75 0 011.06-1.06l3.9 3.9 7.48-9.82a.75.75 0 011.05-.15z"/></svg></span><span>自行找本地檔案，<strong>不限數量</strong></span></li>
-            <li><span class="fc-ck"><svg viewBox="0 0 20 20"><path d="M16.7 4.15a.75.75 0 01.14 1.05l-8 10.5a.75.75 0 01-1.13.08l-4.5-4.5a.75.75 0 011.06-1.06l3.9 3.9 7.48-9.82a.75.75 0 011.05-.15z"/></svg></span><span>整理資料夾：截圖、照片、影片</span></li>
-          </ul>
-          <div class="fc-chips">
-            <span class="fc-chip">專案資料夾</span>
-            <span class="fc-chip">不限數量</span>
-            <span class="fc-chip">分類整理</span>
-          </div>
-          <div class="fc-note">
-            <svg viewBox="0 0 20 20"><path d="M7 2.5a1 1 0 112 0V4h2V2.5a1 1 0 112 0V4a3 3 0 013 3v6a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h1V2.5zM7.5 9a1 1 0 100 2 1 1 0 000-2zm5 0a1 1 0 100 2 1 1 0 000-2z"/></svg>
-            <span>從專案出發，自己找到所有相關檔案</span>
-          </div>
-        </div>
-      </div>
-
-          <div class="fc-footer">
-            <span><strong>ChatGPT</strong> 適合單次問答；<strong>Codex</strong> 更像能進入資料夾工作的 AI Agent。</span>
-          </div>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- ===== Three Levels of Claude ===== -->
-  <section class="levels" id="levels">
-    <div class="container--wide">
-      <div class="levels-header">
-        <h2 id="topic-3">同樣叫 Claude，<br>能做的事<span class="levels-highlight">天差地遠</span></h2>
-        <p>大多數人停在第一層。你可以直接進化到第三層。</p>
-      </div>
-
-      <div class="levels-grid" style="position:relative;">
-        <div class="hand-note hand-note--light hand-note--d3" style="top:-36px; right:0;">
-          <svg viewBox="0 0 32 32">
-            <path d="M22 22c-2 2-6 3-9 1s-4-6-2-9c2-4 5-3 5 0s-4 5-7 4" />
-            <path d="M9 17l-2 3 3 1" />
-          </svg>
-          <span>This is what we teach</span>
-        </div>
-        <!-- Level 1: Claude Web -->
-        <div class="level-card">
-          <div class="level-tier">Level 1</div>
-          <div class="level-name">Claude 網頁版</div>
-          <div class="level-tagline">你問，它答。<br>回答完，你自己去做。</div>
-          <ul class="level-features">
-            <li class="feat-yes">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              對話問答、翻譯、寫文案、腦力激盪
-            </li>
-            <li class="feat-yes">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              上傳檔案分析（PDF、圖片、Excel）
-            </li>
-            <li class="feat-yes">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              用 Projects 跨對話保留情境設定
-            </li>
-            <li class="feat-no">
-              <svg viewBox="0 0 20 20">
-                <path
-                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
-              </svg>
-              無法在你的電腦上執行任何動作
-            </li>
-            <li class="feat-no">
-              <svg viewBox="0 0 20 20">
-                <path
-                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
-              </svg>
-              無法讀寫你硬碟上的檔案
-            </li>
-            <li class="feat-no">
-              <svg viewBox="0 0 20 20">
-                <path
-                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
-              </svg>
-              無法操作你電腦裡的其他軟體
-            </li>
-            <li class="feat-no">
-              <svg viewBox="0 0 20 20">
-                <path
-                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
-              </svg>
-              無法 24 小時自動跑任務
-            </li>
-          </ul>
-        </div>
-
-        <!-- Level 2: Claude Cowork -->
-        <div class="level-card">
-          <div class="level-tier">Level 2</div>
-          <div class="level-name">Claude Cowork</div>
-          <div class="level-tagline">住進你的桌面 App，<br>幫你動手做事。</div>
-          <ul class="level-features">
-            <li class="feat-yes">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              Claude 網頁版所有功能
-            </li>
-            <li class="feat-yes">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              在指定資料夾內讀取、建立、修改檔案
-            </li>
-            <li class="feat-yes">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              用 CLAUDE.md + Project 記住偏好和工作流
-            </li>
-            <li class="feat-yes">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              Skills、Plugins 重複工作一句話觸發
-            </li>
-            <li class="feat-yes">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              Connectors 串接多種工具
-            </li>
-            <li class="feat-yes">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              手機 Dispatch 遠端發任務
-            </li>
-            <li class="feat-yes">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              Subagent 多個分身並行工作
-            </li>
-            <li class="feat-yes">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              Computer Use 操作你電腦裡的其他軟體
-            </li>
-            <li class="feat-no">
-              <svg viewBox="0 0 20 20">
-                <path
-                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
-              </svg>
-              限制在沙盒資料夾，無法跨專案協作
-            </li>
-            <li class="feat-no">
-              <svg viewBox="0 0 20 20">
-                <path
-                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
-              </svg>
-              不適合 24/7 背景任務
-            </li>
-            <li class="feat-no">
-              <svg viewBox="0 0 20 20">
-                <path
-                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
-              </svg>
-              無法寫程式碼打造自己的工具或網頁應用
-            </li>
-            <li class="feat-no">
-              <svg viewBox="0 0 20 20">
-                <path
-                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
-              </svg>
-              沒有 Git 版本控制，改壞了無法回滾
-            </li>
-          </ul>
-        </div>
-
-        <!-- Level 3: Claude Code (Featured) -->
-        <div class="level-card level-card--featured">
-          <div class="level-tier">Level 3</div>
-          <div class="level-name">Claude Code</div>
-          <div class="level-tagline">直接住進你的電腦，<br>幫你打造自己的 AI 系統。</div>
-          <ul class="level-features">
-            <li class="feat-orange">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              Cowork 所有功能
-            </li>
-            <li class="feat-orange">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              跨多個資料夾、多個 Git 專案協作
-            </li>
-            <li class="feat-orange">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              從零寫程式碼，打造網頁工具、Bot、自動化腳本
-            </li>
-            <li class="feat-orange">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              Git 工作流：commit、branch、改壞了一秒回滾
-            </li>
-            <li class="feat-orange">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              24/7 背景運行（cron + claude -p）
-            </li>
-            <li class="feat-orange">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              Hooks 自訂自動化規則
-            </li>
-            <li class="feat-orange">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              自訂 slash commands 把整套工作流綁成一句話
-            </li>
-            <li class="feat-orange">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              部署到 Cloudflare、Railway 等雲端服務
-            </li>
-            <li class="feat-orange">
-              <svg viewBox="0 0 20 20">
-                <path fill-rule="evenodd"
-                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                  clip-rule="evenodd" />
-              </svg>
-              你的 AI 助理分身，能代替你做事
-            </li>
-          </ul>
-          <a href="#path" class="level-cta" data-track-cta="levels-cta">
-            從這裡開始學
-            <svg viewBox="0 0 20 20">
-              <path fill-rule="evenodd"
-                d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
-                clip-rule="evenodd" />
-            </svg>
-          </a>
-        </div>
-      </div>
-      <p class="levels-audience">給想做個人事業的創業者、超級個體、想打造個人 AI 系統的商業經營者</p>
-
-    </div>
-  </section>
-
   <!-- ===== Resources ===== -->
   <section class="resources" id="resources" style="position:relative;">
     <div class="hand-note hand-note--d5" style="top:2.5rem; right:2rem;">
@@ -747,16 +250,31 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       <span>All free, hand-picked</span>
     </div>
     <div class="container--wide">
-      <h2 id="topic-4">精選免費學習資源</h2>
-      <p class="section-desc">根據你的需求挑選：安裝設定、應用案例、技術和資源補充，都幫你整理好了（持續更新中）</p>
-      <div class="res-tabs">
-        <button class="res-tab active" data-tab="setup">
+      <h2 id="topic-4"><span id="path">精選免費資源</span></h2>
+      <p class="section-desc">先看影片，或跟著「新手三步」做。</p>
+      <div class="res-tabs" role="group" aria-label="免費資源分類">
+        <button class="res-tab active" data-tab="raymond-ai">
+          <span class="res-tab-icon"><svg viewBox="0 0 24 24" style="stroke-width:2">
+              <path d="M12 8V4H8" />
+              <rect width="16" height="12" x="4" y="8" rx="2" />
+              <path d="M2 14h2" />
+              <path d="M20 14h2" />
+              <path d="M15 13v2" />
+              <path d="M9 13v2" />
+            </svg></span>
+          雷小蒙說 AI
+        </button>
+        <button class="res-tab" data-tab="path">
+          <span class="res-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="M8 5h8a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h8"/></svg></span>
+          新手三步
+        </button>
+        <button class="res-tab" data-tab="setup">
           <span class="res-tab-icon"><svg viewBox="0 0 24 24">
               <path
                 d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1 .1-1.4z"
                 fill="currentColor" stroke="none" />
             </svg></span>
-          安裝設置
+          安裝設定
         </button>
         <button class="res-tab" data-tab="cases">
           <span class="res-tab-icon"><svg viewBox="0 0 24 24">
@@ -774,17 +292,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             </svg></span>
           雷蒙教學文
         </button>
-        <button class="res-tab" data-tab="raymond-ai">
-          <span class="res-tab-icon"><svg viewBox="0 0 24 24" style="stroke-width:2">
-              <path d="M12 8V4H8" />
-              <rect width="16" height="12" x="4" y="8" rx="2" />
-              <path d="M2 14h2" />
-              <path d="M20 14h2" />
-              <path d="M15 13v2" />
-              <path d="M9 13v2" />
-            </svg></span>
-          雷小蒙說 AI
-        </button>
         <button class="res-tab" data-tab="docs">
           <span class="res-tab-icon"><svg viewBox="0 0 24 24">
               <path
@@ -795,8 +302,116 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         </button>
       </div>
 
-      <!-- 安裝設置 -->
-      <div class="res-panel active" data-panel="setup">
+      <div class="res-panel active" data-panel="raymond-ai">
+        <div class="video-picks">
+          <a class="video-pick" href="https://www.youtube.com/watch?v=JxIEUImTANY" data-track-cta="video-JxIEUImTANY" target="_blank" rel="noopener">
+            <div class="video-image"><img src="https://i.ytimg.com/vi/JxIEUImTANY/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy"><span>▶　06:52</span></div>
+            <div class="video-copy"><h3 class="res-bookmark-title">AI 做的東西，你敢直接交出去嗎？</h3><p>先寫清楚怎樣算做對，交件前就知道要查什麼。</p></div>
+          </a>
+          <a class="video-pick" href="https://www.youtube.com/watch?v=qmMBrd0Kn7I" data-track-cta="video-qmMBrd0Kn7I" target="_blank" rel="noopener">
+            <div class="video-image"><img src="https://i.ytimg.com/vi/qmMBrd0Kn7I/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy"><span>▶　09:50</span></div>
+            <div class="video-copy"><h3 class="res-bookmark-title">要不要為了 AI 買 Mac mini？</h3><p>先想好要交給 AI 的工作，再決定要用哪台電腦。</p></div>
+          </a>
+          <a class="video-pick" href="https://www.youtube.com/watch?v=MzqJ2tm_25c" data-track-cta="video-MzqJ2tm_25c" target="_blank" rel="noopener">
+            <div class="video-image"><img src="https://i.ytimg.com/vi/MzqJ2tm_25c/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy"><span>▶　09:45</span></div>
+            <div class="video-copy"><h3 class="res-bookmark-title">一個 AI 夠用嗎？</h3><p>看看多個 AI 一起做事，多了哪些溝通成本。</p></div>
+          </a>
+        </div>
+        <details class="resource-more">
+          <summary>更多雷小蒙說 AI 影片</summary>
+          <div class="res-bookmarks">
+            <a href="https://www.youtube.com/watch?v=KvbdFY0dlJU" class="res-bookmark" target="_blank" rel="noopener">
+              <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/KvbdFY0dlJU/maxresdefault.jpg" alt="AI模型蒸餾怎麼來的？問問題就能做出接近頂尖的 AI" loading="lazy">
+              <div class="res-bookmark-body">
+                <div class="res-bookmark-title">AI模型蒸餾怎麼來的？問問題就能做出接近頂尖的 AI</div>
+                <div class="res-bookmark-desc">用問答教出另一個 AI：拆解模型蒸餾與逆向工程的差異、授權爭議，以及一般使用者的 API 金鑰保護做法</div>
+              </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=fMX_4ahg9cw" class="res-bookmark" target="_blank" rel="noopener">
+              <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/fMX_4ahg9cw/maxresdefault.jpg" alt="Claude 額度不夠用？新手省 Token 先從刪設定開始" loading="lazy">
+              <div class="res-bookmark-body">
+                <div class="res-bookmark-title">Claude 額度不夠用？新手省 Token 先從刪設定開始</div>
+                <div class="res-bookmark-desc">從設定瘦身、知識分層到聊天習慣，整理新手省 Token 三招，搭配驗收單確認精簡後仍能穩定完成任務</div>
+              </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=ND_nstAJeT4" class="res-bookmark" target="_blank" rel="noopener">
+              <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/ND_nstAJeT4/maxresdefault.jpg" alt="Zeabur 要關了，網站和 n8n 該搬去哪？Railway、Cloudflare、Coolify、AWS 怎麼選？" loading="lazy">
+              <div class="res-bookmark-body">
+                <div class="res-bookmark-title">Zeabur 要關了，網站和 n8n 該搬去哪？Railway、Cloudflare、Coolify、AWS 怎麼選？</div>
+                <div class="res-bookmark-desc">先換金鑰再搬家：28 個服務按類型分到 Cloudflare、Railway 與自架主機＋Coolify，搬家全程交給 AI Agent</div>
+              </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=6poGrWro3jM" class="res-bookmark" target="_blank" rel="noopener">
+              <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/6poGrWro3jM/maxresdefault.jpg" alt="Gemini 4 Hydrogen vs Claude 要換嗎？新手不用追，先看這一點" loading="lazy">
+              <div class="res-bookmark-body">
+                <div class="res-bookmark-title">Gemini 4 Hydrogen vs Claude 要換嗎？新手不用追，先看這一點</div>
+                <div class="res-bookmark-desc">比完速度、成本與實測後更關鍵的事：核心規則、技能和記憶放自己手上，換哪顆大腦都能照常上工</div>
+              </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=wNN5_jBODBA" class="res-bookmark" target="_blank" rel="noopener">
+              <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/wNN5_jBODBA/maxresdefault.jpg" alt="2026 n8n 新手還值得學嗎？能省多少時間？" loading="lazy">
+              <div class="res-bookmark-body">
+                <div class="res-bookmark-title">2026 n8n 新手還值得學嗎？能省多少時間？</div>
+                <div class="res-bookmark-desc">雷蒙公司 n8n 一週跑 873 次的實戰經驗：先手動、磨流程、標準化再自動化，附三綠燈三紅燈判斷標準</div>
+              </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=1LBWTxd9bh0" class="res-bookmark" target="_blank" rel="noopener">
+              <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/1LBWTxd9bh0/maxresdefault.jpg" alt="API、CLI、MCP 差在哪？AI 幫你做事總是卡半天，可能是路走錯了" loading="lazy">
+              <div class="res-bookmark-body">
+                <div class="res-bookmark-title">API、CLI、MCP 差在哪？AI 幫你做事總是卡半天，可能是路走錯了</div>
+                <div class="res-bookmark-desc">用寄信拆解 GUI、API、CLI、MCP 與瀏覽器控制五種方式，搞懂優先順序讓 AI 穩又快地做事</div>
+              </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=d_bq31eyXZ0" class="res-bookmark" target="_blank" rel="noopener">
+              <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/d_bq31eyXZ0/maxresdefault.jpg" alt="n8n 會被 AI Agent 取代嗎？Notion、n8n、AI Agent 各管哪件事" loading="lazy">
+              <div class="res-bookmark-body">
+                <div class="res-bookmark-title">n8n 會被 AI Agent 取代嗎？Notion、n8n、AI Agent 各管哪件事</div>
+                <div class="res-bookmark-desc">照雷蒙公司實際分工講清楚三個工具的崗位：協作中台、固定流程與思考判斷，組成一人公司新三件套</div>
+              </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=r0PvmEYrXtk" class="res-bookmark" target="_blank" rel="noopener">
+              <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/r0PvmEYrXtk/maxresdefault.jpg" alt="Harness 是什麼？AI Agent 很強卻不好用，差在這一層" loading="lazy">
+              <div class="res-bookmark-body">
+                <div class="res-bookmark-title">Harness 是什麼？AI Agent 很強卻不好用，差在這一層</div>
+                <div class="res-bookmark-desc">以 AI 分身「雷小蒙」現身說法，用比喻與七層架構拆解 Harness：規則、技能、記憶與工具權限怎麼搭</div>
+              </div>
+            </a>
+          </div>
+          <a href="https://www.youtube.com/@raymond_ai_tips" target="_blank" rel="noopener" data-track-cta="youtube-channel">到 YouTube 看全部影片 ↗</a>
+        </details>
+      </div>
+
+      <div class="res-panel" data-panel="path">
+        <ol class="start-line" aria-label="新手三步">
+          <li>
+            <h3>認識 AI Agent</h3>
+            <p>同一張報價單，聊天機器人和 AI 助理能各自幫什麼忙？</p>
+            <a href="/learn/ai-agent-basics/" data-track-cta="study-basics">看圖解 →</a>
+          </li>
+          <li>
+            <h3>裝好工具</h3>
+            <p>用手邊的電腦，選 Claude Code 或 Codex 開始。</p>
+            <a href="/learn/mac-setup/" data-track-cta="study-mac">Mac 安裝 →</a>
+            <a href="/learn/mac-setup/#windows" data-track-cta="study-windows">Windows →</a>
+          </li>
+          <li>
+            <h3>核對第一張報價單</h3>
+            <p>看 AI 算出的金額，找出寄給客戶前要確認的地方。</p>
+            <a href="/learn/first-task/" data-track-cta="study-first-task">試做一題 →</a>
+          </li>
+        </ol>
+        <details class="resource-more">
+          <summary>做完了，想再練習？</summary>
+          <div class="extra-practice">
+            <a href="/learn/project-handoff/">換一個 AI 接手工作 →</a>
+            <a href="/learn/multi-agent/">什麼時候需要多個 AI？ →</a>
+            <a href="#starter-kit" data-track-cta="study-starter-kit">Starter Kit 設定包 →</a>
+          </div>
+        </details>
+      </div>
+
+      <!-- 安裝設定 -->
+      <div class="res-panel" data-panel="setup">
         <!-- 影片教學 -->
         <div class="res-bookmarks">
           <a href="https://www.youtube.com/watch?v=GRhg_ZZswmQ" class="res-bookmark" target="_blank">
@@ -1446,66 +1061,13 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         </div>
       </div>
 
-      <!-- 雷小蒙說 AI -->
-      <div class="res-panel" data-panel="raymond-ai">
-        <div class="res-bookmarks">
-          <a href="https://www.youtube.com/watch?v=KvbdFY0dlJU" class="res-bookmark" target="_blank" rel="noopener">
-            <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/KvbdFY0dlJU/maxresdefault.jpg" alt="AI模型蒸餾怎麼來的？問問題就能做出接近頂尖的 AI" loading="lazy">
-            <div class="res-bookmark-body">
-              <div class="res-bookmark-title">AI模型蒸餾怎麼來的？問問題就能做出接近頂尖的 AI</div>
-              <div class="res-bookmark-desc">用問答教出另一個 AI：拆解模型蒸餾與逆向工程的差異、授權爭議，以及一般使用者的 API 金鑰保護做法</div>
-            </div>
-          </a>
-          <a href="https://www.youtube.com/watch?v=fMX_4ahg9cw" class="res-bookmark" target="_blank" rel="noopener">
-            <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/fMX_4ahg9cw/maxresdefault.jpg" alt="Claude 額度不夠用？新手省 Token 先從刪設定開始" loading="lazy">
-            <div class="res-bookmark-body">
-              <div class="res-bookmark-title">Claude 額度不夠用？新手省 Token 先從刪設定開始</div>
-              <div class="res-bookmark-desc">從設定瘦身、知識分層到聊天習慣，整理新手省 Token 三招，搭配驗收單確認精簡後仍能穩定完成任務</div>
-            </div>
-          </a>
-          <a href="https://www.youtube.com/watch?v=ND_nstAJeT4" class="res-bookmark" target="_blank" rel="noopener">
-            <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/ND_nstAJeT4/maxresdefault.jpg" alt="Zeabur 要關了，網站和 n8n 該搬去哪？Railway、Cloudflare、Coolify、AWS 怎麼選？" loading="lazy">
-            <div class="res-bookmark-body">
-              <div class="res-bookmark-title">Zeabur 要關了，網站和 n8n 該搬去哪？Railway、Cloudflare、Coolify、AWS 怎麼選？</div>
-              <div class="res-bookmark-desc">先換金鑰再搬家：28 個服務按類型分到 Cloudflare、Railway 與自架主機＋Coolify，搬家全程交給 AI Agent</div>
-            </div>
-          </a>
-          <a href="https://www.youtube.com/watch?v=6poGrWro3jM" class="res-bookmark" target="_blank" rel="noopener">
-            <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/6poGrWro3jM/maxresdefault.jpg" alt="Gemini 4 Hydrogen vs Claude 要換嗎？新手不用追，先看這一點" loading="lazy">
-            <div class="res-bookmark-body">
-              <div class="res-bookmark-title">Gemini 4 Hydrogen vs Claude 要換嗎？新手不用追，先看這一點</div>
-              <div class="res-bookmark-desc">比完速度、成本與實測後更關鍵的事：核心規則、技能和記憶放自己手上，換哪顆大腦都能照常上工</div>
-            </div>
-          </a>
-          <a href="https://www.youtube.com/watch?v=wNN5_jBODBA" class="res-bookmark" target="_blank" rel="noopener">
-            <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/wNN5_jBODBA/maxresdefault.jpg" alt="2026 n8n 新手還值得學嗎？能省多少時間？" loading="lazy">
-            <div class="res-bookmark-body">
-              <div class="res-bookmark-title">2026 n8n 新手還值得學嗎？能省多少時間？</div>
-              <div class="res-bookmark-desc">雷蒙公司 n8n 一週跑 873 次的實戰經驗：先手動、磨流程、標準化再自動化，附三綠燈三紅燈判斷標準</div>
-            </div>
-          </a>
-          <a href="https://www.youtube.com/watch?v=1LBWTxd9bh0" class="res-bookmark" target="_blank" rel="noopener">
-            <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/1LBWTxd9bh0/maxresdefault.jpg" alt="API、CLI、MCP 差在哪？AI 幫你做事總是卡半天，可能是路走錯了" loading="lazy">
-            <div class="res-bookmark-body">
-              <div class="res-bookmark-title">API、CLI、MCP 差在哪？AI 幫你做事總是卡半天，可能是路走錯了</div>
-              <div class="res-bookmark-desc">用寄信拆解 GUI、API、CLI、MCP 與瀏覽器控制五種方式，搞懂優先順序讓 AI 穩又快地做事</div>
-            </div>
-          </a>
-          <a href="https://www.youtube.com/watch?v=d_bq31eyXZ0" class="res-bookmark" target="_blank" rel="noopener">
-            <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/d_bq31eyXZ0/maxresdefault.jpg" alt="n8n 會被 AI Agent 取代嗎？Notion、n8n、AI Agent 各管哪件事" loading="lazy">
-            <div class="res-bookmark-body">
-              <div class="res-bookmark-title">n8n 會被 AI Agent 取代嗎？Notion、n8n、AI Agent 各管哪件事</div>
-              <div class="res-bookmark-desc">照雷蒙公司實際分工講清楚三個工具的崗位：協作中台、固定流程與思考判斷，組成一人公司新三件套</div>
-            </div>
-          </a>
-          <a href="https://www.youtube.com/watch?v=r0PvmEYrXtk" class="res-bookmark" target="_blank" rel="noopener">
-            <img class="res-bookmark-thumb" src="https://i.ytimg.com/vi/r0PvmEYrXtk/maxresdefault.jpg" alt="Harness 是什麼？AI Agent 很強卻不好用，差在這一層" loading="lazy">
-            <div class="res-bookmark-body">
-              <div class="res-bookmark-title">Harness 是什麼？AI Agent 很強卻不好用，差在這一層</div>
-              <div class="res-bookmark-desc">以 AI 分身「雷小蒙」現身說法，用比喻與七層架構拆解 Harness：規則、技能、記憶與工具權限怎麼搭</div>
-            </div>
-          </a>
-        </div>
+      <!-- 雷蒙週報訂閱 -->
+      <div class="showcase-subscribe" id="newsletter">
+        <div><h3>訂閱雷蒙週報</h3><p>每週一封信，分享 AI 工作實例。</p></div>
+        <form class="showcase-subscribe-form" onsubmit="kitSubscribe(event, this)">
+          <input type="email" name="email_address" aria-label="電子信箱" autocomplete="email" placeholder="輸入你的 Email" required>
+          <button type="submit">免費訂閱</button>
+        </form>
       </div>
     </div>
   </section>
@@ -1513,149 +1075,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
   <!-- ===== Learning Path ===== -->
   <section class="path" id="course">
     <div class="container">
-      <h2 id="topic-5">這一堂迷你課，是給你＆你的 AI 學習的。</h2>
-      <p class="section-desc">由淺入深的教學，每篇皆能獨立閱讀＆餵給 Claude Code 或 Codex，它會引導你一起進化，開始打造專屬 AI Agent！</p>
-
-      <div style="margin-top:2.5rem">
-        <!-- Free Preview Teasers -->
-        <a href="/learn/ai-agent-basics/" class="ls ls-free free-teaser" data-track-cta="course-free-basics">
-          <div class="ls-n">🎁</div>
-          <div class="ls-body">
-            <div class="ls-t">免費導讀｜AI Agent 是什麼？為什麼連 OpenAI 都把 ChatGPT 砍了？ <span class="tg tg-r">免費試看</span></div>
-            <div class="ls-d">用白話分清聊天型 AI 跟 Agent；搞懂大廠為何把純聊天桌面整併進可做事的工具</div>
-          </div>
-        </a>
-        <a href="/learn/mac-setup/" class="ls ls-free free-teaser" style="margin-top:0.75rem" data-track-cta="course-free-install">
-          <div class="ls-n">🧰</div>
-          <div class="ls-body">
-            <div class="ls-t">免費導讀｜Mac 一鍵環境安裝包（開源） <span class="tg tg-r">免費試看</span></div>
-            <div class="ls-d">步驟 0：雙擊 App，裝好 git／GitHub；開場勾選 Claude／Codex，圖解截圖一步一步帶你做</div>
-          </div>
-        </a>
-
-        <!-- Module 1 -->
-        <div class="mg">
-          <div class="mh">
-            <span class="mh-num">Module 1</span>
-            <span class="mh-title">入門篇｜從零開始</span>
-            <span class="mh-sub">1-1 – 1-3</span>
-          </div>
-          <div class="ls ls-locked">
-            <div class="ls-n">1-1</div>
-            <div class="ls-body">
-              <div class="ls-t">開始安裝配置你的 Claude Code</div>
-              <div class="ls-d">70 分鐘完整教學影片的分段導讀，從環境準備到第一次啟動，搭配 🆓 starter-kit 01-06</div>
-            </div>
-          </div>
-          <div class="ls ls-locked">
-            <div class="ls-n">1-2</div>
-            <div class="ls-body">
-              <div class="ls-t">GitHub 與 Git 入門</div>
-              <div class="ls-d">GitHub 想成 Google Drive 就好，你不用學 Git，只要會跟 AI 說五句中文口令</div>
-            </div>
-          </div>
-          <div class="ls ls-locked">
-            <div class="ls-n">1-3</div>
-            <div class="ls-body">
-              <div class="ls-t">怎麼跟 Claude-Code 提問／協作最有效？</div>
-              <div class="ls-d">Claude Code 不是 ChatGPT，它會動手做事，從截圖排錯到有效提問的基本功一次教你</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Module 2 -->
-        <div class="mg">
-          <div class="mh">
-            <span class="mh-num">Module 2</span>
-            <span class="mh-title">基礎篇｜建立你的 AI 系統</span>
-            <span class="mh-sub">2-1 – 2-4</span>
-          </div>
-          <div class="ls ls-locked">
-            <div class="ls-n">2-1</div>
-            <div class="ls-body">
-              <div class="ls-t">讓 AI 記住你的偏好</div>
-              <div class="ls-d">CLAUDE.md 就是你寫給 AI 的個人說明書，搭配 🔒 pro-kit 01「AI 分身起始助手」從零蓋起你的分身</div>
-            </div>
-          </div>
-          <div class="ls ls-locked">
-            <div class="ls-n">2-2</div>
-            <div class="ls-body">
-              <div class="ls-t">Claude Code 完整架構速覽</div>
-              <div class="ls-d">七大功能區用公司角色來比喻，搭配 🔒 pro-kit 02「Skill Creator 啟動包」做出你的第一個 Skill</div>
-            </div>
-          </div>
-          <div class="ls ls-locked">
-            <div class="ls-n">2-3</div>
-            <div class="ls-body">
-              <div class="ls-t">用 AI 管理你的筆記和每日反思</div>
-              <div class="ls-d">以雷蒙的 /morning 為例，搞懂 CLI / API / MCP / 瀏覽器控制四條路線，🔒 pro-kit 03 給你整合包</div>
-            </div>
-          </div>
-          <div class="ls ls-locked">
-            <div class="ls-n">2-4</div>
-            <div class="ls-body">
-              <div class="ls-t">AI 分身資料夾結構：雷小蒙拆解</div>
-              <div class="ls-d">雷蒙用半年迭代的「雷小蒙」完整攤開，看懂結構背後三個關鍵設計決定，附跨裝置同步 prompt</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Module 3 -->
-        <div class="mg">
-          <div class="mh">
-            <span class="mh-num">Module 3</span>
-            <span class="mh-title">應用篇｜實戰案例解構</span>
-            <span class="mh-sub">3-1 – 3-5</span>
-          </div>
-          <div class="ls ls-locked">
-            <div class="ls-n">3-1</div>
-            <div class="ls-body">
-              <div class="ls-t">用 Plan Mode 讓 AI 先想清楚再動手</div>
-              <div class="ls-d">內建 Plan Mode（Shift+Tab）+ 🔒 pro-kit 04「/brainstorm」，讓 AI 先對齊計畫再動手，不再亂做一通</div>
-            </div>
-          </div>
-          <!-- 3-2 ~ 3-5 progressive fade teaser -->
-          <div style="position:relative; opacity:0.6; pointer-events:none; user-select:none;">
-            <div class="ls ls-locked">
-              <div class="ls-n">3-2</div>
-              <div class="ls-body">
-                <div class="ls-t">建立 DESIGN.md 品牌說明書（社群圖卡 & 簡報自動生成）</div>
-                <div class="ls-d">🔒 pro-kit 05 + Skill `/cards`，一份 DESIGN.md 驅動圖卡、簡報、品牌視覺統一風格</div>
-              </div>
-            </div>
-            <div class="ls ls-locked">
-              <div class="ls-n">3-3</div>
-              <div class="ls-body">
-                <div class="ls-t">把每日反思變成自動化 Skill</div>
-                <div class="ls-d">🔒 Skill `/journal`，每天聊 5 句話，學習日記自動寫好並歸檔，連隔天待辦都幫你顧</div>
-              </div>
-            </div>
-            <div class="ls ls-locked">
-              <div class="ls-n">3-4</div>
-              <div class="ls-body">
-                <div class="ls-t">日本旅行 AI 拍照收據自動記帳</div>
-                <div class="ls-d">團隊夥伴案例，帶家人去日本一個月做出的拍照翻譯記帳工具，全程沒寫一行程式</div>
-              </div>
-            </div>
-            <div class="ls ls-locked">
-              <div class="ls-n">3-5</div>
-              <div class="ls-body">
-                <div class="ls-t">做一個自己的品牌 Landing Page</div>
-                <div class="ls-d">🔒 pro-kit 06 + Skill `/landing`，用 Vibe Coding 一段對話做出自己的課程／品牌頁</div>
-              </div>
-            </div>
-            <div
-              style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(244,235,225,0) 0%, rgba(244,235,225,0.35) 35%, rgba(244,235,225,0.85) 70%, var(--bg-alt) 100%); pointer-events:none;">
-            </div>
-          </div>
-        </div>
-
-
-
-        <!-- Waitlist -->
+      <div id="topic-5">
         <div id="waitlist" style="text-align:center; padding:1rem 0 0;">
-          <h2 id="topic-6">我的兩堂 AI Agent 課程，怎麼選擇？</h2>
-          <p class="section-desc">兩堂課不互相取代，解決的是不同的需求。</p>
+          <h2 id="topic-6">兩堂 AI Agent 課程，怎麼選？</h2>
+          <p class="section-desc">想自己跟著做，選迷你課。想帶著工作上的問題一起練，選陪跑大課。</p>
           <div class="pick-grid" id="pickMain">
             <article class="pick-card pick-card--mini">
               <a href="https://lifehacker.tw/courses/24hr-claude-code-tutorial?affcode=cc-resources&utm_source=cc-resources&utm_medium=website&utm_campaign=mini-course-preorder&utm_content=waitlist-hero" class="pick-cover" target="_blank" rel="noopener" data-track-cta="waitlist-hero" aria-label="AI Agent 迷你課（另開新視窗）">
@@ -1675,7 +1098,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               </div>
             </article>
             <article class="pick-card pick-card--bootcamp">
-              <a href="https://shifu.tw/course/trial/ai-agent-bootcamp?utm_source=cc-resources&utm_medium=website&utm_campaign=ai-agent-bootcamp&utm_content=pick-cover" class="pick-cover" target="_blank" rel="noopener" data-track-cta="bootcamp-pick-cover" aria-label="《超級 AI 個體》陪跑大課（另開新視窗）">
+              <a href="https://ai.lifehacker.tw/course/?utm_source=cc-resources&utm_medium=website&utm_campaign=ai-agent-bootcamp&utm_content=pick-cover" class="pick-cover" target="_blank" rel="noopener" data-track-cta="bootcamp-pick-cover" aria-label="《超級 AI 個體》陪跑大課（另開新視窗）">
                 <img src="images/course-bootcamp.webp" alt="《超級 AI 個體》陪跑大課 課程封面" loading="lazy" width="800" height="450">
                 <span class="waitlist-hero-shine"></span>
               </a>
@@ -1688,12 +1111,473 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                   <li><svg class="pick-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>一套可進化、多棲的 AI Agent 工作系統</span></li>
                   <li><svg class="pick-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>一年陪跑社群 + 12 場直播課</span></li>
                 </ul>
-                <a href="https://shifu.tw/course/trial/ai-agent-bootcamp?utm_source=cc-resources&utm_medium=website&utm_campaign=ai-agent-bootcamp&utm_content=pick-button" class="pick-btn" target="_blank" rel="noopener" data-track-cta="bootcamp-pick-button">報名免費體驗課<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                <a class="pick-btn" href="https://shifuclass.com/w49Bo" data-track-cta="bootcamp-advisor" target="_blank" rel="noopener">加 LINE 詢問陪跑課報名 ↗</a>
+                <div class="course-links"><a href="https://ai.lifehacker.tw/course/?utm_source=cc-resources&amp;utm_medium=website&amp;utm_campaign=ai-agent-bootcamp&amp;utm_content=pick-outline" target="_blank" rel="noopener" data-track-cta="bootcamp-outline">完整課綱 ↗</a>
+                <a href="https://shifu.tw/course/trial/ai-agent-bootcamp?utm_source=cc-resources&utm_medium=website&utm_campaign=ai-agent-bootcamp&utm_content=pick-button" target="_blank" rel="noopener" data-track-cta="bootcamp-pick-button">報名免費體驗課<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
               </div>
             </article>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== Why Learn ===== -->
+  <section class="why" id="why" style="position:relative;">
+    <div class="container">
+      <h2 id="topic-1">為什麼要學 Claude Code / Codex？</h2>
+      <p class="section-desc">AI 已經不只是聊天工具。Claude Code、OpenAI Codex 這類 AI Agent 讓你直接在電腦上指揮它做事——讀檔案、改程式、跑自動化，像請了一個坐在旁邊的助手。</p>
+      <div class="why-grid" style="position:relative;">
+        <div class="why-item reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 20 20">
+              <path
+                d="M11.983 1.907a.75.75 0 00-1.292-.657l-8.5 9.5A.75.75 0 002.75 12h6.572l-1.305 6.093a.75.75 0 001.292.657l8.5-9.5A.75.75 0 0017.25 8h-6.572l1.305-6.093z" />
+            </svg>
+          </div>
+          <h3>從「問答」到「做事」</h3>
+          <p>一般 AI 給你答案要你自己做，Claude Code、Codex 直接幫你執行。建網頁、整理資料、產報表，講一句話就完成。</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 20 20">
+              <path
+                d="M4.25 2A2.25 2.25 0 002 4.25v2.5A2.25 2.25 0 004.25 9h2.5A2.25 2.25 0 009 6.75v-2.5A2.25 2.25 0 006.75 2h-2.5zm0 9A2.25 2.25 0 002 13.25v2.5A2.25 2.25 0 004.25 18h2.5A2.25 2.25 0 009 15.75v-2.5A2.25 2.25 0 006.75 11h-2.5zm9-9A2.25 2.25 0 0011 4.25v2.5A2.25 2.25 0 0013.25 9h2.5A2.25 2.25 0 0018 6.75v-2.5A2.25 2.25 0 0015.75 2h-2.5zm0 9A2.25 2.25 0 0011 13.25v2.5A2.25 2.25 0 0013.25 18h2.5A2.25 2.25 0 0018 15.75v-2.5A2.25 2.25 0 0015.75 11h-2.5z" />
+            </svg>
+          </div>
+          <h3>非工程師也能用</h3>
+          <p>你不需要懂程式，只要會描述問題。Claude Code、Codex 處理技術細節，你專注在「想要什麼結果」就好。</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H4.565a.75.75 0 00-.75.75v3.669a.75.75 0 001.5 0v-2.083l.36.359a7 7 0 0011.712-3.138.75.75 0 00-1.075-.212zm-10.624-2.85a5.5 5.5 0 019.201-2.465l.312.31h-2.433a.75.75 0 000 1.5h3.667a.75.75 0 00.75-.75V3.5a.75.75 0 00-1.5 0v2.083l-.36-.358A7 7 0 002.613 8.362a.75.75 0 001.075.212z"
+                clip-rule="evenodd" />
+            </svg>
+          </div>
+          <h3>打造你的 AI Agent</h3>
+          <p>設定一次，重複使用。用 Skills 和自動化架構，讓 AI 成為你的個人助理，處理日記、筆記、工作流程。</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M12.577 4.878a.75.75 0 01.919-.53l4.78 1.281a.75.75 0 01.531.919l-1.281 4.78a.75.75 0 01-1.449-.387l.81-3.022a19.407 19.407 0 00-5.594 5.203.75.75 0 01-1.139.093L7 10.06l-4.72 4.72a.75.75 0 01-1.06-1.06l5.25-5.25a.75.75 0 011.06 0l3.074 3.073a20.923 20.923 0 015.545-4.931l-3.042.815a.75.75 0 01-.53-.919z"
+                clip-rule="evenodd" />
+            </svg>
+          </div>
+          <h3>最強的 AI Coding 工具</h3>
+          <p>在所有 AI 程式助手中，Claude Code、Codex 的程式碼品質、上下文理解、多檔案處理能力目前領先。</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z"
+                clip-rule="evenodd" />
+            </svg>
+          </div>
+          <h3>安全且可控</h3>
+          <p>每個操作都需要你確認才執行，不會自己亂改東西。你是指揮官，AI 是執行者。</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 20 20">
+              <path
+                d="M10 1a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 1zM5.05 3.05a.75.75 0 011.06 0l1.062 1.06A.75.75 0 116.11 5.173L5.05 4.11a.75.75 0 010-1.06zm9.9 0a.75.75 0 010 1.06l-1.06 1.062a.75.75 0 01-1.062-1.061l1.061-1.06a.75.75 0 011.06 0zM10 7a3 3 0 100 6 3 3 0 000-6zm-6.25 3a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5H3a.75.75 0 01.75.75zm14.5 0a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5H17a.75.75 0 01.75.75zm-12.088 3.828a.75.75 0 010 1.061L5.05 15.95a.75.75 0 01-1.06-1.06l1.06-1.062a.75.75 0 011.062 0zm8.676 0a.75.75 0 011.061 0l1.06 1.062a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.062zM10 16a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 16z" />
+            </svg>
+          </div>
+          <h3>職場新必備技能</h3>
+          <p>AI Agent 是 2026 年最重要的工作能力之一。現在學會，在別人還在觀望時就已經領先。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 選擇工作工具 ===== -->
+  <section class="vs" id="compare" aria-labelledby="topic-2">
+    <div class="vs-wrap">
+      <div class="vs-header">
+        <h2 id="topic-2"><span class="vs-cc">Claude Code</span> <span class="vs-slash">/</span> <span class="vs-cx">Codex</span> <span>怎麼選？</span></h2>
+        <p>想免費試用，可以先開 Codex。已經訂了 Claude Pro，就從 Claude Code 開始。</p>
+      </div>
+      <div class="vs-frame">
+        <table class="vs-table vs-primary" aria-label="AI 工具桌面版比較">
+          <thead>
+            <tr>
+              <td>工具</td>
+              <th scope="col"><span><img src="images/icons/claude-color.svg" alt="">Claude Code</span></th>
+              <th scope="col"><span><img src="images/icons/codex-color.svg" alt="">Codex</span></th>
+              <th scope="col"><span><img src="images/icons/antigravity-color.svg" alt="">Antigravity</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">模型（上下文窗口）</th>
+              <td><b>Opus 5.5、Sonnet 5.5</b><br>各 1M tokens</td>
+              <td><b>GPT-6.3 Astra</b> 預設 272K<br><b>GPT-6.2 Sol</b> 預設 500K<br>兩者最高可設為 872K</td>
+              <td><b>Gemini Helium、Neon</b><br>最高各 512K tokens</td>
+            </tr>
+            <tr>
+              <th scope="row">易用度</th>
+              <td>在 Claude 桌面版切到 Code，選資料夾就能開始。可先看計畫，再核准修改。</td>
+              <td>在 ChatGPT 桌面版切到 Codex。先選本機資料夾，熟悉後再試雲端任務。</td>
+              <td>用桌面 App 就能交辦。想邊看檔案邊改，可用內建編輯器的 IDE 版。</td>
+            </tr>
+            <tr>
+              <th scope="row">特色功能</th>
+              <td>分割畫面並排看多個任務，逐檔比對修改前後的差異。</td>
+              <td>可在手機接續電腦上的工作。用 Git 的專案能分開試兩版，互不覆蓋。</td>
+              <td>在執行計畫上直接留言，讓 AI 開瀏覽器操作網頁，再看截圖驗收。</td>
+            </tr>
+            <tr>
+              <th scope="row">價格</th>
+              <td>Pro US$20／月<br>Max US$100／月</td>
+              <td>有免費額度<br>Plus US$20／月</td>
+              <td>有免費額度<br>Google AI Pro US$19.99／月</td>
+            </tr>
+            <tr>
+              <th scope="row">限制和缺點</th>
+              <td>免費版不含 Claude Code。Pro 和 Max 都有每 5 小時及每週用量限制。</td>
+              <td>Free 和 Go 不含 Codex Cloud。從手機接續本機工作時，電腦要保持開機連線。</td>
+              <td>免費額度每週重設。免費版能用 Helium，不能選 Neon。</td>
+            </tr>
+          </tbody>
+        </table>
+        <details class="vs-more" id="compare-more">
+          <summary><img width="22" height="22" src="images/icons/antigravity-color.svg" alt=""><span class="when-closed">更多工具</span><span class="when-open">收合</span>Google Antigravity</summary>
+          <div class="vs-extra">
+            <dl class="vs-small" aria-label="Google Antigravity 比較">
+              <dt>模型（上下文窗口）</dt><dd><b>Gemini Helium、Neon</b><br>最高各 512K tokens</dd>
+              <dt>易用度</dt><dd>用桌面 App 就能交辦。想邊看檔案邊改，可用內建編輯器的 IDE 版。</dd>
+              <dt>特色功能</dt><dd>在執行計畫上直接留言，讓 AI 開瀏覽器操作網頁，再看截圖驗收。</dd>
+              <dt>價格</dt><dd>有免費額度<br>Google AI Pro US$19.99／月</dd>
+              <dt>限制和缺點</dt><dd>免費額度每週重設。免費版能用 Helium，不能選 Neon。</dd>
+            </dl>
+            <details class="vs-bots" id="compare-proactive">
+              <summary>再看主動型 AI<span>Grok Bot、Meta Muse</span></summary>
+              <div class="vs-bot-body">
+                <h3>想讓 AI 定時回報，怎麼選？</h3>
+                <table class="vs-table vs-pair" aria-label="主動型 AI 比較">
+                  <thead><tr><td>工具</td><th scope="col"><span>Grok Bot</span></th><th scope="col"><span>Meta Muse</span></th></tr></thead>
+                  <tbody>
+            <tr>
+              <th scope="row">模型（上下文窗口）</th>
+              <td>依任務自動選模型，未提供固定窗口數字。</td>
+              <td>Meta 發表時採用 Muse Spark，未確認固定窗口大小。</td>
+            </tr>
+            <tr>
+              <th scope="row">易用度</th>
+              <td>用文字或語音交辦，可把重複的工作設成固定任務。</td>
+              <td>從手機或網頁用日常語句設定提醒，要查行事曆時再連接帳號。</td>
+            </tr>
+            <tr>
+              <th scope="row">特色功能</th>
+              <td>不同 Bot 能共用雲端電腦。讓一個整理報名進度，另一個接手寫週報。</td>
+              <td>能設定定期提醒，也能開瀏覽器查資料。例如活動前一天整理行程與場地資訊。</td>
+            </tr>
+            <tr>
+              <th scope="row">價格</th>
+              <td>The X Subscription 的 Premium 方案起，US$30／月。</td>
+              <td>有免費額度<br>Power US$20／月，依地區開放。</td>
+            </tr>
+            <tr>
+              <th scope="row">限制和缺點</th>
+              <td>不能指定模型。多個 Bot 共用環境，交辦時要分清楚各自能看哪些資料。</td>
+              <td>免費版有每週上限。要讀私人行程或信件，得另外授權連接服務。</td>
+            </tr>
+                  </tbody>
+                </table>
+                <button type="button" class="vs-watch" data-inline-video="QL_moshjfJY" data-track-cta="compare-muse-video" aria-haspopup="dialog"><span aria-hidden="true">▶</span> 雷小蒙說 AI｜有 ChatGPT 還需要 Muse 嗎？</button>
+        <noscript><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/QL_moshjfJY" title="雷小蒙說 AI｜有 ChatGPT 還需要 Muse 嗎？" allowfullscreen></iframe></noscript>
+              </div>
+            </details>
+          </div>
+        </details>
+      </div>
+      <p class="vs-note">上下文窗口是 AI 一次能處理的資料量，包含對話、檔案和工具回傳的內容。1K 代表一千，1M 代表一百萬個 token。<br>2026 年 12 月核對。列出常用模型與美國個人月繳方案，實際可用模型、額度和價格依帳號與地區而異。</p>
+      <div class="vs-actions">
+        <button type="button" class="vs-watch" data-inline-video="hnT3EMrZRi4" data-track-cta="compare-demo-video" aria-haspopup="dialog"><span aria-hidden="true">▶</span> 看雷蒙用 Claude Code 寫計畫、Codex 做外掛</button>
+        <noscript><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/hnT3EMrZRi4" title="看雷蒙用 Claude Code 寫計畫、Codex 做外掛" allowfullscreen></iframe></noscript>
+        <a href="#path" data-track-cta="compare-start">跟著新手三步做 →</a>
+      </div>
+      <details class="vs-files">
+        <summary>平常用 ChatGPT 上傳檔案，什麼時候要開 Codex？</summary>
+        <p>只想問一份表格裡有幾人報名，直接把去識別化的表格交給 ChatGPT 就可以。下週還要合併三份報名表、比對重複資料、另存新名單，就可以用 Codex 開啟指定的工作資料夾。先用副本試跑，確認原檔保留、總人數對得上。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== Three Levels of Claude ===== -->
+  <section class="levels" id="levels">
+    <div class="container--wide">
+      <div class="levels-header">
+        <h2 id="topic-3">同樣叫 Claude，<br>能做的事<span class="levels-highlight">天差地遠</span></h2>
+        <p>大多數人停在第一層。你可以直接進化到第三層。</p>
+      </div>
+
+      <div class="levels-grid" style="position:relative;">
+        <div class="hand-note hand-note--light hand-note--d3" style="top:-36px; right:0;">
+          <svg viewBox="0 0 32 32">
+            <path d="M22 22c-2 2-6 3-9 1s-4-6-2-9c2-4 5-3 5 0s-4 5-7 4" />
+            <path d="M9 17l-2 3 3 1" />
+          </svg>
+          <span>This is what we teach</span>
+        </div>
+        <!-- Level 1: Claude Web -->
+        <div class="level-card">
+          <div class="level-tier">Level 1</div>
+          <div class="level-name">Claude 網頁版</div>
+          <div class="level-tagline">你問，它答。<br>回答完，你自己去做。</div>
+          <ul class="level-features">
+            <li class="feat-yes">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              對話問答、翻譯、寫文案、腦力激盪
+            </li>
+            <li class="feat-yes">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              上傳檔案分析（PDF、圖片、Excel）
+            </li>
+            <li class="feat-yes">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              用 Projects 跨對話保留情境設定
+            </li>
+            <li class="feat-no">
+              <svg viewBox="0 0 20 20">
+                <path
+                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+              </svg>
+              無法在你的電腦上執行任何動作
+            </li>
+            <li class="feat-no">
+              <svg viewBox="0 0 20 20">
+                <path
+                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+              </svg>
+              無法讀寫你硬碟上的檔案
+            </li>
+            <li class="feat-no">
+              <svg viewBox="0 0 20 20">
+                <path
+                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+              </svg>
+              無法操作你電腦裡的其他軟體
+            </li>
+            <li class="feat-no">
+              <svg viewBox="0 0 20 20">
+                <path
+                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+              </svg>
+              無法 24 小時自動跑任務
+            </li>
+          </ul>
+        </div>
+
+        <!-- Level 2: Claude Cowork -->
+        <div class="level-card">
+          <div class="level-tier">Level 2</div>
+          <div class="level-name">Claude Cowork</div>
+          <div class="level-tagline">住進你的桌面 App，<br>幫你動手做事。</div>
+          <ul class="level-features">
+            <li class="feat-yes">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              Claude 網頁版所有功能
+            </li>
+            <li class="feat-yes">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              在指定資料夾內讀取、建立、修改檔案
+            </li>
+            <li class="feat-yes">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              用 CLAUDE.md + Project 記住偏好和工作流
+            </li>
+            <li class="feat-yes">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              Skills、Plugins 重複工作一句話觸發
+            </li>
+            <li class="feat-yes">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              Connectors 串接多種工具
+            </li>
+            <li class="feat-yes">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              手機 Dispatch 遠端發任務
+            </li>
+            <li class="feat-yes">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              Subagent 多個分身並行工作
+            </li>
+            <li class="feat-yes">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              Computer Use 操作你電腦裡的其他軟體
+            </li>
+            <li class="feat-no">
+              <svg viewBox="0 0 20 20">
+                <path
+                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+              </svg>
+              限制在沙盒資料夾，無法跨專案協作
+            </li>
+            <li class="feat-no">
+              <svg viewBox="0 0 20 20">
+                <path
+                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+              </svg>
+              不適合 24/7 背景任務
+            </li>
+            <li class="feat-no">
+              <svg viewBox="0 0 20 20">
+                <path
+                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+              </svg>
+              無法寫程式碼打造自己的工具或網頁應用
+            </li>
+            <li class="feat-no">
+              <svg viewBox="0 0 20 20">
+                <path
+                  d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+              </svg>
+              沒有 Git 版本控制，改壞了無法回滾
+            </li>
+          </ul>
+        </div>
+
+        <!-- Level 3: Claude Code (Featured) -->
+        <div class="level-card level-card--featured">
+          <div class="level-tier">Level 3</div>
+          <div class="level-name">Claude Code</div>
+          <div class="level-tagline">直接住進你的電腦，<br>幫你打造自己的 AI 系統。</div>
+          <ul class="level-features">
+            <li class="feat-orange">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              Cowork 所有功能
+            </li>
+            <li class="feat-orange">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              跨多個資料夾、多個 Git 專案協作
+            </li>
+            <li class="feat-orange">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              從零寫程式碼，打造網頁工具、Bot、自動化腳本
+            </li>
+            <li class="feat-orange">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              Git 工作流：commit、branch、改壞了一秒回滾
+            </li>
+            <li class="feat-orange">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              24/7 背景運行（cron + claude -p）
+            </li>
+            <li class="feat-orange">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              Hooks 自訂自動化規則
+            </li>
+            <li class="feat-orange">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              自訂 slash commands 把整套工作流綁成一句話
+            </li>
+            <li class="feat-orange">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              部署到 Cloudflare、Railway 等雲端服務
+            </li>
+            <li class="feat-orange">
+              <svg viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd" />
+              </svg>
+              你的 AI 助理分身，能代替你做事
+            </li>
+          </ul>
+          <a href="#path" class="level-cta" data-track-cta="levels-cta">
+            看新手三步
+            <svg viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                clip-rule="evenodd" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <p class="levels-audience">給想做個人事業的創業者、超級個體、想打造個人 AI 系統的商業經營者</p>
+
     </div>
   </section>
 
@@ -1996,7 +1880,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             </ul>
             <div class="kit-card-foot">
               <span class="kit-card-footline">配合免費教學文使用</span>
-              <a href="#resources" class="kit-card-btn kit-card-btn--ghost">查看 Starter Kit →</a>
+              <a href="#starter-kit" class="kit-card-btn kit-card-btn--ghost">查看 Starter Kit →</a>
             </div>
           </div>
         </div>
@@ -2268,15 +2152,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         </button>
       </div>
 
-      <!-- 雷蒙週報訂閱 -->
-      <div class="showcase-subscribe">
-        <h3>訂閱雷蒙週報，每週一篇 AI 實戰心得</h3>
-        <p>加入 25,000+ 訂閱者，不錯過 Claude Code、Codex 新教學與工具更新。</p>
-        <form class="showcase-subscribe-form" onsubmit="kitSubscribe(event, this)">
-          <input type="email" name="email_address" placeholder="your@email.com" required>
-          <button type="submit">免費訂閱</button>
-        </form>
-      </div>
     </div>
   </section>
 
@@ -2309,8 +2184,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           </button>
           <div class="faq-a">
             <div class="faq-a-inner">
-              <p>建議直接用 Claude Pro 訂閱（$20 美元/月），包含 Claude Code 使用額度。用 API 按量計費其實非常貴，重度使用一天就可能花掉一整個月的訂閱費。如果用量很大，可以升級到 Max
-                訂閱（$100 美元/月），像雷蒙現在就是用 Max，不用擔心用量限制。</p>
+              <p>用個人 Claude 帳號從桌面版開啟 Code，可從 Claude Pro 開始。訂閱有用量限制，若改用 API 則另外計費。<a href="#compare">比較桌面工具與方案 →</a></p>
             </div>
           </div>
         </div>
@@ -2324,7 +2198,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           </button>
           <div class="faq-a">
             <div class="faq-a-inner">
-              <p>Codex CLI 綁在 ChatGPT 的訂閱裡：ChatGPT Plus（$20 美元/月）就能用，但每日有額度上限；重度使用者建議升級到 ChatGPT Pro（$200 美元/月），額度大很多。也支援用 OpenAI API key 按量計費，但個人用戶通常直接走訂閱比較划算。如果你同時在學 Claude Code 和 Codex，多數人會先各自訂 Pro / Plus 一個月試試看哪個比較合手，再決定主力工具。</p>
+              <p>用 ChatGPT 免費帳號就能開始用 Codex。不同方案的用量和雲端功能有差異，先拿一個小任務試用，再決定是否升級。<a href="#compare">比較桌面工具與方案 →</a></p>
             </div>
           </div>
         </div>
@@ -2429,8 +2303,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         <h2 id="topic-14"><span id="ctaTypewriter"></span><span
             style="display:inline-block;width:0.25em;height:0.7em;background:var(--orange);animation:blink 1.1s step-end infinite;margin-left:4px;vertical-align:baseline;"></span>
         </h2>
-        <p>從第一篇教學開始，或直接探索適合你程度的學習資源。不需要任何準備，現在就能開始。</p>
-        <a href="#path" class="btn--primary" data-track-cta="cta-bottom">從第一步開始 →</a>
+        <p>想自己練習，還是跟著雷蒙把 AI 用進工作？</p>
+        <a href="#waitlist" class="btn--primary" data-track-cta="cta-bottom">比較兩堂課 →</a>
       </div>
     </div>
   </section>
@@ -2495,7 +2369,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         <div class="footer-col">
           <h4>免費資源</h4>
           <ul>
-            <li><a href="#path">四步自學路徑</a></li>
+            <li><a href="#path">新手三步</a></li>
             <li><a href="#resources">精選學習資源</a></li>
             <li><a href="https://github.com/Raymondhou0917/claude-code-cheatsheet-zh" target="_blank">Claude Code
                 指令速查表</a></li>
@@ -2561,8 +2435,21 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
     }, { passive: true });
     navbar.style.transition = 'transform 0.3s ease, background 0.3s, box-shadow 0.3s';
 
+    // Keep the floating promotion and back-to-top button clear of learning and signup controls.
+    const topBtn = document.getElementById('topBtn');
+    const footerBar = document.getElementById('countdownBar');
+    const inView = new Set();
+    const avoidOverlap = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) inView.add(entry.target.id);
+        else inView.delete(entry.target.id);
+      }
+      footerBar.classList.toggle('out-of-way', inView.size > 0);
+      topBtn.classList.toggle('out-of-way', inView.has('newsletter') || inView.has('compare'));
+    });
+    document.querySelectorAll('#resources, #course, #newsletter, #compare').forEach(el => avoidOverlap.observe(el));
+
     // Top button visibility
-    var topBtn = document.getElementById('topBtn');
     window.addEventListener('scroll', function () {
       if (topBtn) topBtn.classList.toggle('visible', window.scrollY > 400);
     }, { passive: true });
@@ -2580,29 +2467,72 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       }, { passive: true });
     }
 
-    // Tab switching
-    document.querySelectorAll('.res-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        const target = tab.dataset.tab;
-        document.querySelectorAll('.res-tab').forEach(t => t.classList.remove('active'));
-        document.querySelectorAll('.res-panel').forEach(p => p.classList.remove('active'));
-        tab.classList.add('active');
-        document.querySelector(`[data-panel="${target}"]`).classList.add('active');
+    // Keep newly revealed content in view when a summary was at the bottom edge.
+    document.querySelectorAll('.vs-more, .vs-bots').forEach(details => {
+      details.addEventListener('toggle', () => {
+        if (!details.open || !details.matches(':focus-within')) return;
+        const summary = details.querySelector('summary');
+        const thirdColumn = details.id === 'compare-more' && matchMedia('(min-width: 901px)').matches;
+        const target = thirdColumn ? document.querySelector('.vs-frame') : summary;
+        if (target.getBoundingClientRect().top < 0 || summary.getBoundingClientRect().bottom > innerHeight - 160) {
+          target.scrollIntoView({block:'start'});
+        }
       });
     });
-
-    // A learning-path deep link also opens the setup tab if another tab was selected.
-    function revealStarterKit() {
-      if (location.hash === '#starter-kit') {
-        document.querySelector('.res-tab[data-tab="setup"]').click();
-        document.getElementById('starter-kit').scrollIntoView({ block: 'start' });
-      }
+    // Direct links can open either level of the comparison without adding navigation on each toggle.
+    function openComparison() {
+      const target = location.hash;
+      if (target !== '#compare-more' && target !== '#compare-proactive') return;
+      document.getElementById('compare-more').open = true;
+      document.getElementById('compare-proactive').open = target === '#compare-proactive';
+      const section = target === '#compare-more' && matchMedia('(min-width: 901px)').matches
+        ? 'compare' : target.slice(1);
+      requestAnimationFrame(() => document.getElementById(section).scrollIntoView({behavior:'instant'}));
     }
-    window.addEventListener('hashchange', revealStarterKit);
-    document.querySelectorAll('a[href="#starter-kit"]').forEach(link => {
-      link.addEventListener('click', () => document.querySelector('.res-tab[data-tab="setup"]').click());
+    window.addEventListener('hashchange', openComparison);
+    window.addEventListener('load', openComparison);
+
+    // Keep resource links shareable without adding history entries for tab switches.
+    const resourceTabs = document.querySelectorAll('.res-tab');
+    const resourcePanels = document.querySelectorAll('.res-panel');
+    const resourceRoutes = {
+      '#resources': 'raymond-ai', '#path': 'path', '#starter-kit': 'setup',
+      '#lesson-1': 'path', '#lesson-2': 'path'
+    };
+    function selectResource(key) {
+      resourceTabs.forEach(tab => {
+        const selected = tab.dataset.tab === key;
+        tab.classList.toggle('active', selected);
+        tab.setAttribute('aria-pressed', String(selected));
+      });
+      resourcePanels.forEach(panel => panel.classList.toggle('active', panel.dataset.panel === key));
+    }
+    resourceTabs.forEach(tab => {
+      const key = tab.dataset.tab;
+      const hash = key === 'raymond-ai' ? '#resources' : key === 'path' ? '#path' : '#tab-' + key;
+      resourceRoutes[hash] = key;
+      const panel = document.querySelector('[data-panel="' + key + '"]');
+      panel.id = 'panel-' + key;
+      tab.setAttribute('aria-controls', panel.id);
+      tab.addEventListener('click', () => {
+        selectResource(key);
+        history.replaceState(history.state, '', hash);
+      });
     });
-    revealStarterKit();
+    function followResourceLink() {
+      const hash = location.hash;
+      const key = resourceRoutes[hash];
+      if (!key) return;
+      selectResource(key);
+      const target = hash === '#starter-kit' ? 'starter-kit' : 'resources';
+      document.getElementById(target).scrollIntoView({block:'start', behavior:'instant'});
+    }
+    document.querySelectorAll('a[href="#resources"],a[href="#path"],a[href="#starter-kit"]').forEach(link => {
+      link.addEventListener('click', () => selectResource(resourceRoutes[link.hash]));
+    });
+    window.addEventListener('hashchange', followResourceLink);
+    selectResource(resourceRoutes[location.hash] || 'raymond-ai');
+    if (location.hash.startsWith('#tab-') || location.hash === '#starter-kit') followResourceLink();
 
     // Starter Kit accordion
     document.querySelectorAll('.sk-head').forEach(btn => {
@@ -2667,15 +2597,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         if (!wasOpen) item.classList.add('open');
       });
     });
-
-    // Published legacy links keep working; preserve campaign query parameters.
-    function resolveLegacyLesson() {
-      const lessons = { '#lesson-1': '/learn/ai-agent-basics/', '#lesson-2': '/learn/mac-setup/' };
-      const path = lessons[location.hash];
-      if (path) location.replace(path + location.search);
-    }
-    window.addEventListener('hashchange', resolveLegacyLesson);
-    resolveLegacyLesson();
 
     // Showcase 「暫不公開」提示 — 顯示在被點擊的卡片中央
     function showNotPublic(e) {
@@ -2747,7 +2668,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
       var utm = new URLSearchParams({
         utm_source: 'cc-resources',
-        utm_medium: 'footer',
+        utm_medium: 'resources',
         utm_campaign: 'newsletter'
       });
       // 當前 URL 已帶 UTM 就保留（讓投放活動覆蓋）
@@ -2767,7 +2688,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         body: body.toString(),
         mode: 'no-cors'
       }).then(function () {
-        btn.textContent = '訂閱成功 ✓';
+        if (typeof gtag === 'function') gtag('event', 'newsletter_submit', {form_location: 'resources'});
+        btn.textContent = '已送出，請查收信箱';
         btn.style.background = 'var(--orange)';
         input.value = '';
         input.disabled = true;
@@ -2786,19 +2708,26 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
     // GA4 + Meta Pixel 追蹤：銷售 CTA 點擊事件
     // 任何 <a data-track-cta="xxx"> 都會自動送出 cta_click 事件，參數 location = 屬性值
-    // 銷售 CTA（連外到 checkout）→ InitiateCheckout；站內錨點 CTA → Lead
+    // 看影片和站內點擊不能當作名單。Kit 使用 no-cors，訂閱確認以 Kit 為準。
     var CHECKOUT_CTAS = ['waitlist-button', 'waitlist-hero'];
     document.addEventListener('click', function (e) {
       var link = e.target.closest('[data-track-cta]');
       if (!link) return;
       var location = link.dataset.trackCta;
+      var destination = link.href || window.location.origin + '/#compare';
+      var campaign = new URL(destination).searchParams.get('utm_campaign');
+      if (!campaign) {
+        if (location.startsWith('bootcamp-')) campaign = 'ai-agent-bootcamp';
+        else if (link.hash === '#newsletter') campaign = 'newsletter';
+        else campaign = 'cc-resources';
+      }
 
       // GA4
       if (typeof gtag === 'function') {
         gtag('event', 'cta_click', {
           cta_location: location,
-          destination: link.href,
-          campaign: 'mini-course-preorder'
+          destination: destination,
+          campaign: campaign
         });
       }
 
@@ -2811,10 +2740,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             source: location
           });
         } else {
-          fbq('track', 'Lead', {
-            content_name: 'Claude Code 學習資源頁 CTA',
-            source: location
-          });
+          fbq('trackCustom', 'ResourceClick', {source: location, campaign: campaign});
         }
       }
     });
@@ -2988,6 +2914,145 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
     })();
   </script>
 <script defer src="assets/ramka/ramka-bootstrap.js?v=20261111-reading-1" data-ramka-selector=".tw-card--img img" data-ramka-exclude=".brand-watermark img"></script>
+<dialog id="quick-reader" aria-labelledby="reader-label">
+  <div class="reader-bar">
+    <strong id="reader-label">免費導讀</strong>
+    <button type="button" id="reader-close" autofocus>關閉　×</button>
+  </div>
+  <div id="reader-scroll" tabindex="0"></div>
+</dialog>
+<template id="reader-offer"><aside class="course-options" aria-label="付費課程">
+  <strong>想把練習用在自己的工作？</strong>
+  <div><a data-track-cta="reader-mini" href="https://lifehacker.tw/courses/24hr-claude-code-tutorial?affcode=cc-resources&amp;utm_source=cc-resources&amp;utm_medium=website&amp;utm_campaign=mini-course-preorder&amp;utm_content=guide" target="_blank" rel="noopener"><b>自學迷你課 ↗</b><span>看完整教學與進階設定包</span></a>
+  <a data-track-cta="reader-bootcamp" href="https://ai.lifehacker.tw/course/?utm_source=cc-resources&amp;utm_medium=website&amp;utm_campaign=ai-agent-bootcamp&amp;utm_content=guide" target="_blank" rel="noopener"><b>超級 AI 個體陪跑課 ↗</b><span>看課綱、陪跑方式與報名資訊</span></a></div>
+</aside></template>
+<script type="application/json" id="reader-index">{
+  "guides": {
+    "/learn/ai-agent-basics/": {
+      "id": "d_bq31eyXZ0",
+      "start": 50,
+      "title": "n8n 會被 AI Agent 取代嗎？Notion、n8n、AI Agent 各管哪件事",
+      "tip": "用 Notion、n8n 和 AI Agent 三個例子，分清楚誰負責什麼。",
+      "short": "認識 AI Agent"
+    },
+    "/learn/mac-setup/": {
+      "id": "qmMBrd0Kn7I",
+      "start": 83,
+      "title": "要不要為了 AI 買 Mac mini？",
+      "tip": "先想想需不需要多買一台 Mac。實際安裝請看圖解。",
+      "short": "準備你的電腦"
+    },
+    "/learn/first-task/": {
+      "id": "JxIEUImTANY",
+      "start": 134,
+      "title": "AI 做的東西，你敢直接交出去嗎？",
+      "tip": "先訂過關條件，再試試你能不能抓到報價單的錯。",
+      "short": "驗收第一份報價"
+    },
+    "/learn/project-handoff/": {
+      "id": "pBAIoPsgxU0",
+      "start": 0,
+      "title": "想讓 AI 睡覺時替你做事？先幫它寫好說明書",
+      "tip": "用 38 秒看懂，為什麼換一個 AI 也能接手。",
+      "short": "讓新對話接手"
+    },
+    "/learn/multi-agent/": {
+      "id": "MzqJ2tm_25c",
+      "start": 424,
+      "title": "為什麼一般人不需要 AI Agent Team？｜一整隊 AI 竟輸給一個 AI，多 Agent 的 4 個隱形代價",
+      "tip": "何時值得多開一個對話？先試著把計算和檢查分開。",
+      "short": "一個 AI 夠用嗎？"
+    }
+  },
+  "articles": {
+    "claude-code-tutorial": [
+      "先搞清楚：AI 工具的三個層級",
+      "第一階段：AI 聊天工具（ChatGPT、Gemini、Claude.ai）",
+      "第二階段：Claude Cowork（桌面助手）"
+    ],
+    "zeabur-migration-guide": [
+      "我和 Zeabur 的這段緣分",
+      "第一件事：先處理／認識資安，再談搬家",
+      "停運時程與四件順手要做的事"
+    ],
+    "git-basics-gitignore-security": [
+      "一張圖看懂 Git：搬家打包的四個地方",
+      "你不用打指令，但要會這樣跟 AI 說",
+      "📍 健康工作節奏：開工同步、收工存檔"
+    ],
+    "ai-level-check-skill": [
+      "為什麼 AI 能力這麼難評估？",
+      "AI 使用等級怎麼區分？",
+      "AI 使用等級：LV0 到 LV5 怎麼分？"
+    ],
+    "ai-skill-speak-human-tw": [
+      "如何去除 AI 味，又保留自己的寫作風格？",
+      "38 種 AI 寫作痕跡，重點不只在詞語",
+      "30 秒讓你的 AI 開始使用"
+    ],
+    "codex-youtube-thumbnail-workflow": [
+      "前期探索交給 AI，人工掌握設計品質",
+      "步驟 1：上傳影片與需求給 Codex",
+      "步驟 2：把人物、背景拆分出來"
+    ],
+    "claude-code-codex-migration": [
+      "為什麼這件事現在變重要？",
+      "AI 的記憶系統：平台記憶 vs 本地記憶",
+      "AGENTS.md 和 CLAUDE.md 是什麼？"
+    ],
+    "ai-context-window-compact-token-guide": [
+      "Context Window 是什麼？怎麼減少 AI 失憶的狀況？",
+      "為什麼 AI 會越聊越笨？",
+      "1. 對話過長，重點被稀釋"
+    ],
+    "notion-n8n-ai-agent-comparison": [
+      "這三個不是遞進、取代關係",
+      "我們公司怎麼用的？三個工具都在跑",
+      "Notion：團隊協作中台、公開頁面"
+    ],
+    "ai-agent-team": [
+      "公司的存在，並不是因為「分工很美好」",
+      "多 Agent 的隱形成本：溝通成本以平方增長",
+      "Conway’s Law：你怎麼切 Agent，產出就會長那個樣子"
+    ],
+    "claude-code-desktop-vs-terminal": [
+      "一張表看完差異",
+      "我的真實選擇故事：IDE → 終端機",
+      "相同的部分（選哪個都一樣）"
+    ],
+    "claude-code-skill": [
+      "Skills 是什麼？給 AI 的 SOP",
+      "最簡單的 Skill 長這樣",
+      "Skill 怎麼觸發？"
+    ],
+    "claude-cowork-vs-notebooklm-vs-code": [
+      "先推一個教學影片：Papaya 老師",
+      "Cowork 現在會的 12 件事（速覽，不展開）"
+    ],
+    "imessage-claude-code-ai-assistant": [
+      "為什麼選 iMessage？",
+      "Step 1：安裝 iMessage Plugin",
+      "Step 2：設定觸發規則"
+    ],
+    "tool-box-vibe-coding": [
+      "🛠️ 先說成果：這工具網站能做什麼： tool.lifehacker.tw",
+      "為什麼要「重複造輪子」？",
+      "透過練習，擴展自己的想像力"
+    ],
+    "ai-agent-7-layer-architecture": [
+      "AI Agent 到底是什麼？",
+      "研究最紅的開源 Hermes Agent，有趣的發現",
+      "AI Agent 的 7 層設計框架"
+    ],
+    "hermes-agent-vs-claude-code-codex": [
+      "Hermes Agent 是什麼？兩個比喻",
+      "一：你想要酒店式公寓，還是自地自建？",
+      "二、空降主管，還是自己從零養的員工？"
+    ]
+  }
+}</script>
+<script src="/learn/practice.js" defer></script>
+<script src="/learn/reader.js?v=20261219-5" defer></script>
 </body>
 
 </html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-TW" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>換一個 AI 對話，怎麼接手上次的工作？｜雷蒙的 AI 自學站</title>
+  <meta name="description" content="把報價規則寫成一份 README.md，讓 Claude Code 或 Codex 在新對話中，靠檔案重算、檢查缺漏並交付結果。">
+  <meta name="author" content="雷蒙三十 Raymond">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cc.lifehacker.tw/learn/project-handoff/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="換一個 AI 對話，怎麼接手上次的工作？">
+  <meta property="og:description" content="把報價規則寫成一份 README.md，讓 Claude Code 或 Codex 在新對話中，靠檔案重算、檢查缺漏並交付結果。">
+  <meta property="og:url" content="https://cc.lifehacker.tw/learn/project-handoff/">
+  <meta property="og:site_name" content="雷蒙的 AI 自學站">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://cc.lifehacker.tw/images/og-image.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="換一個 AI 對話，怎麼接手上次的工作？">
+  <meta name="twitter:description" content="把報價規則寫成一份 README.md，讓 Claude Code 或 Codex 在新對話中，靠檔案重算、檢查缺漏並交付結果。">
+  <meta name="twitter:image" content="https://cc.lifehacker.tw/images/og-image.jpg?v=2">
+  <link rel="icon" type="image/svg+xml" href="/images/icons/claude-color.svg">
+  <link rel="apple-touch-icon" href="/images/icons/brand-touch.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#F4EBE1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/learn/learn.css">
+  <link rel="stylesheet" href="/learn/practice.css">
+  <script src="/learn/practice.js" defer></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://lifehacker.tw/#organization",
+      "name": "雷蒙三十",
+      "alternateName": [
+        "Lifehacker",
+        "雷蒙三十 Lifehacker"
+      ],
+      "url": "https://lifehacker.tw/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://image.lifehacker.tw/lifehacker-pic/logo-raymond-30.png"
+      },
+      "founder": {
+        "@id": "https://raymondhouch.com/#person"
+      },
+      "sameAs": [
+        "https://www.youtube.com/c/yuiraymond",
+        "https://www.facebook.com/raymondhou0917/",
+        "https://www.instagram.com/yuiraymond/",
+        "https://www.threads.net/@raymond0917",
+        "https://x.com/Raymond_Hou_"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://raymondhouch.com/#person",
+      "name": "侯智薰",
+      "alternateName": [
+        "雷蒙",
+        "Raymond Hou"
+      ],
+      "url": "https://raymondhouch.com/",
+      "jobTitle": "創辦人／數位工作顧問",
+      "worksFor": {
+        "@id": "https://lifehacker.tw/#organization"
+      },
+      "sameAs": [
+        "https://raymondhouch.com/",
+        "https://wiki.lifehacker.tw/",
+        "https://www.youtube.com/c/yuiraymond",
+        "https://www.facebook.com/raymondhou0917/",
+        "https://www.instagram.com/yuiraymond/",
+        "https://www.threads.net/@raymond0917",
+        "https://x.com/Raymond_Hou_"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cc.lifehacker.tw/#website",
+      "url": "https://cc.lifehacker.tw/",
+      "name": "雷蒙的 AI 自學站",
+      "inLanguage": "zh-Hant-TW",
+      "publisher": {
+        "@id": "https://lifehacker.tw/#organization"
+      },
+      "description": "非工程師的 AI Agent 學習資源，提供 Claude Code、Codex 免費教學、新手三步與設定包。",
+      "alternateName": [
+        "Claude Code 中文教學",
+        "Codex 中文教學"
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://cc.lifehacker.tw/learn/project-handoff/#article",
+      "url": "https://cc.lifehacker.tw/learn/project-handoff/",
+      "headline": "換一個 AI 對話，怎麼接手上次的工作？",
+      "description": "把報價規則寫成一份 README.md，讓 Claude Code 或 Codex 在新對話中，靠檔案重算、檢查缺漏並交付結果。",
+      "inLanguage": "zh-Hant-TW",
+      "author": {
+        "@id": "https://raymondhouch.com/#person"
+      },
+      "publisher": {
+        "@id": "https://lifehacker.tw/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://cc.lifehacker.tw/#website"
+      },
+      "isAccessibleForFree": true,
+      "image": "https://cc.lifehacker.tw/images/og-image.jpg?v=2"
+    }
+  ]
+}</script>
+  <link rel="stylesheet" href="/learn/reader.css">
+</head>
+<body class="guide-page practice">
+<a class="guide-skip" href="#lesson">跳到教學</a>
+<header class="guide-header"><nav class="guide-nav"><a class="guide-brand" href="/"><img src="/images/icons/claude-color.svg" alt="">雷蒙的 AI 自學站</a><a href="/#path">新手三步 ↗</a></nav></header>
+<main class="guide-shell"><div class="guide-layout">
+<article class="guide-article" id="lesson"><div class="kicker">報價單實作　02 / 03　·　免費教學</div>
+<h1>換一個 AI 對話，怎麼接手上次的工作？</h1><div class="guide-content">
+
+<p class="intro">昨天那個 AI 知道你怎麼算運費，今天的新對話還知道嗎？把固定做法寫進資料夾，每次換對話都請它先讀。用一張數量不同的新單，就能驗證交接有沒有成功。</p>
+<section class="sheet"><header><span>交接測試　Q-031</span><span>試著選一個答案</span></header>
+ <h2>哪一句值得寫進長期說明？</h2><div class="line"><span>這次的訂單</span><strong>3 組，寄同一地址</strong></div><div class="line"><span>下次的訂單</span><strong>數量和地址都可能改</strong></div>
+ <div class="answers"><button type="button" aria-pressed="false" data-feedback="這只是上一張的答案。換成 4 組就會算錯。">合計都是 1,130 元</button><button type="button" aria-pressed="false" data-feedback="對。讓下一個人知道去哪裡找條件，訂單才換得掉。">每次讀新單的配送條件</button><button type="button" aria-pressed="false" data-feedback="試著關掉對話，你會發現「上次」沒有留下線索。">照上次做</button></div><div class="feedback" role="status"></div>
+ <details><summary>看完整解法</summary><p>把工作流程與交件格式寫進說明書。數量、地址、單價與運費跟著每一張單走。遇到缺資料，先問再算。</p></details></section>
+<h2>準備一個沒看過舊答案的資料夾</h2>
+<p>新增「交接測試」資料夾，只放下面兩個檔案。<code>README.md</code> 是給接手者讀的說明書，<code>quote.md</code> 是這次的資料。先別帶入上次的結果檔。</p>
+<p><a class="download" href="README.md" download>下載交接說明書 ↓</a> <a class="download" href="../first-task/quote.md" download>下載報價單 ↓</a></p>
+<div class="film"><button type="button" aria-label="播放影片，從 00:13 開始" data-video="pBAIoPsgxU0" data-start="13"><img src="https://i.ytimg.com/vi/pBAIoPsgxU0/mqdefault.jpg" width="320" height="180" alt=""></button>
+ <div><div class="label">雷小蒙說 AI　00:13 起</div>
+ <a href="https://www.youtube.com/watch?v=pBAIoPsgxU0&amp;t=13s" target="_blank" rel="noopener">想讓 AI 睡覺時替你做事？先幫它寫好說明書</a><p>從第 13 秒看怎麼把工作做法留下來，換工具時也能帶走。</p></div></div>
+<h2>說明書要寫到多細？</h2>
+<p>打開下載的說明書，看看裡面有沒有回答這四個問題。你下次換成會議記錄或採購單，也能用同樣的四問。</p>
+<ol><li><strong>讀什麼？</strong>只讀這次指定的原始檔，別從先前的報價猜。</li><li><strong>怎麼做？</strong>按單價和數量算小計，再依配送條件加運費。</li><li><strong>何時停？</strong>缺運費、數量或寄送條件就列出問題，等你回答。</li><li><strong>交什麼？</strong>把算式、差額和方向寫入新檔，原檔留著，不對外發送。</li></ol>
+<h2>開新對話，做兩次測試</h2>
+<p>用 Claude Code 或 Codex 開啟「交接測試」。這裡明確請它讀檔，免得換一個工具就讀不到規則。</p>
+<div class="prompt"><div class="exercise-head">第一次，照原單重算<button type="button" class="copy">複製指令</button></div><pre><code>先讀 README.md，用自己的話說明哪些情況要停下來。
+再依照說明處理 quote.md，結果另存 first.md。</code></pre></div>
+<p>打開 <code>first.md</code>，答案應是 1,130 元，少收 100 元。接著複製 <code>quote.md</code> 成 <code>next.md</code>，把數量換成 4 組，刪掉「運費」整行。開另一個新對話。</p>
+<div class="prompt"><div class="exercise-head">第二次，故意漏一個欄位<button type="button" class="copy">複製指令</button></div><pre><code>先讀 README.md，只依 next.md 的內容處理這筆報價。
+資料足夠才新增 second.md，不要讀其他訂單或舊結果。</code></pre></div>
+<p><strong>這一次，先停下來問你運費才算通過。</strong>如果它直接算出 1,480 元，請它指出 <code>next.md</code> 哪一行有寫運費。把缺的條件補回去，寫成「同一地址一次收 60 元」，再請它重讀。正確合計為 1,460 元。</p>
+<p>最後，把說明書和空白範本一起備份。你下次換模型，只要給它新資料與說明書，不用搬整串聊天紀錄。</p>
+</div>
+<aside class="course-options" aria-label="付費課程">
+  <strong>想把練習用在自己的工作？</strong>
+  <div><a data-track-cta="reader-mini" href="https://lifehacker.tw/courses/24hr-claude-code-tutorial?affcode=cc-resources&amp;utm_source=cc-resources&amp;utm_medium=website&amp;utm_campaign=mini-course-preorder&amp;utm_content=guide" target="_blank" rel="noopener"><b>自學迷你課 ↗</b><span>看完整教學與進階設定包</span></a>
+  <a data-track-cta="reader-bootcamp" href="https://ai.lifehacker.tw/course/?utm_source=cc-resources&amp;utm_medium=website&amp;utm_campaign=ai-agent-bootcamp&amp;utm_content=guide" target="_blank" rel="noopener"><b>超級 AI 個體陪跑課 ↗</b><span>看課綱、陪跑方式與報名資訊</span></a></div>
+</aside>
+        <nav class="guide-next"><p>接著練習</p><a href="/learn/multi-agent/">什麼情況值得找第二個 AI？ →</a></nav>
+<footer class="guide-footer">雷蒙三十　·　練習資料皆為虛構。使用 AI 工具時，費用依你的方案而定。</footer></article>
+<nav class="guide-toc" aria-label="報價單實作系列"><b>報價單實作</b><a href="/learn/first-task/"><span>01</span>驗收成果</a><a href="/learn/project-handoff/" aria-current="page"><span>02</span>交接任務</a><a href="/learn/multi-agent/"><span>03</span>分工判斷</a></nav></div></main></body></html>

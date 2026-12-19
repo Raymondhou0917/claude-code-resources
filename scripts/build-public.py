@@ -58,11 +58,17 @@ page_sources = {
     'https://cc.lifehacker.tw/learn/ai-agent-basics/': ['learn/ai-agent-basics/index.html', 'learn/learn.css', 'styles.css'],
     'https://cc.lifehacker.tw/learn/mac-setup/': ['learn/mac-setup/index.html', 'learn/learn.css', 'styles.css'],
 }
+for slug in ('first-task', 'project-handoff', 'multi-agent'):
+    page_sources[f'https://cc.lifehacker.tw/learn/{slug}/'] = [
+        f'learn/{slug}/index.html', 'learn/learn.css', 'learn/practice.css', 'learn/practice.js', 'styles.css',
+    ]
 namespace = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 ET.register_namespace('', namespace)
 tree = ET.parse(OUT / 'sitemap.xml')
 for entry in tree.getroot():
-    sources = page_sources[entry.find(f'{{{namespace}}}loc').text]
+    sources = page_sources[entry.find(f'{{{namespace}}}loc').text] + ['learn/reader.css', 'learn/reader.js']
+    if not (OUT / sources[0]).is_file():
+        raise SystemExit(f'Missing public page: {sources[0]}')
     lastmod = entry.find(f'{{{namespace}}}lastmod')
     if lastmod is not None:
         entry.remove(lastmod)
