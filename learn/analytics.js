@@ -106,12 +106,12 @@
         // Seeking straight to a chapter sometimes leaves the embed unstarted.
         // Let the viewer choose playback from the beginning without leaving the page.
         if (Number(src.searchParams.get('start')) > 0) setTimeout(() => {
-          if (started || !frame.isConnected || signal?.aborted || !player.seekTo) return;
+          if (started || !frame.isConnected || signal?.aborted || !player.loadVideoById) return;
           retry = document.createElement('button');
           retry.type = 'button';
           retry.className = 'cc-retry-video';
           retry.textContent = '影片沒播放？從頭開始看';
-          retry.onclick = () => { player.seekTo(0,true); player.playVideo(); };
+          retry.onclick = () => { player.loadVideoById(id,0); };
           frame.after(retry);
         }, 5000);
         signal?.addEventListener('abort', () => { try { player.destroy(); } catch {} }, {once:true});
