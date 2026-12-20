@@ -60,3 +60,6 @@ html.reading-guide{overflow:hidden;scrollbar-gutter:stable}
  .guide-article .guide-next a[rel=next]{grid-column:1}
  .guide-article .guide-next a[rel=prev]+a[rel=next]{border-top:1px solid #d9c7b4;padding-top:10px}
 }
+
+.reader-movie button.cc-retry-video,.practice .film button.cc-retry-video,.reader-post button.cc-retry-video{display:block;width:fit-content;margin:10px auto;padding:10px 15px;border-radius:8px;background:#34291f;color:#fff;font:inherit;font-size:15px;cursor:pointer}
+.practice .film button.cc-retry-video::after{display:none}

@@ -161,6 +161,7 @@
       if (section) pane.scrollTop = section.getBoundingClientRect().top - pane.getBoundingClientRect().top - 12;
     } catch {
       if (!signal.aborted) {
+        play.remove();
         const fallback = node('a','開啟獨立文章 →');
         fallback.href = url.href;
         fallback.dataset.fullPage = 'true';

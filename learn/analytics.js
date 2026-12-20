@@ -84,12 +84,13 @@
     send('cc_video_open',video,'open',fields);
     // Prepare the iframe immediately. The player still works if the API is blocked.
     queueMicrotask(async () => {
-      let player, started=false, ended=false;
+      let player, retry, started=false, ended=false;
       function observe(event) {
         if (!frame.isConnected || signal?.aborted) return;
         const state = event.target.getPlayerState();
         if (state === 1 && !started) {
           started=true;
+          retry?.remove();
           remember(video);
           send('cc_video_start',video,'play',fields);
         }
@@ -102,6 +103,17 @@
         const api=await youtube();
         if (signal?.aborted || !frame.isConnected) return;
         player = new api.Player(frame,{events:{onReady:observe,onStateChange:observe}});
+        // Seeking straight to a chapter sometimes leaves the embed unstarted.
+        // Let the viewer choose playback from the beginning without leaving the page.
+        if (Number(src.searchParams.get('start')) > 0) setTimeout(() => {
+          if (started || !frame.isConnected || signal?.aborted || !player.seekTo) return;
+          retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'cc-retry-video';
+          retry.textContent = '影片沒播放？從頭開始看';
+          retry.onclick = () => { player.seekTo(0,true); player.playVideo(); };
+          frame.after(retry);
+        }, 5000);
         signal?.addEventListener('abort', () => { try { player.destroy(); } catch {} }, {once:true});
       } catch { /* An open is not evidence of playback. */ }
     });
