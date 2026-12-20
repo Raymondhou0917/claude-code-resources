@@ -1,7 +1,7 @@
 /* ===== block 1 ===== */
 /* Glow Sans TC Wide: site-wide glyph subset; regenerate with scripts/subset-fonts.py. */
-@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-Bold.woff2?v=15') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-ExtraBold.woff2?v=15') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-Bold.woff2?v=16') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-ExtraBold.woff2?v=16') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
 
 /* ========== Reset & Base ========== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -4022,3 +4022,8 @@ div.course-lesson,
   .guide-header .guide-nav { padding-inline: 12px; gap: 6px; }
   .guide-header .guide-nav .guide-brand { gap: 5px; }
 }
+
+#newsletter { flex-wrap: wrap; }
+#newsletter #kit-status { flex-basis: 100%; text-align: center; color: var(--dark); }
+#kit-status a { color: #843e20; text-decoration: underline; }
+@media(max-width:960px) { #newsletter #kit-status { flex-basis: auto; } }

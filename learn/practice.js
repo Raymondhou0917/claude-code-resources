@@ -31,6 +31,7 @@ function bindPractice(root) {
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     play.parentElement.classList.add('playing');
+    window.ccAnalytics?.watch(frame,play.dataset.video);
     play.replaceWith(frame);
     frame.focus();
   });

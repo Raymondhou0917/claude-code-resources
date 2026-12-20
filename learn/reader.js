@@ -94,19 +94,20 @@
     window.scrollTo({top:savedY, behavior:'instant'});
   });
 
-  function player(id, title, start=0) {
+  function player(id, title, start=0, surface) {
     const iframe = node('iframe');
     iframe.title = title;
     iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&start=' + start;
     iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    window.ccAnalytics?.watch(iframe,id,surface,request.signal);
     return iframe;
   }
   function offer() {
     return document.getElementById('reader-offer').content.cloneNode(true);
   }
-  function movie(guide, auto) {
+  function movie(guide) {
     const wrap = node('div', '', 'reader-movie');
     const {id, title, start, tip} = guide;
     const button = node('button');
@@ -124,14 +125,15 @@
     copy.append(node('p',tip),link('https://www.youtube.com/watch?v='+id+'&t='+start+'s','在 YouTube 看完整影片 ↗'));
     wrap.append(button,copy);
     button.onclick = play;
-    if (auto) play();
     return wrap;
   }
 
   async function guideView(url, a, auto) {
     const guide = guides[url.pathname];
     const signal = reset(guide.short, a, location.origin + url.pathname + url.hash);
-    const media = movie(guide,auto);
+    const media = movie(guide);
+    const play = media.querySelector("button");
+    play.disabled = true;
     const body = node('div','正在讀取教學…','reader-lesson practice');
     pane.append(media,body);
     try {
@@ -152,6 +154,9 @@
       }
       body.replaceChildren(article);
       bindPractice(body);
+      window.ccAnalytics?.article('guide',url.pathname.split('/')[2],signal);
+      play.disabled = false;
+      if (auto) play.click();
       const section = url.hash && article.querySelector('[id="'+CSS.escape(url.hash.slice(1))+'"]');
       if (section) pane.scrollTop = section.getBoundingClientRect().top - pane.getBoundingClientRect().top - 12;
     } catch {
@@ -178,7 +183,8 @@
     for (const title of articles[slug]) list.append(node('li',title));
     el.append(list,link(a.href,'到雷蒙三十閱讀全文 ↗'));
     pane.append(el);
-    if (partners[slug]) pane.append(movie({id:partners[slug],title:'雷小蒙說 AI',tip:'搭配這篇文章的延伸影片',start:0},false));
+    window.ccAnalytics?.article('post',slug,request.signal);
+    if (partners[slug]) pane.append(movie({id:partners[slug],title:'雷小蒙說 AI',tip:'搭配這篇文章的延伸影片',start:0}));
   }
   function openLegacy() {
     const path = legacy[location.hash];
@@ -194,7 +200,7 @@
       const el = node('div', '', 'reader-post');
       const back = node('button', '回到比較表', 'vs-return');
       back.onclick = dismiss;
-      el.append(player(video.dataset.inlineVideo, title), node('h2', title), back);
+      el.append(player(video.dataset.inlineVideo, title, 0, 'video'), node('h2', title), back);
       pane.append(el);
       return;
     }
@@ -223,7 +229,7 @@
       const title = (a.querySelector('.res-bookmark-title,.res-card-title') || a).textContent.trim();
       reset('影片速覽',a);
       const el = node('div','','reader-post');
-      el.append(player(id,title,parseInt(url.searchParams.get('t'),10)||0),node('h2',title),link(a.href,'在 YouTube 開啟 ↗'));
+      el.append(player(id,title,parseInt(url.searchParams.get('t'),10)||0,'video'),node('h2',title),link(a.href,'在 YouTube 開啟 ↗'));
       pane.append(el,offer());
     }
   });

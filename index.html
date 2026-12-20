@@ -36,7 +36,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261220-1">
+  <link rel="stylesheet" href="styles.css?v=20261220-a">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B37GWLVFYZ"></script>
   <script>
@@ -144,6 +144,7 @@
       .reveal { opacity: 1; transform: none; }
     </style>
   </noscript>
+  <script defer src="/learn/analytics.js?v=20261220-a"></script>
 </head>
 
 <body>
@@ -1080,10 +1081,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       <div class="showcase-subscribe" id="newsletter">
         <div><h3>訂閱雷蒙週報</h3><p>每週一封信，分享 AI 工作實例。</p></div>
         <noscript><p>請開啟 JavaScript 後再訂閱週報。</p></noscript>
-        <form class="showcase-subscribe-form" onsubmit="kitSubscribe(event, this)">
+        <form class="showcase-subscribe-form" method="post" onsubmit="kitSubscribe(event, this)">
           <input type="email" name="email_address" aria-label="電子信箱" autocomplete="email" placeholder="輸入你的 Email" required>
           <button type="submit">免費訂閱</button>
         </form>
+        <p id="kit-status" role="status" hidden></p>
       </div>
     </div>
   </section>
@@ -2573,6 +2575,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       iframe.title = 'Codex 桌面版應用教學';
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
       iframe.allowFullscreen = true;
+      window.ccAnalytics?.watch(iframe, id, 'feature');
       el.innerHTML = '';
       el.appendChild(iframe);
     }
@@ -2692,34 +2695,45 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       new URLSearchParams(window.location.search).forEach(function (v, k) {
         if (k.indexOf('utm_') === 0) utm.set(k, v);
       });
-      var body = new URLSearchParams({
-        email_address: input.value,
+      const status = document.getElementById('kit-status');
+      status.hidden = true;
+      status.replaceChildren();
+      const result = window.ccAnalytics?.newsletter(utm);
+      const body = new URLSearchParams({
+        email_address: input.value.trim(),
         referrer: document.referrer || '',
         host: window.location.href,
         search: '?' + utm.toString()
       });
-
       fetch('https://app.kit.com/forms/9138207/subscriptions', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString(),
-        mode: 'no-cors'
-      }).then(function () {
-        if (typeof gtag === 'function') gtag('event', 'newsletter_submit', {form_location: 'resources'});
-        btn.textContent = '已送出，請查收信箱';
-        btn.style.background = 'var(--orange)';
-        input.value = '';
-        input.disabled = true;
-        setTimeout(function () {
-          btn.textContent = originalText;
-          btn.style.background = '';
-          btn.disabled = false;
-          input.disabled = false;
-        }, 4000);
-      }).catch(function () {
-        btn.textContent = '請重試';
+        headers: {Accept:'application/json'},
+        body: body
+      }).then(async response => {
+        if (!response.ok) throw Error();
+        const data = await response.json();
+        if (data.status === 'quarantined' || data.consent?.enabled) {
+          const target = new URL(data.consent?.url || data.url);
+          if (target.protocol !== 'https:' || !/(^|\.)(kit|convertkit)\.com$/.test(target.hostname)) throw Error();
+          const link = document.createElement('a');
+          link.href = target.href;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = '到 Kit 完成訂閱驗證 →';
+          status.append(link);
+          result?.('pending');
+        } else if (data.status === 'success') {
+          result?.('accepted');
+          input.value = '';
+          status.textContent = '已送出，請查收信箱。若收到確認信，請點信裡的連結。';
+        } else throw Error();
+      }).catch(() => {
+        result?.('error');
+        status.textContent = '無法確認是否送出，請檢查信箱或稍後再試。';
+      }).finally(() => {
+        status.hidden = false;
+        btn.textContent = originalText;
         btn.disabled = false;
-        setTimeout(function () { btn.textContent = originalText; }, 3000);
       });
     }
 
@@ -3072,8 +3086,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
     ]
   }
 }</script>
-<script src="/learn/practice.js" defer></script>
-<script src="/learn/reader.js?v=20261220-1" defer></script>
+<script src="/learn/practice.js?v=20261220-a" defer></script>
+<script src="/learn/reader.js?v=20261220-a" defer></script>
 </body>
 
 </html>

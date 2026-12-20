@@ -66,7 +66,7 @@ namespace = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 ET.register_namespace('', namespace)
 tree = ET.parse(OUT / 'sitemap.xml')
 for entry in tree.getroot():
-    sources = page_sources[entry.find(f'{{{namespace}}}loc').text] + ['learn/reader.css', 'learn/reader.js']
+    sources = page_sources[entry.find(f'{{{namespace}}}loc').text] + ['learn/reader.css', 'learn/reader.js', 'learn/analytics.js']
     if not (OUT / sources[0]).is_file():
         raise SystemExit(f'Missing public page: {sources[0]}')
     lastmod = entry.find(f'{{{namespace}}}lastmod')

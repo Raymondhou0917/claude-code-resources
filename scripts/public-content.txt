@@ -54,6 +54,7 @@ learn/project-handoff/README.md
 learn/project-handoff/index.html
 learn/reader.css
 learn/reader.js
+learn/analytics.js
 starter-kit/01-terminal-setup.md
 starter-kit/02-external-editor.md
 starter-kit/03-safe-delete.md
