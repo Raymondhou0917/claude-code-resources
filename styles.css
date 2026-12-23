@@ -3950,6 +3950,127 @@ div.course-lesson,
   .pick-grid { grid-template-columns: 1fr; gap: 1.5rem; max-width: 440px; }
 }
 
+/* ===== 獨立區塊：AI 自動剪輯實戰課 ===== */
+.video-course {
+  background: #fff;
+  padding: 4.5rem 0;
+  border-top: 1px solid rgba(61, 46, 31, 0.08);
+  border-bottom: 1px solid rgba(61, 46, 31, 0.08);
+}
+.video-course-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 2.25rem;
+}
+.video-course-head .section-desc {
+  margin: 0.75rem auto 0;
+}
+.video-course-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.75rem;
+  border-radius: 18px;
+  background: var(--bg-alt);
+  border: 1px solid rgba(61, 46, 31, 0.1);
+  box-shadow: 0 8px 24px rgba(26, 26, 26, 0.05);
+}
+.video-course-cover {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(61, 46, 31, 0.08);
+  background: #fff;
+}
+.video-course-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.35s ease;
+}
+.video-course-cover:hover img {
+  transform: scale(1.02);
+}
+.video-course-body {
+  min-width: 0;
+  text-align: left;
+}
+.video-course-label {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--orange);
+  margin-bottom: 0.35rem;
+}
+.video-course-title {
+  font-family: 'GlowSansTCWide', 'Noto Sans TC', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--dark);
+  margin: 0 0 0.85rem;
+}
+.video-course-body .pick-points {
+  margin: 0 0 1.25rem;
+}
+.video-course-body .pick-check {
+  color: var(--orange);
+}
+.video-course-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.video-course-btn-primary,
+.video-course-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.video-course-btn-primary {
+  background: var(--orange);
+  color: #fff;
+  border: 1px solid transparent;
+}
+.video-course-btn-primary:hover {
+  background: var(--orange-hover);
+  color: #fff;
+}
+.video-course-btn-secondary {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid rgba(61, 46, 31, 0.2);
+}
+.video-course-btn-secondary:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+@media (max-width: 860px) {
+  .video-course { padding: 3.5rem 0; }
+  .video-course-card {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+    padding: 1.25rem;
+    max-width: 480px;
+  }
+  .video-course-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
 /* Featured videos and the optional three-step guide */
 #resources { padding: 3rem 0 2rem; }
 #resources .res-tabs { margin: 1.5rem auto; }

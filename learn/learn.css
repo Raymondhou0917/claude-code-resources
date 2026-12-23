@@ -49,6 +49,20 @@
 .guide-faq-item summary:hover { color: #9c4b25; }
 .guide-faq-a { padding: 0 4px 18px; font-size: 15px; line-height: 1.85; color: var(--text-secondary); }
 .guide-faq-a p:last-child { margin-bottom: 0; }
+.guide-course-spotlight { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 22px; align-items: center; margin: 24px 0 32px; padding: 20px; background: #fff; border: 1px solid var(--beige-mid); border-radius: 12px; }
+.guide-course-cover { display: block; text-decoration: none !important; }
+.guide-course-cover img { display: block; width: 100%; height: auto; margin: 0; border-radius: 8px; border: 1px solid var(--beige-mid); }
+.guide-course-body { min-width: 0; }
+.guide-course-tag { display: inline-block; font-size: 14px; font-weight: 700; color: #9c4b25; margin-bottom: 6px; }
+.guide-course-body h3 { margin: 0 0 10px; font-size: 20px; line-height: 1.4; color: var(--dark); }
+.guide-course-body ul { margin: 0 0 16px; padding-left: 20px; font-size: 15px; line-height: 1.7; color: var(--text-secondary); }
+.guide-course-body li + li { margin-top: 4px; }
+.guide-course-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border-radius: 8px; background: #9c4b25; color: #fff !important; font-size: 15px; font-weight: 700; text-decoration: none !important; }
+.guide-course-cta:hover { background: #7f3b1b; }
+@media (max-width: 680px) {
+  .guide-course-spotlight { grid-template-columns: 1fr; gap: 16px; padding: 16px; }
+  .guide-course-cta { width: 100%; }
+}
 .guide-skip { position: absolute; top: 8px; left: 8px; z-index: 50; padding: 10px 16px; background: var(--beige); transform: translateY(-160%); }
 .guide-skip:focus { transform: none; }
 .guide-page a:focus-visible, .guide-page summary:focus-visible { outline: 2px solid #9c4b25; outline-offset: 4px; border-radius: 2px; }

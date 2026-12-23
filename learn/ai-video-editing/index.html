@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-TW" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 自動剪輯教學｜用 Claude Code、Codex 自動剪片與上字幕</title>
+  <meta name="description" content="不會用 Premiere、CapCut 也能做影片。看懂如何用 Claude Code、Codex 搭配自動剪片 Skill，從貼上影片位置、選風格到分鏡修改，自動剪出短片與上字幕，附適用條件與課程說明。">
+  <meta name="author" content="雷蒙三十 Raymond">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cc.lifehacker.tw/learn/ai-video-editing/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI 自動剪輯教學｜用 Claude Code、Codex 自動剪片與上字幕">
+  <meta property="og:description" content="不會用 Premiere、CapCut 也能做影片。看懂如何用 Claude Code、Codex 搭配自動剪片 Skill，從貼上影片位置、選風格到分鏡修改，自動剪出短片與上字幕，附適用條件與課程說明。">
+  <meta property="og:url" content="https://cc.lifehacker.tw/learn/ai-video-editing/">
+  <meta property="og:site_name" content="雷蒙的 AI 自學站">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://cc.lifehacker.tw/images/course-ai-video-cut.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI 自動剪輯教學｜用 Claude Code、Codex 自動剪片與上字幕">
+  <meta name="twitter:description" content="不會用 Premiere、CapCut 也能做影片。看懂如何用 Claude Code、Codex 搭配自動剪片 Skill，從貼上影片位置、選風格到分鏡修改，自動剪出短片與上字幕，附適用條件與課程說明。">
+  <meta name="twitter:image" content="https://cc.lifehacker.tw/images/course-ai-video-cut.webp">
+  <link rel="icon" type="image/svg+xml" href="/images/icons/claude-color.svg">
+  <link rel="apple-touch-icon" href="/images/icons/brand-touch.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#F4EBE1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=20261223-b">
+  <link rel="stylesheet" href="/learn/learn.css?v=20261223-b">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B37GWLVFYZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B37GWLVFYZ');
+  </script>
+
+  <!-- Meta Pixel Code（開課快手-lifehacker.tw，全站共用 Pixel） -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '373761211634972');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=373761211634972&ev=PageView&noscript=1"/></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://lifehacker.tw/#organization",
+      "name": "雷蒙三十",
+      "alternateName": [
+        "Lifehacker",
+        "雷蒙三十 Lifehacker"
+      ],
+      "url": "https://lifehacker.tw/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://image.lifehacker.tw/lifehacker-pic/logo-raymond-30.png"
+      },
+      "founder": {
+        "@id": "https://raymondhouch.com/#person"
+      },
+      "sameAs": [
+        "https://www.youtube.com/c/yuiraymond",
+        "https://www.facebook.com/raymondhou0917/",
+        "https://www.instagram.com/yuiraymond/",
+        "https://www.threads.net/@raymond0917",
+        "https://x.com/Raymond_Hou_"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://raymondhouch.com/#person",
+      "name": "侯智薰",
+      "alternateName": [
+        "雷蒙",
+        "Raymond Hou"
+      ],
+      "url": "https://raymondhouch.com/",
+      "jobTitle": "創辦人／數位工作顧問",
+      "worksFor": {
+        "@id": "https://lifehacker.tw/#organization"
+      },
+      "sameAs": [
+        "https://raymondhouch.com/",
+        "https://wiki.lifehacker.tw/",
+        "https://www.youtube.com/c/yuiraymond",
+        "https://www.facebook.com/raymondhou0917/",
+        "https://www.instagram.com/yuiraymond/",
+        "https://www.threads.net/@raymond0917",
+        "https://x.com/Raymond_Hou_"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cc.lifehacker.tw/#website",
+      "url": "https://cc.lifehacker.tw/",
+      "name": "雷蒙的 AI 自學站",
+      "inLanguage": "zh-Hant-TW",
+      "publisher": {
+        "@id": "https://lifehacker.tw/#organization"
+      },
+      "description": "非工程師的 AI Agent 學習資源，提供 Claude Code、Codex、Google Antigravity 免費教學、新手三步與設定包。",
+      "alternateName": [
+        "Claude Code 中文教學",
+        "Codex 中文教學",
+        "Google Antigravity 中文教學"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://cc.lifehacker.tw/learn/ai-video-editing/#article",
+      "headline": "AI 自動剪輯教學：用 Claude Code、Codex 自動剪片與上字幕",
+      "description": "不會用 Premiere、CapCut 也能做影片。看懂如何用 Claude Code、Codex 搭配自動剪片 Skill，從貼上影片位置、選風格到分鏡修改，自動剪出短片與上字幕，附適用條件與課程說明。",
+      "inLanguage": "zh-Hant-TW",
+      "mainEntityOfPage": "https://cc.lifehacker.tw/learn/ai-video-editing/",
+      "author": {
+        "@id": "https://raymondhouch.com/#person"
+      },
+      "publisher": {
+        "@id": "https://lifehacker.tw/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://cc.lifehacker.tw/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "雷蒙的 AI 自學站",
+          "item": "https://cc.lifehacker.tw/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 自動剪輯教學",
+          "item": "https://cc.lifehacker.tw/learn/ai-video-editing/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://cc.lifehacker.tw/learn/ai-video-editing/#faq",
+      "isPartOf": {
+        "@id": "https://cc.lifehacker.tw/learn/ai-video-editing/#article"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Claude Code 可以剪輯影片嗎？Codex 也能用嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。Claude Code 本身不靠傳統時間線剪片，它是透過本機影音工具與寫好的剪片 Skill，幫你執行語音辨識、切割片段、加上字幕與輸出影片。這套流程在付費版的 Claude Code 或 ChatGPT（Codex）上都能運作。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "完全沒剪過片、不會寫程式，學得會 AI 自動剪輯嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。這套流程就是為沒開過剪輯軟體的非工程師設計的：選風格、看分鏡、框選修改都在網頁介面上用點的，看不懂步驟直接問 AI 就好。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 自動剪輯需要付費工具嗎？Mac 和 Windows 都能跑嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "需要有付費的 Claude 或 ChatGPT 方案才能順跑整套剪片流程；如果你目前不打算訂閱任何付費 AI 工具，建議先不要購買課程。系統方面，Mac 與 Windows 都支援，腳本會依你的電腦自動安裝合適的語音辨識版本。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手上還沒有拍好的影片，也能用這套流程嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。課程除了剪影片 Skill，還附上做動畫的 Skill。手上沒有素材時，只要丟一個想介紹的網頁或文字內容，AI 就能產生含動態文字、圖形與背景音效的短片。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "這套 AI 自動剪片能剪 30 分鐘的長片嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "目前不建議。這套 Skill 的強項是把 1～5 分鐘的講話素材或網頁內容，快速整理成 30～60 秒的社群短片；如果你的主要需求是半小時以上的長片精剪，傳統剪輯軟體會更合適。"
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+  <link rel="stylesheet" href="/learn/reader.css?v=20261220-b">
+  <script defer src="/learn/analytics.js?v=20261220-b"></script>
+<script defer data-events-only="true" src="https://apps.lifehacker.tw/assets/lh-growth-v1.js" integrity="sha384-A9BIa9M4F7P/zLcQwwz1zCXSN6SvepB6YuImpG5Aqfza89yhadZkSc8Us1udJdUj" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body class="guide-page">
+  <a href="#guide-content" class="guide-skip">跳到文章內容</a>
+  <header class="guide-header">
+    <nav class="guide-nav" aria-label="主要導覽">
+      <a class="guide-brand" href="/">AI Agent 自學資源站</a>
+      <a href="/#video-course">AI 剪輯課程</a>
+    </nav>
+  </header>
+  <main class="guide-shell">
+    <div class="guide-layout">
+      <article class="guide-article" id="guide-content">
+        <h1>AI 自動剪輯教學：用 Claude Code、Codex 自動剪片與上字幕</h1>
+        <div class="guide-content">
+<p id="section-1">把剪片從拉時間軌、逐句刪口吃、手動對齊字幕，改成指揮 AI Agent 照規則幫你剪。透過 <strong>Claude Code</strong> 或 <strong>Codex</strong> 搭配寫好的自動剪片 Skill，不需要會操作 Premiere、Final Cut 或 CapCut，只要把影片路徑交給 AI，就能自動完成去空白、上字幕與輸出 30～60 秒短片。</p>
+
+<h2 id="section-2">AI 自動剪輯跟傳統剪輯軟體差在哪？</h2>
+<p>過去學剪片要先背軟體介面、手動剪去每一段空白，改一版就要重拉一次時間線。用 AI Agent 跑剪輯流，是把團隊剪片的標準步驟封裝成 Skill，讓 AI 先做完初剪與品質檢查，你只要看分鏡、挑出問題並決定方向。</p>
+<div class="guide-table" role="region" aria-label="傳統剪輯軟體與 AI 自動剪輯比較" tabindex="0"><table>
+<thead><tr><th>比較項目</th><th>傳統剪輯軟體（Premiere、Final Cut、CapCut）</th><th>AI Agent 自動剪輯流（Claude Code、Codex + Skill）</th></tr></thead>
+<tbody>
+<tr><td><strong>操作方式</strong></td><td>手動拉時間線、切片段、逐段對齊字幕</td><td>貼上影片位置，在瀏覽器選風格與看分鏡</td></tr>
+<tr><td><strong>修改流程</strong></td><td>重切片段、手動調整音軌與字幕時間</td><td>框出想改的畫面，寫一句白話讓 AI 重跑</td></tr>
+<tr><td><strong>品質把關</strong></td><td>全靠人眼逐秒檢查</td><td>先照 200+ 條規則自動檢查，修過才給你看</td></tr>
+<tr><td><strong>沒有拍片素材</strong></td><td>要先拍好畫面才能開始剪</td><td>可直接丟網頁或文字，用動畫 Skill 生出短片</td></tr>
+</tbody></table></div>
+
+<h2 id="section-3">四步跑完一支 AI 自動剪片流程</h2>
+<ol>
+  <li><strong>貼上影片位置</strong>：挑一支手機裡拍好、一直沒剪的 1～5 分鐘講話影片放進資料夾，把檔案路徑貼給 AI（不要直接拖檔案進視窗），跟它說「幫我剪這支影片」。</li>
+  <li><strong>回答 3 個問題</strong>：說明這支片要給誰看、想保留哪段重點，以及目標長度要 30 秒還是 60 秒。</li>
+  <li><strong>在網頁選風格、看分鏡</strong>：AI 會依你的電腦安裝合適的語音辨識工具，自動剪掉多餘空白與口頭語、加上字幕與背景音效，並在網頁開出分鏡預覽，全程用點的即可。</li>
+  <li><strong>框起來指出想改的地方</strong>：看到哪一段節奏不對或畫面太亮，直接框起來寫一句話（例如「把特效拿掉」「背景音效換明快一點」），AI 就會照你的修改意見重新出片。</li>
+</ol>
+<blockquote><p><strong>手上還沒拍片也能做：</strong>把想介紹的網頁或文字內容丟給 AI，也能透過內建的動畫 Skill 做出 30 多秒的動態短片。人只要負責看分鏡、給方向，一兩個小時就能反覆修出定稿。</p></blockquote>
+
+<h2 id="section-4">誰適合學 AI 自動剪輯？這三種人先不要買</h2>
+<p><strong>適合開始的人：</strong>手機裡存了講話影片卻懶得開剪輯軟體、想穩定產出社群短片或產品示範、已經在用 Claude Code 或 Codex 想把 AI 延伸到影音工作的人。Mac 與 Windows 都支援。</p>
+<p><strong>這三種人先不要買：</strong></p>
+<ul>
+  <li>想學 Premiere、Final Cut、CapCut 等傳統剪輯軟體介面操作。</li>
+  <li>希望影片丟進去就完全不看、不想給 AI 任何修改方向。</li>
+  <li>想剪半小時以上的長片（這套流程目前專注在 30～60 秒短片），或不打算訂閱付費版 Claude、ChatGPT。</li>
+</ul>
+
+<h2 id="section-5">完整工具包與教學：《24 小時開始活用 AI 剪輯自動化》</h2>
+<p>我們把團隊實際剪片的流程封裝成兩套 Skill（自動剪影片 Skill＋做動畫 Skill），連同 200+ 條自動檢查規則與操作指南，整理成 <strong>《AI 剪輯迷你課》</strong>。付款後即可下載使用，遇到環境問題也能直接請你的 AI 依說明安裝。</p>
+
+<div class="guide-course-spotlight">
+  <a class="guide-course-cover" href="https://lifehacker.tw/courses/24hr-ai-video-cut-tutorial?affcode=cc-resources&amp;utm_source=cc-resources&amp;utm_medium=website&amp;utm_campaign=ai-video-cut&amp;utm_content=guide-cover" target="_blank" rel="noopener" data-track-cta="aicut-guide-cover">
+    <img src="/images/course-ai-video-cut.webp" alt="24 小時開始活用 AI 剪輯自動化 課程封面" width="800" height="419" decoding="async">
+  </a>
+  <div class="guide-course-body">
+    <span class="guide-course-tag">影音實戰・迷你課</span>
+    <h3>《24 小時開始活用 AI 剪輯自動化》</h3>
+    <ul>
+      <li>附自動剪片 Skill＋做動畫 Skill 兩套完整工具組</li>
+      <li>內建 200+ 條檢查規則、自動剪空白與上字幕</li>
+      <li>Mac、Windows 皆支援，網頁點選風格與分鏡修改</li>
+    </ul>
+    <a class="guide-course-cta" href="https://lifehacker.tw/courses/24hr-ai-video-cut-tutorial?affcode=cc-resources&amp;utm_source=cc-resources&amp;utm_medium=website&amp;utm_campaign=ai-video-cut&amp;utm_content=guide-btn" target="_blank" rel="noopener" data-track-cta="aicut-guide-btn">前往課程頁查看完整課綱 ↗</a>
+  </div>
+</div>
+
+<h2 id="faq">常見問題</h2>
+<div class="guide-faq">
+<details class="guide-faq-item" open="">
+<summary>Claude Code 可以剪輯影片嗎？Codex 也能用嗎？</summary>
+<div class="guide-faq-a"><p>可以。Claude Code 本身不靠傳統時間線剪片，它是透過本機影音工具與寫好的剪片 Skill，幫你執行語音辨識、切割片段、加上字幕與輸出影片。這套流程在付費版的 Claude Code 或 ChatGPT（Codex）上都能運作。</p></div>
+</details>
+<details class="guide-faq-item">
+<summary>完全沒剪過片、不會寫程式，學得會 AI 自動剪輯嗎？</summary>
+<div class="guide-faq-a"><p>可以。這套流程就是為沒開過剪輯軟體的非工程師設計的：選風格、看分鏡、框選修改都在網頁介面上用點的，看不懂步驟直接問 AI 就好。</p></div>
+</details>
+<details class="guide-faq-item">
+<summary>AI 自動剪輯需要付費工具嗎？Mac 和 Windows 都能跑嗎？</summary>
+<div class="guide-faq-a"><p>需要有付費的 Claude 或 ChatGPT 方案才能順跑整套剪片流程；如果你目前不打算訂閱任何付費 AI 工具，建議先不要購買課程。系統方面，Mac 與 Windows 都支援，腳本會依你的電腦自動安裝合適的語音辨識版本。</p></div>
+</details>
+<details class="guide-faq-item">
+<summary>手上還沒有拍好的影片，也能用這套流程嗎？</summary>
+<div class="guide-faq-a"><p>可以。課程除了剪影片 Skill，還附上做動畫的 Skill。手上沒有素材時，只要丟一個想介紹的網頁或文字內容，AI 就能產生含動態文字、圖形與背景音效的短片。</p></div>
+</details>
+<details class="guide-faq-item">
+<summary>這套 AI 自動剪片能剪 30 分鐘的長片嗎？</summary>
+<div class="guide-faq-a"><p>目前不建議。這套 Skill 的強項是把 1～5 分鐘的講話素材或網頁內容，快速整理成 30～60 秒的社群短片；如果你的主要需求是半小時以上的長片精剪，傳統剪輯軟體會更合適。</p></div>
+</details>
+</div>
+
+<h2 id="section-6">接著看哪一篇？</h2>
+<p>還沒裝好工具，可以先看<a href="/learn/mac-setup/">Mac 安裝圖解</a>或<a href="/learn/mac-setup/#windows">Windows 設定說明</a>；想先搞懂 AI Agent 怎麼運作，建議先讀<a href="/learn/ai-agent-basics/">AI Agent 是什麼？</a>，或回到首頁<a href="/#waitlist">比較核心課程</a>。</p>
+        </div>
+        <nav class="guide-next" aria-label="教學篇章">
+          <a rel="prev" href="/learn/mac-setup/" data-track-cta="guide-prev">← 上一篇<span>Mac 安裝圖解</span></a>
+          <a rel="next" href="/learn/ai-agent-basics/" data-track-cta="guide-next">下一篇 →<span>AI Agent 是什麼？</span></a>
+          <a href="/#video-course" class="guide-back" data-track-cta="guide-back">回到 AI 剪輯課介紹</a>
+        </nav>
+      </article>
+      <aside class="guide-toc" aria-label="文章目錄">
+        <details open><summary>本篇內容</summary><ol><li><a href="#section-1">AI 自動剪輯是什麼</a></li><li><a href="#section-2">跟傳統剪輯差在哪</a></li><li><a href="#section-3">四步自動剪片流程</a></li><li><a href="#section-4">誰適合、誰先別買</a></li><li><a href="#section-5">AI 剪輯迷你課</a></li><li><a href="#faq">常見問題</a></li><li><a href="#section-6">接著看哪一篇</a></li></ol></details>
+      </aside>
+    </div>
+    <footer class="guide-footer">© 雷蒙三十 · <a href="/">雷蒙的 AI 自學站</a> · <a href="/#course">完整課程</a></footer>
+  </main>
+  <script>
+    if (window.matchMedia('(max-width: 800px)').matches) document.querySelector('.guide-toc details').open = false;
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('[data-track-cta]');
+      if (link && typeof gtag === 'function') gtag('event', 'cta_click', { cta_location: link.dataset.trackCta, destination: link.href, campaign: 'ai-agent-self-study' });
+    });
+  </script>
+</body>
+</html>

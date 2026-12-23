@@ -57,6 +57,7 @@ page_sources = {
     'https://cc.lifehacker.tw/': ['index.html', 'styles.css'],
     'https://cc.lifehacker.tw/learn/ai-agent-basics/': ['learn/ai-agent-basics/index.html', 'learn/learn.css', 'styles.css'],
     'https://cc.lifehacker.tw/learn/mac-setup/': ['learn/mac-setup/index.html', 'learn/learn.css', 'styles.css'],
+    'https://cc.lifehacker.tw/learn/ai-video-editing/': ['learn/ai-video-editing/index.html', 'learn/learn.css', 'styles.css'],
 }
 for slug in ('first-task', 'project-handoff', 'multi-agent'):
     page_sources[f'https://cc.lifehacker.tw/learn/{slug}/'] = [

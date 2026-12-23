@@ -25,6 +25,7 @@ images/cc-desktop.webp
 images/claude-code-codex-dual-agent-map.png
 images/claude-code-package.webp
 images/codex-desktop.webp
+images/course-ai-video-cut.webp
 images/course-bootcamp.webp
 images/icons/antigravity-color.svg
 images/icons/brand-touch.png
@@ -41,6 +42,7 @@ images/tm-shot-3.webp
 images/tm-shot-4.webp
 images/tm-shot-5.webp
 learn/ai-agent-basics/index.html
+learn/ai-video-editing/index.html
 learn/first-task/index.html
 learn/first-task/quote.md
 learn/learn.css
