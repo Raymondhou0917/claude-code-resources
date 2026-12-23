@@ -1,7 +1,7 @@
 /* ===== block 1 ===== */
 /* Glow Sans TC Wide: site-wide glyph subset; regenerate with scripts/subset-fonts.py. */
-@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-Bold.woff2?v=16') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-ExtraBold.woff2?v=16') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-Bold.woff2?v=17') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-ExtraBold.woff2?v=17') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
 
 /* ========== Reset & Base ========== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -3338,6 +3338,76 @@ div.course-lesson,
   transform: scale(1.05);
 }
 
+/* 學員作品影片 */
+.work-videos { row-gap: 2.25rem; }
+.work-video { min-width: 0; }
+.work-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #1a1a1a;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.work-video-frame { position: relative; }
+.work-video-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.work-video-play[hidden] { display: none; }
+.work-video-play svg {
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 13px;
+  border-radius: 50%;
+  background: rgba(26, 26, 26, 0.72);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  transition: background 0.2s ease;
+}
+.work-video-play:hover svg { background: var(--orange); }
+.work-video-play:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.work-video-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.work-video-who { min-width: 0; font-size: 0.875rem; line-height: 1.5; color: var(--text-secondary); }
+.work-video-who strong { display: block; font-size: 1rem; font-weight: 700; color: var(--text); }
+.work-video-go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(61, 46, 31, 0.2);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.work-video-go svg { flex: none; color: var(--orange); }
+.work-video-link:hover .work-video-go { background: var(--orange); border-color: var(--orange); color: #fff; }
+.work-video-link:hover .work-video-go svg { color: inherit; }
+
 /* 預設顯示黑色漸層 + 文字，hover 時淡出露出乾淨圖片 */
 .showcase-overlay {
   position: absolute;
@@ -3957,6 +4027,7 @@ div.course-lesson,
   border-top: 1px solid rgba(61, 46, 31, 0.08);
   border-bottom: 1px solid rgba(61, 46, 31, 0.08);
 }
+.video-course-line { display: inline-block; }
 .video-course-head {
   text-align: center;
   max-width: 720px;
@@ -3968,31 +4039,15 @@ div.course-lesson,
 .video-course-card {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 2rem;
+  gap: 3rem;
   align-items: center;
   max-width: 960px;
   margin: 0 auto;
-  padding: 1.75rem;
-  border-radius: 18px;
-  background: var(--bg-alt);
-  border: 1px solid rgba(61, 46, 31, 0.1);
-  box-shadow: 0 8px 24px rgba(26, 26, 26, 0.05);
 }
+/* 傾斜與閃光沿用 .waitlist-hero */
 .video-course-cover {
-  display: block;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid rgba(61, 46, 31, 0.08);
-  background: #fff;
-}
-.video-course-cover img {
-  display: block;
-  width: 100%;
-  height: auto;
-  transition: transform 0.35s ease;
-}
-.video-course-cover:hover img {
-  transform: scale(1.02);
+  max-width: none;
+  margin: 0;
 }
 .video-course-body {
   min-width: 0;
@@ -4016,12 +4071,8 @@ div.course-lesson,
 .video-course-body .pick-points {
   margin: 0 0 1.25rem;
 }
-.video-course-body .pick-check {
-  color: var(--orange);
-}
 .video-course-actions {
   display: flex;
-  flex-wrap: wrap;
   gap: 0.75rem;
   align-items: center;
 }
@@ -4030,7 +4081,7 @@ div.course-lesson,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
+  white-space: nowrap;
   min-height: 44px;
   padding: 0.65rem 1.25rem;
   border-radius: 10px;
@@ -4061,14 +4112,20 @@ div.course-lesson,
   .video-course { padding: 3.5rem 0; }
   .video-course-card {
     grid-template-columns: 1fr;
-    gap: 1.35rem;
-    padding: 1.25rem;
+    gap: 1.75rem;
     max-width: 480px;
   }
-  .video-course-actions {
-    flex-direction: column;
-    align-items: stretch;
+  .video-course-title { font-size: clamp(1rem, 4.9vw, 1.35rem); letter-spacing: 0; }
+  .video-course-head .section-desc .video-course-line { display: inline; }
+  .video-course-actions { gap: 0.5rem; }
+  .video-course-btn-primary,
+  .video-course-btn-secondary {
+    flex: 1 1 auto;
+    padding-inline: 0.75rem;
   }
+}
+@media (max-width: 359px) {
+  .video-course-actions { flex-wrap: wrap; }
 }
 
 /* Featured videos and the optional three-step guide */

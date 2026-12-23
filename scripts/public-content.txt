@@ -64,3 +64,9 @@ starter-kit/04-mcp-essentials.md
 starter-kit/05-deploy-online.md
 starter-kit/06-statusline.md
 starter-kit/README.md
+images/works/icd10-glow.webp
+images/works/textream-windows.webp
+images/works/zhiming-ai.webp
+images/works/excel-pii-masker.webp
+images/works/hsinchu-parking.webp
+images/works/memorial-garden.webp
