@@ -3408,6 +3408,10 @@ div.course-lesson,
 .work-video-link:hover .work-video-go { background: var(--orange); border-color: var(--orange); color: #fff; }
 .work-video-link:hover .work-video-go svg { color: inherit; }
 
+.work-videos-credit { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; white-space: nowrap; }
+.work-videos-credit:hover { color: #b85d28; }
+.work-videos + .showcase-toggle-wrap { margin-top: 2.5rem; }
+
 /* 預設顯示黑色漸層 + 文字，hover 時淡出露出乾淨圖片 */
 .showcase-overlay {
   position: absolute;
