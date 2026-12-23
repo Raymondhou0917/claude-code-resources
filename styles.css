@@ -3410,6 +3410,9 @@ div.course-lesson,
 
 .work-videos-credit { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; white-space: nowrap; }
 .work-videos-credit:hover { color: #b85d28; }
+@media (max-width: 480px) {
+  #student-showcase h2 { font-size: clamp(1.1rem, 5.8vw, 1.6rem); white-space: nowrap; }
+}
 .work-videos + .showcase-toggle-wrap { margin-top: 2.5rem; }
 
 /* 預設顯示黑色漸層 + 文字，hover 時淡出露出乾淨圖片 */
