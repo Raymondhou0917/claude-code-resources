@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>換一個 AI 對話，怎麼接手上次的工作？｜雷蒙的 AI 自學站</title>
-  <meta name="description" content="把報價規則寫成一份 README.md，讓 Claude Code 或 Codex 在新對話中，靠檔案重算、檢查缺漏並交付結果。">
+  <title>Claude Code 專案記憶與交接：換新對話，用 README 接手工作</title>
+  <meta name="description" content="Claude Code、Codex 開新對話就忘記上次做法？把規則寫進 README.md 當專案記憶，換對話交接（handoff）時先請 AI 讀，再用兩次測試驗證。附說明書與報價單練習檔。">
   <meta name="author" content="雷蒙三十 Raymond">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://cc.lifehacker.tw/learn/project-handoff/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="換一個 AI 對話，怎麼接手上次的工作？">
-  <meta property="og:description" content="把報價規則寫成一份 README.md，讓 Claude Code 或 Codex 在新對話中，靠檔案重算、檢查缺漏並交付結果。">
+  <meta property="og:title" content="Claude Code 專案記憶與交接：換新對話，用 README 接手工作">
+  <meta property="og:description" content="Claude Code、Codex 開新對話就忘記上次做法？把規則寫進 README.md 當專案記憶，換對話交接（handoff）時先請 AI 讀，再用兩次測試驗證。附說明書與報價單練習檔。">
   <meta property="og:url" content="https://cc.lifehacker.tw/learn/project-handoff/">
   <meta property="og:site_name" content="雷蒙的 AI 自學站">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:image" content="https://cc.lifehacker.tw/images/og-image.jpg?v=2">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="換一個 AI 對話，怎麼接手上次的工作？">
-  <meta name="twitter:description" content="把報價規則寫成一份 README.md，讓 Claude Code 或 Codex 在新對話中，靠檔案重算、檢查缺漏並交付結果。">
+  <meta name="twitter:title" content="Claude Code 專案記憶與交接：換新對話，用 README 接手工作">
+  <meta name="twitter:description" content="Claude Code、Codex 開新對話就忘記上次做法？把規則寫進 README.md 當專案記憶，換對話交接（handoff）時先請 AI 讀，再用兩次測試驗證。附說明書與報價單練習檔。">
   <meta name="twitter:image" content="https://cc.lifehacker.tw/images/og-image.jpg?v=2">
   <link rel="icon" type="image/svg+xml" href="/images/icons/claude-color.svg">
   <link rel="apple-touch-icon" href="/images/icons/brand-touch.png">
@@ -109,7 +109,7 @@
       "@id": "https://cc.lifehacker.tw/learn/project-handoff/#article",
       "url": "https://cc.lifehacker.tw/learn/project-handoff/",
       "headline": "換一個 AI 對話，怎麼接手上次的工作？",
-      "description": "把報價規則寫成一份 README.md，讓 Claude Code 或 Codex 在新對話中，靠檔案重算、檢查缺漏並交付結果。",
+      "description": "Claude Code、Codex 開新對話就忘記上次做法？把規則寫進 README.md 當專案記憶，換對話交接（handoff）時先請 AI 讀，再用兩次測試驗證。附說明書與報價單練習檔。",
       "inLanguage": "zh-Hant-TW",
       "author": {
         "@id": "https://raymondhouch.com/#person"
@@ -136,13 +136,13 @@
 <article class="guide-article" id="lesson"><div class="kicker">報價單實作　02 / 03　·　免費教學</div>
 <h1>換一個 AI 對話，怎麼接手上次的工作？</h1><div class="guide-content">
 
-<p class="intro">昨天那個 AI 知道你怎麼算運費，今天的新對話還知道嗎？把固定做法寫進資料夾，每次換對話都請它先讀。用一張數量不同的新單，就能驗證交接有沒有成功。</p>
+<p class="intro">昨天那個 AI 知道你怎麼算運費，今天的新對話還知道嗎？把固定做法寫成一份 README.md，放進工作資料夾，它就是這個案子的「專案記憶」。每次在 Claude Code 或 Codex 換對話，都請它先讀再接手。用一張數量不同的新單，就能驗證交接有沒有成功。</p>
 <section class="sheet"><header><span>交接測試　Q-031</span><span>試著選一個答案</span></header>
  <h2>哪一句值得寫進長期說明？</h2><div class="line"><span>這次的訂單</span><strong>3 組，寄同一地址</strong></div><div class="line"><span>下次的訂單</span><strong>數量和地址都可能改</strong></div>
  <div class="answers"><button type="button" aria-pressed="false" data-feedback="這只是上一張的答案。換成 4 組就會算錯。">合計都是 1,130 元</button><button type="button" aria-pressed="false" data-feedback="對。讓下一個人知道去哪裡找條件，訂單才換得掉。">每次讀新單的配送條件</button><button type="button" aria-pressed="false" data-feedback="試著關掉對話，你會發現「上次」沒有留下線索。">照上次做</button></div><div class="feedback" role="status"></div>
  <details><summary>看完整解法</summary><p>把工作流程與交件格式寫進說明書。數量、地址、單價與運費跟著每一張單走。遇到缺資料，先問再算。</p></details></section>
 <h2>準備一個沒看過舊答案的資料夾</h2>
-<p>新增「交接測試」資料夾，只放下面兩個檔案。<code>README.md</code> 是給接手者讀的說明書，<code>quote.md</code> 是這次的資料。先別帶入上次的結果檔。</p>
+<p>新增「交接測試」資料夾，只放下面兩個檔案。<code>README.md</code> 是給接手者讀的說明書，也有人叫它 handoff（交接）文件，<code>quote.md</code> 是這次的資料。先別帶入上次的結果檔。</p>
 <p><a class="download" href="README.md" download>下載交接說明書 ↓</a> <a class="download" href="../first-task/quote.md" download>下載報價單 ↓</a></p>
 <div class="film"><button type="button" aria-label="播放影片，從 00:13 開始" data-video="pBAIoPsgxU0" data-start="13"><img src="https://i.ytimg.com/vi/pBAIoPsgxU0/mqdefault.jpg" width="320" height="180" alt=""></button>
  <div><div class="label">雷小蒙說 AI　00:13 起</div>

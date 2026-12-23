@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>一個 AI 就夠了嗎？什麼時候該用多個 Agent？｜雷蒙的 AI 自學站</title>
-  <meta name="description" content="用一張寄往兩個地址的報價單，練習判斷哪些任務適合一個 AI 做到底，哪些值得多找一個 Agent 獨立複核。">
+  <title>多 Agent 協作教學：什麼時候該用？開兩個 AI 對話怎麼分工</title>
+  <meta name="description" content="一個 AI 做到底，還是多開一個 Agent？不用裝團隊工具，在 Claude Code 或 Codex 開兩個對話獨立複核一張報價單，看懂多 Agent 協作的時機，以及結果不同時該信誰。">
   <meta name="author" content="雷蒙三十 Raymond">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://cc.lifehacker.tw/learn/multi-agent/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="一個 AI 就夠了嗎？什麼時候該用多個 Agent？">
-  <meta property="og:description" content="用一張寄往兩個地址的報價單，練習判斷哪些任務適合一個 AI 做到底，哪些值得多找一個 Agent 獨立複核。">
+  <meta property="og:title" content="多 Agent 協作教學：什麼時候該用？開兩個 AI 對話怎麼分工">
+  <meta property="og:description" content="一個 AI 做到底，還是多開一個 Agent？不用裝團隊工具，在 Claude Code 或 Codex 開兩個對話獨立複核一張報價單，看懂多 Agent 協作的時機，以及結果不同時該信誰。">
   <meta property="og:url" content="https://cc.lifehacker.tw/learn/multi-agent/">
   <meta property="og:site_name" content="雷蒙的 AI 自學站">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:image" content="https://cc.lifehacker.tw/images/og-image.jpg?v=2">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="一個 AI 就夠了嗎？什麼時候該用多個 Agent？">
-  <meta name="twitter:description" content="用一張寄往兩個地址的報價單，練習判斷哪些任務適合一個 AI 做到底，哪些值得多找一個 Agent 獨立複核。">
+  <meta name="twitter:title" content="多 Agent 協作教學：什麼時候該用？開兩個 AI 對話怎麼分工">
+  <meta name="twitter:description" content="一個 AI 做到底，還是多開一個 Agent？不用裝團隊工具，在 Claude Code 或 Codex 開兩個對話獨立複核一張報價單，看懂多 Agent 協作的時機，以及結果不同時該信誰。">
   <meta name="twitter:image" content="https://cc.lifehacker.tw/images/og-image.jpg?v=2">
   <link rel="icon" type="image/svg+xml" href="/images/icons/claude-color.svg">
   <link rel="apple-touch-icon" href="/images/icons/brand-touch.png">
@@ -109,7 +109,7 @@
       "@id": "https://cc.lifehacker.tw/learn/multi-agent/#article",
       "url": "https://cc.lifehacker.tw/learn/multi-agent/",
       "headline": "一個 AI 就夠了嗎？什麼時候該用多個 Agent？",
-      "description": "用一張寄往兩個地址的報價單，練習判斷哪些任務適合一個 AI 做到底，哪些值得多找一個 Agent 獨立複核。",
+      "description": "一個 AI 做到底，還是多開一個 Agent？不用裝團隊工具，在 Claude Code 或 Codex 開兩個對話獨立複核一張報價單，看懂多 Agent 協作的時機，以及結果不同時該信誰。",
       "inLanguage": "zh-Hant-TW",
       "author": {
         "@id": "https://raymondhouch.com/#person"
@@ -143,12 +143,12 @@
  <details><summary>看完整解法</summary><p>每個地址收一次 80 元。350 × 3 ＋ 80 × 2 ＝ 1,210 元。草稿少收了第二個地址的 80 元。</p></details></section>
 <h2>先分辨工作能不能拆開</h2>
 <p>Agent 就是能讀資料、使用工具、完成任務的 AI。寫報價、改版面、匯出成品，後一步都要等前一步完成，交給同一個 AI 做通常更省事。</p>
-<p>如果你想找出漏項，第二個 AI 才有一個明確的工作。你可以開兩個新對話來練習，不需要安裝團隊工具。兩個對話仍可能犯同一種錯，所以要保留自己能核對的算式。</p>
+<p>如果你想找出漏項，第二個 AI 才有一個明確的工作。你可以開兩個新對話，練習最簡單的多 Agent 協作，不需要安裝團隊工具。兩個對話仍可能犯同一種錯，所以要保留自己能核對的算式。</p>
 <div class="film"><button type="button" aria-label="播放影片，從 07:04 開始" data-video="MzqJ2tm_25c" data-start="424"><img src="https://i.ytimg.com/vi/MzqJ2tm_25c/mqdefault.jpg" width="320" height="180" alt=""></button>
  <div><div class="label">雷小蒙說 AI　07:04 起</div>
  <a href="https://www.youtube.com/watch?v=MzqJ2tm_25c&amp;t=424s" target="_blank" rel="noopener">為什麼一般人不需要 AI Agent Team？｜一整隊 AI 竟輸給一個 AI，多 Agent 的 4 個隱形代價</a><p>從 07:04 看適合分工的情況。07:52 接著談誰能改檔案。</p></div></div>
 <h2>用兩個對話做一次獨立複核</h2>
-<p>下載兩個檔案。把訂購需求放進資料夾 A，再複製一份到資料夾 B。只有 A 放入報價草稿。B 先看不到草稿，才有機會發現草稿漏掉的條件。</p>
+<p>下載兩個檔案。把訂購需求放進資料夾 A，再複製一份到資料夾 B。只有 A 放入報價草稿。B 先看不到草稿，才有機會發現草稿漏掉的條件。接著在 Claude Code 或 Codex 開兩個對話，一個開啟資料夾 A，另一個開啟資料夾 B。</p>
 <p><a class="download" href="order.md" download>下載訂購需求 ↓</a> <a class="download" href="draft.md" download>下載報價草稿 ↓</a></p>
 <div class="prompt"><div class="exercise-head">對話 A，開啟資料夾 A<button type="button" class="copy">複製指令</button></div><pre><code>讀 order.md 和 draft.md，逐項核對原始需求和草稿。
 列出地址、組數、商品小計和每筆運費，另存 review.md。
