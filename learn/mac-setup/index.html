@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=20261220-1">
-  <link rel="stylesheet" href="/learn/learn.css">
+  <link rel="stylesheet" href="/learn/learn.css?v=20261223-a">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B37GWLVFYZ"></script>
   <script>
@@ -113,10 +113,11 @@
       "publisher": {
         "@id": "https://lifehacker.tw/#organization"
       },
-      "description": "非工程師的 AI Agent 學習資源，提供 Claude Code、Codex 免費教學、新手三步與設定包。",
+      "description": "非工程師的 AI Agent 學習資源，提供 Claude Code、Codex、Google Antigravity 免費教學、新手三步與設定包。",
       "alternateName": [
         "Claude Code 中文教學",
-        "Codex 中文教學"
+        "Codex 中文教學",
+        "Google Antigravity 中文教學"
       ]
     },
     {
@@ -150,6 +151,63 @@
           "position": 2,
           "name": "Codex Mac 下載與安裝教學",
           "item": "https://cc.lifehacker.tw/learn/mac-setup/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://cc.lifehacker.tw/learn/mac-setup/#faq",
+      "isPartOf": {
+        "@id": "https://cc.lifehacker.tw/learn/mac-setup/#article"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Intel Mac 或舊版 macOS 可以安裝 Codex、Claude Code 嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以，Intel 和 M 系列 Mac 用同一個安裝包，只要 macOS 13 以上就能跑。系統會自動判斷你的機型：M 系列配 macOS 15 以上走 Homebrew，Intel 或 macOS 13～14 會自動改用官方下載路線。只有 ChatGPT 桌面版依官方規定需要 macOS 14 以上；macOS 12 以下建議先升級系統或改用網頁版。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "安裝畫面卡住、打密碼沒顯示或沒裝成功怎麼辦？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "輸入 Mac 密碼時畫面上不會出現任何字元或星號，這是終端機正常的安全設計，直接打完按 Enter 即可。Homebrew 那一步最久會停 3～5 分鐘，其實正在下載。如果中途卡住或被系統擋下，請對 App 按右鍵選「打開」，或直接重新雙擊安裝包，已裝好的項目會自動跳過。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Windows 電腦怎麼安裝 Codex 或 Claude Code？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "目前一鍵圖解 App 只支援 Mac，Windows 使用者可以直接在 PowerShell 執行本頁上方的 winget 與安裝指令，一樣能裝好 Git、GitHub CLI 與 Claude Code；更詳細的 Windows 排錯步驟可看 GitHub 上的 README 說明。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Google Antigravity 怎麼安裝？這個一鍵安裝包會一起裝嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "這份一鍵安裝包目前只裝 Codex 與 Claude Code，不含 Google Antigravity。想用 Antigravity 的話，直接到 Google Antigravity 官網（antigravity.google）下載桌面 App 或內建編輯器的 IDE 版，裝好就能登入免費試用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "裝完一定要馬上付費訂閱才能開始用嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不用。安裝好之後，Codex 用免費的 ChatGPT 帳號就能先跑小任務；Claude Code 則需要 Claude Pro 以上方案，或另外串 API 計費。如果你還沒決定要訂閱哪一個，可以先勾選 Codex 終端機版或 ChatGPT 桌面版試用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "這個一鍵安裝包安全嗎？會動到電腦原本的檔案嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "這份安裝包已通過 Apple 開發者簽名與公證，原始安裝腳本（install-mac.sh）也完全公開在 GitHub 上可以檢視。它只會安裝你勾選的基礎環境與 AI 工具，不會讀取或改動你的個人檔案，也不會替你設定背景自動更新。"
+          }
         }
       ]
     }
@@ -322,6 +380,34 @@ chmod +x install-mac.sh
 <li>想把 AI 練成自己的分身：<a href="https://shifu.tw/course/trial/ai-agent-bootcamp">超級 AI 個體體驗課</a></li>
 <li>觀念還沒搞懂？先看免費導讀：<a href="/learn/ai-agent-basics/">AI Agent 是什麼？</a></li>
 </ul>
+<hr/>
+<h2 id="faq">常見問題</h2>
+<div class="guide-faq">
+<details class="guide-faq-item" open="">
+<summary>Intel Mac 或舊版 macOS 可以安裝 Codex、Claude Code 嗎？</summary>
+<div class="guide-faq-a"><p>可以，Intel 和 M 系列 Mac 用同一個安裝包，只要 macOS 13 以上就能跑。系統會自動判斷你的機型：M 系列配 macOS 15 以上走 Homebrew，Intel 或 macOS 13～14 會自動改用官方下載路線。只有 ChatGPT 桌面版依官方規定需要 macOS 14 以上；macOS 12 以下建議先升級系統或改用網頁版。</p></div>
+</details>
+<details class="guide-faq-item">
+<summary>安裝畫面卡住、打密碼沒顯示或沒裝成功怎麼辦？</summary>
+<div class="guide-faq-a"><p>輸入 Mac 密碼時畫面上不會出現任何字元或星號，這是終端機正常的安全設計，直接打完按 Enter 即可。Homebrew 那一步最久會停 3～5 分鐘，其實正在下載。如果中途卡住或被系統擋下，請對 App 按右鍵選「打開」，或直接重新雙擊安裝包，已裝好的項目會自動跳過。</p></div>
+</details>
+<details class="guide-faq-item">
+<summary>Windows 電腦怎麼安裝 Codex 或 Claude Code？</summary>
+<div class="guide-faq-a"><p>目前一鍵圖解 App 只支援 Mac，Windows 使用者可以直接在 PowerShell 執行本頁上方的 <a href="#windows">winget 與安裝指令</a>，一樣能裝好 Git、GitHub CLI 與 Claude Code；更詳細的 Windows 排錯步驟可看 <a href="https://github.com/Raymondhou0917/claude-code-resources/blob/master/env-installer/README.md#windows-%E5%90%8C%E5%AD%B8%E6%80%8E%E9%BA%BC%E8%BE%A6">GitHub 上的 README 說明</a>。</p></div>
+</details>
+<details class="guide-faq-item">
+<summary>Google Antigravity 怎麼安裝？這個一鍵安裝包會一起裝嗎？</summary>
+<div class="guide-faq-a"><p>這份一鍵安裝包目前只裝 Codex 與 Claude Code，不含 Google Antigravity。想用 Antigravity 的話，直接到 <a href="https://antigravity.google/docs/home" target="_blank" rel="noopener">Google Antigravity 官網</a>下載桌面 App 或內建編輯器的 IDE 版，裝好就能登入免費試用。</p></div>
+</details>
+<details class="guide-faq-item">
+<summary>裝完一定要馬上付費訂閱才能開始用嗎？</summary>
+<div class="guide-faq-a"><p>不用。安裝好之後，Codex 用免費的 ChatGPT 帳號就能先跑小任務；Claude Code 則需要 Claude Pro 以上方案，或另外串 API 計費。如果你還沒決定要訂閱哪一個，可以先勾選 Codex 終端機版或 ChatGPT 桌面版試用。</p></div>
+</details>
+<details class="guide-faq-item">
+<summary>這個一鍵安裝包安全嗎？會動到電腦原本的檔案嗎？</summary>
+<div class="guide-faq-a"><p>這份安裝包已通過 Apple 開發者簽名與公證，原始安裝腳本（<code>install-mac.sh</code>）也完全公開在 GitHub 上可以檢視。它只會安裝你勾選的基礎環境與 AI 工具，不會讀取或改動你的個人檔案，也不會替你設定背景自動更新。</p></div>
+</details>
+</div>
         </div>
         <p class="guide-kit"><a href="/#starter-kit" data-track-cta="guide-starter-kit">免費 Starter Kit 設定包 →</a></p>
         <aside class="course-options" aria-label="付費課程">
@@ -336,7 +422,7 @@ chmod +x install-mac.sh
         </nav>
       </article>
       <aside class="guide-toc" aria-label="文章目錄">
-        <details open><summary>本篇內容</summary><ol><li><a href="#section-1">它會裝什麼</a></li><li><a href="#section-2">下載</a></li><li><a href="#section-3">圖解操作步驟</a></li><li><a href="#section-4">常見「以為壞了」</a></li><li><a href="#section-5">Intel Mac、舊 Mac 能裝嗎？</a></li><li><a href="#windows">Windows</a></li><li><a href="#section-7">裝完之後</a></li></ol></details>
+        <details open><summary>本篇內容</summary><ol><li><a href="#section-1">它會裝什麼</a></li><li><a href="#section-2">下載</a></li><li><a href="#section-3">圖解操作步驟</a></li><li><a href="#section-4">常見「以為壞了」</a></li><li><a href="#section-5">Intel Mac、舊 Mac 能裝嗎？</a></li><li><a href="#windows">Windows</a></li><li><a href="#section-7">裝完之後</a></li><li><a href="#faq">常見問題</a></li></ol></details>
       </aside>
     </div>
     <footer class="guide-footer">© 雷蒙三十 · <a href="/">雷蒙的 AI 自學站</a> · <a href="/#course">完整課程</a></footer>

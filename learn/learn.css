@@ -40,6 +40,15 @@
 .guide-next h2 { font-size: 21px; }
 .guide-next a { display: inline-block; margin: 4px 20px 4px 0; font-size: 16px; }
 .guide-footer { font-size: 14px; color: var(--text-secondary); margin-top: 36px; }
+.guide-faq { margin: 16px 0 28px; border-top: 1px solid var(--beige-mid); }
+.guide-faq-item { border-bottom: 1px solid var(--beige-mid); }
+.guide-faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 4px; font-size: 17px; font-weight: 700; line-height: 1.5; color: var(--dark); }
+.guide-faq-item summary::-webkit-details-marker { display: none; }
+.guide-faq-item summary::after { content: "+"; flex: none; font-size: 22px; font-weight: 400; line-height: 1; color: #9c4b25; }
+.guide-faq-item[open] summary::after { content: "\2212"; }
+.guide-faq-item summary:hover { color: #9c4b25; }
+.guide-faq-a { padding: 0 4px 18px; font-size: 15px; line-height: 1.85; color: var(--text-secondary); }
+.guide-faq-a p:last-child { margin-bottom: 0; }
 .guide-skip { position: absolute; top: 8px; left: 8px; z-index: 50; padding: 10px 16px; background: var(--beige); transform: translateY(-160%); }
 .guide-skip:focus { transform: none; }
 .guide-page a:focus-visible, .guide-page summary:focus-visible { outline: 2px solid #9c4b25; outline-offset: 4px; border-radius: 2px; }

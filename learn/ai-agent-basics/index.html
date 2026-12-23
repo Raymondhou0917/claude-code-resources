@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=20261220-1">
-  <link rel="stylesheet" href="/learn/learn.css">
+  <link rel="stylesheet" href="/learn/learn.css?v=20261223-a">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B37GWLVFYZ"></script>
   <script>
@@ -113,10 +113,11 @@
       "publisher": {
         "@id": "https://lifehacker.tw/#organization"
       },
-      "description": "非工程師的 AI Agent 學習資源，提供 Claude Code、Codex 免費教學、新手三步與設定包。",
+      "description": "非工程師的 AI Agent 學習資源，提供 Claude Code、Codex、Google Antigravity 免費教學、新手三步與設定包。",
       "alternateName": [
         "Claude Code 中文教學",
-        "Codex 中文教學"
+        "Codex 中文教學",
+        "Google Antigravity 中文教學"
       ]
     },
     {
@@ -150,6 +151,55 @@
           "position": 2,
           "name": "AI Agent 是什麼？",
           "item": "https://cc.lifehacker.tw/learn/ai-agent-basics/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://cc.lifehacker.tw/learn/ai-agent-basics/#faq",
+      "isPartOf": {
+        "@id": "https://cc.lifehacker.tw/learn/ai-agent-basics/#article"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AI Agent 跟大型語言模型（LLM）差在哪？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "大型語言模型（像 Claude、GPT、Gemini）是大腦，負責理解文字與推理；AI Agent 是在大腦之外加上手腳與規則，讓它能讀取資料夾、執行工具、檢查結果，再決定下一步。只有大腦時它只能回答建議，接上工具與流程後才能替你完成整份工作。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI Agent 在日常工作可以做哪些應用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "除了寫程式，非工程師最常用來處理重複且有明確規則的檔案工作：例如核對報價單與發票金額、批量整理會議紀錄與訪談稿、把多個資料夾裡的資料彙整成簡報或報表，以及依固定格式改寫文案並另存新檔留給你驗收。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI Agent 跟 Skill（技能包）有什麼不同？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI Agent 是幫你執行任務的數位助理，Skill（技能包）則是交給它照辦的工作 SOP 與操作說明。你可以把同一個 AI Agent 裝上不同的 Skill，例如報價驗收規則、週報整理模板，讓它每次遇到同類工作都能照你的標準處理。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Google Antigravity 是什麼？跟 Claude Code、Codex 差在哪？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google Antigravity 是 Google 推出的 AI Agent 工具，提供桌面 App 與內建編輯器的 IDE 版，特色是能開瀏覽器操作網頁、在執行計畫上直接留言，並有每週重設的免費額度。它和 Claude Code、Codex 都能在本機讀寫檔案，詳細功能與價格差異可看三工具比較表。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "現在有哪些免費的 AI Agent 工具可以先試用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "新手想零費用體驗，可以先試 OpenAI 的 Codex（用 ChatGPT 免費帳號就能跑小任務）或 Google Antigravity（提供每週重設的免費額度）。如果你原本就有訂閱 Claude Pro，直接打開 Claude 桌面版切到 Code 就能開始。"
+          }
         }
       ]
     }
@@ -187,11 +237,35 @@
 <h2 id="section-4">AI Agent 跟大型語言模型有什麼不同？</h2>
 <p>模型負責理解和推理。它可以看出「同一地址只算一次運費」，卻要有讀檔工具和你的授權，才看得到每筆訂單的地址。工作環境和規則（Harness）則決定它到哪裡找資料、能改哪些檔案、何時得停下來問你。</p>
 <p>你可以做個小測試。把配送地址留白，看 AI 會不會先問你要寄幾個地方。它能指出缺什麼資料，比直接交回一個看似精確的總價更有用。</p>
-<h2 id="section-5">Claude Code 和 Codex 怎麼選？</h2>
+<h2 id="section-5">Claude Code、Codex、Antigravity 怎麼選？</h2>
 <p>先用手邊能開的那一套。兩個都有，就各給一份相同的練習檔，看看誰保留了原檔、列得出算式，還會提醒你確認漏掉的資料。想比較用量和操作方式，可以看<a href="/#compare">Claude Code、Codex 與 Antigravity 比較表</a>。</p>
 <h2 id="section-6">第一次交辦，怎麼說才清楚？</h2>
 <p>「幫我檢查報價」少了三個關鍵資訊。原檔在哪裡？要檢查哪幾項？檢查完該把結果放在哪裡？</p>
 <blockquote><p>請讀練習資料夾的報價單，按單價、數量和配送條件重算。另存一份核對結果，列出算式與差額。保留原檔，先不要寄出。</p></blockquote>
+
+<h2 id="faq">常見問題</h2>
+<div class="guide-faq">
+<details class="guide-faq-item" open="">
+<summary>AI Agent 跟大型語言模型（LLM）差在哪？</summary>
+<div class="guide-faq-a"><p>大型語言模型（像 Claude、GPT、Gemini）是大腦，負責理解文字與推理；AI Agent 是在大腦之外加上手腳與規則，讓它能讀取資料夾、執行工具、檢查結果，再決定下一步。只有大腦時它只能回答建議，接上工具與流程後才能替你完成整份工作。</p></div>
+</details>
+<details class="guide-faq-item">
+<summary>AI Agent 在日常工作可以做哪些應用？</summary>
+<div class="guide-faq-a"><p>除了寫程式，非工程師最常用來處理重複且有明確規則的檔案工作：例如核對報價單與發票金額、批量整理會議紀錄與訪談稿、把多個資料夾裡的資料彙整成簡報或報表，以及依固定格式改寫文案並另存新檔留給你驗收。</p></div>
+</details>
+<details class="guide-faq-item">
+<summary>AI Agent 跟 Skill（技能包）有什麼不同？</summary>
+<div class="guide-faq-a"><p>AI Agent 是幫你執行任務的數位助理，Skill（技能包）則是交給它照辦的工作 SOP 與操作說明。你可以把同一個 AI Agent 裝上不同的 Skill，例如報價驗收規則、週報整理模板，讓它每次遇到同類工作都能照你的標準處理。</p></div>
+</details>
+<details class="guide-faq-item">
+<summary>Google Antigravity 是什麼？跟 Claude Code、Codex 差在哪？</summary>
+<div class="guide-faq-a"><p>Google Antigravity 是 Google 推出的 AI Agent 工具，提供桌面 App 與內建編輯器的 IDE 版，特色是能開瀏覽器操作網頁、在執行計畫上直接留言，並有每週重設的免費額度。它和 Claude Code、Codex 都能在本機讀寫檔案，詳細功能與價格差異可看<a href="/#compare">三工具比較表</a>。</p></div>
+</details>
+<details class="guide-faq-item">
+<summary>現在有哪些免費的 AI Agent 工具可以先試用？</summary>
+<div class="guide-faq-a"><p>新手想零費用體驗，可以先試 OpenAI 的 Codex（用 ChatGPT 免費帳號就能跑小任務）或 Google Antigravity（提供每週重設的免費額度）。如果你原本就有訂閱 Claude Pro，直接打開 Claude 桌面版切到 Code 就能開始。詳細差異可看<a href="/#compare">三工具比較表</a>。</p></div>
+</details>
+</div>
 
 <h2 id="section-7">接著看哪一篇？</h2>
 <p>還沒裝工具，可以從<a href="/learn/mac-setup/">Mac 安裝圖解</a>或<a href="/learn/mac-setup/#windows">Windows 設定說明</a>開始。已經可以讀檔，就直接<a href="/learn/first-task/">試著找出報價單裡的錯誤</a>。想把常用設定留下來，可以回到<a href="/#starter-kit">免費 Starter Kit</a>。</p>
@@ -208,7 +282,7 @@
         </nav>
       </article>
       <aside class="guide-toc" aria-label="文章目錄">
-        <details open><summary>本篇內容</summary><ol><li><a href="#section-1">AI Agent 是什麼</a></li><li><a href="#section-2">什麼時候用聊天</a></li><li><a href="#section-3">三種用法</a></li><li><a href="#section-4">模型與工具</a></li><li><a href="#section-5">選擇工具</a></li><li><a href="#section-6">練習交辦</a></li><li><a href="#section-7">延伸閱讀</a></li></ol></details>
+        <details open><summary>本篇內容</summary><ol><li><a href="#section-1">AI Agent 是什麼</a></li><li><a href="#section-2">什麼時候用聊天</a></li><li><a href="#section-3">三種用法</a></li><li><a href="#section-4">模型與工具</a></li><li><a href="#section-5">選擇工具</a></li><li><a href="#section-6">練習交辦</a></li><li><a href="#faq">常見問題</a></li><li><a href="#section-7">延伸閱讀</a></li></ol></details>
       </aside>
     </div>
     <footer class="guide-footer">© 雷蒙三十 · <a href="/">雷蒙的 AI 自學站</a> · <a href="/#course">完整課程</a></footer>
