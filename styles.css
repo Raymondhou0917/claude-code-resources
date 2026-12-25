@@ -1,7 +1,7 @@
 /* ===== block 1 ===== */
 /* Glow Sans TC Wide: site-wide glyph subset; regenerate with scripts/subset-fonts.py. */
-@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-Bold.woff2?v=17') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-ExtraBold.woff2?v=17') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-Bold.woff2?v=19') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'GlowSansTCWide'; src: url('fonts/GlowSansTCWide-ExtraBold.woff2?v=19') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
 
 /* ========== Reset & Base ========== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -926,7 +926,9 @@ h3 { font-size: 1.15rem; font-weight: 700; }
   pointer-events: none;
 }
 
-.levels .container--wide { position: relative; z-index: 1; }
+/* rem-based width: on wide screens the root font grows, so the three columns must grow
+   with it or every line that fits at 1280px starts wrapping at 1920px. */
+.levels .container--wide { position: relative; z-index: 1; max-width: 70rem; }
 
 .levels .section-label { color: rgba(218, 123, 74, 0.7); }
 .levels .section-label::before { color: rgba(218, 123, 74, 0.3); }
@@ -952,21 +954,22 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .levels-header p {
   color: rgba(244, 235, 225, 0.5);
   font-size: 1.05rem;
-  max-width: 540px;
+  max-width: 600px;
   line-height: 1.75;
 }
 
 /* Three tier cards */
 .levels-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* minmax(0, …): a card's icon row must never widen its column past the others. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
   border-radius: var(--radius-lg);
   overflow: hidden;
 }
 
 @media (max-width: 860px) {
-  .levels-grid { grid-template-columns: 1fr; }
+  .levels-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 .level-card {
@@ -1026,9 +1029,8 @@ h3 { font-size: 1.15rem; font-weight: 700; }
   font-family: var(--mono);
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(244, 235, 225, 0.3);
+  letter-spacing: 0.04em;
+  color: rgba(244, 235, 225, 0.45);
   margin-bottom: 1rem;
 }
 
@@ -1036,17 +1038,107 @@ h3 { font-size: 1.15rem; font-weight: 700; }
   color: var(--orange);
 }
 
+/* Type name on the left, its tools' app icons on the right of the same row. */
+.level-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 0.6rem;
+}
+
 .level-name {
   font-size: 1.5rem;
   font-weight: 900;
   color: var(--beige);
-  margin-bottom: 0.5rem;
   line-height: 1.3;
+  white-space: nowrap;
 }
 
 .level-card--featured .level-name {
   color: #fff;
   font-size: 1.65rem;
+}
+
+.level-tools {
+  font-size: 0.9rem;
+  color: rgba(244, 235, 225, 0.75);
+  line-height: 1.6;
+  margin-bottom: 0.9rem;
+}
+
+.level-card--featured .level-tools { color: #fff; }
+
+.level-logos {
+  --logo: 52px;
+  list-style: none;
+  display: flex;
+  justify-content: flex-end;
+  flex: 0 1 auto;
+  min-width: 0;
+  gap: 6px;
+}
+
+/* Icons give way before the name does: in a tight column they shrink to fit the row. */
+.level-logos li {
+  flex: 0 1 auto;
+  width: var(--logo);
+  min-width: 0;
+}
+
+/* Upright, but never quite still: each icon floats on its own beat. */
+.level-logos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+  transition: scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: logo-bob var(--bob, 3.2s) ease-in-out var(--lag, 0s) infinite alternate;
+}
+
+.level-logos li:hover img { scale: 1.1; }
+
+.level-logos li:nth-child(1) { --bob: 2.6s; --lag: -0.4s; }
+.level-logos li:nth-child(2) { --bob: 3.1s; --lag: -1.9s; }
+.level-logos li:nth-child(3) { --bob: 2.3s; --lag: -3.1s; }
+
+@keyframes logo-bob {
+  from { translate: 0 3px; }
+  to { translate: 0 -4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .level-logos img { animation: none; transition: none; }
+}
+
+/* A bare mark gets the same white app tile as its neighbours. */
+.level-logos .level-logo--tile {
+  box-sizing: border-box;
+  padding: 17%;
+  background: #fff;
+  border-radius: 19%;
+}
+
+/* These PNGs carry their own transparent margin; scale so the tile matches the others. */
+.level-logos .level-logo--inset { transform: scale(1.25); }
+
+/* Sized so three icons sit beside the name in a three-column card. */
+@media (min-width: 861px) {
+  .level-logos { --logo: clamp(32px, calc(3.45vw + 2px), 50px); }
+}
+
+/* Share row tracks across the three cards so names, taglines and lists line up
+   whatever the logo row's height. Without subgrid the cards just flow on their own. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 861px) {
+    .level-card {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 6;
+      align-content: start;
+    }
+    .level-cta { justify-self: start; }
+  }
 }
 
 .level-tagline {
@@ -1074,6 +1166,7 @@ h3 { font-size: 1.15rem; font-weight: 700; }
   font-size: 0.88rem;
   color: rgba(244, 235, 225, 0.55);
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .level-card--featured .level-features li {
