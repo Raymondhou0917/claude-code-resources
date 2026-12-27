@@ -483,6 +483,10 @@ h3 { font-size: 1.15rem; font-weight: 700; }
   opacity: 0.5;
 }
 
+.hero h1 .prompt-caret::before {
+  content: ">";
+}
+
 .hero h1 .hero-h1-line {
   white-space: nowrap;
 }
