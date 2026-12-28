@@ -29,6 +29,9 @@ INDEX = os.path.join(os.path.dirname(__file__), "..", "..", "index.html")
 TPE = dt.timezone(dt.timedelta(hours=8))
 WEEKDAYS = "一二三四五六日"
 
+# class 裡只要有 trial-date-time 就算，前後多了別的 class（例如 ck-content）也認得
+SESSION_RE = re.compile(r'class="(?:[^"]*\s)?trial-date-time(?:\s[^"]*)?"[^>]*>(.*?)</div>', re.S)
+
 BLOCK_RE = re.compile(
     r"(?P<indent>[ \t]*)<!-- trial-sessions:start(?P<note>[^>]*)-->.*?<!-- trial-sessions:end -->",
     re.S,
@@ -54,9 +57,9 @@ def fetch(url: str) -> str:
 
 
 def parse_sessions(page: str, today: dt.date):
-    """每個場次在 <div class="trial-date-time">📍日期：10/11（日）\n📍時間：19:00 - 20:30…</div>"""
+    """每個場次在 <div class="trial-date-time ck-content">📍日期：10/11（日）<br>📍時間：19:00 - 20:30…</div>"""
     sessions = {}
-    for raw in re.findall(r'class="trial-date-time"[^>]*>(.*?)</div>', page, re.S):
+    for raw in SESSION_RE.findall(page):
         text = html.unescape(raw)
         d = re.search(r"日期：\s*(\d{1,2})/(\d{1,2})", text)
         t = re.search(r"時間：\s*(\d{1,2}):(\d{2})\s*[-–~～]\s*(\d{1,2}):(\d{2})", text)
