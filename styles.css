@@ -3438,6 +3438,10 @@ div.course-lesson,
 /* 學員作品影片 */
 .work-videos { row-gap: 2.25rem; }
 .work-video { min-width: 0; }
+@media (min-width: 1025px) {
+  /* 最後一排只剩一支時置中 */
+  .work-video:last-child:nth-child(3n + 1) { grid-column: 2; }
+}
 .work-video video {
   display: block;
   width: 100%;

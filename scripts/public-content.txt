@@ -71,3 +71,4 @@ images/works/zhiming-ai.webp
 images/works/excel-pii-masker.webp
 images/works/hsinchu-parking.webp
 images/works/memorial-garden.webp
+images/works/hormozi-advisor.webp
